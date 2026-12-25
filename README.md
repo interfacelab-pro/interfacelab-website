@@ -24,4 +24,6 @@ The launch build stops while a fact on the site is still marked as unconfirmed i
 
 ## Publishing
 
+The new site runs on Cloudflare as static files (`wrangler.jsonc`). `npm run build`, then `npx wrangler deploy`, uploads `out/`. The normal build is marked noindex; use the launch build only for the real domain.
+
 The live site is served from the root of `main`. Do not merge this branch into `main` as it is: `main` needs the built files from `out/`, not the source.

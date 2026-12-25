@@ -1,0 +1,13 @@
+{
+  // Static files only: no server code, no visitor logs.
+  "name": "interfacelab-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  }
+}
