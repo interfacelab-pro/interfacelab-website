@@ -1,23 +1,10 @@
 import type { Meta, Section } from "./types";
-import { pending } from "./pending";
 import { company, links } from "./shared";
 
 const meta: Meta = {
   title: "Privacy",
   description: "This website sets no cookies and uses no analytics. What the host and our mailbox process, on which legal basis, and your rights.",
   path: "/privacy",
-};
-
-/**
- * Once the host is decided (P5), put ONE of these texts in place of the pending block
- * in the section "visit". Never show both.
- */
-export const hostingVariants = {
-  githubPages:
-    "This website is hosted on GitHub Pages, a service of GitHub, Inc., USA. GitHub logs and stores the IP addresses of visitors for security purposes.",
-  /** True only after the move: account open, processor contract accepted, log deletion set to 30 days. */
-  hetzner:
-    "This website is hosted by Hetzner Online GmbH, [address], Germany, in its data centre in Nuremberg. We have a processor contract with Hetzner. Hetzner shortens IP addresses in the server logs. The logs are deleted after 30 days.",
 };
 
 const sections: Section[] = [
@@ -49,7 +36,8 @@ const sections: Section[] = [
     body: [
       { type: "p", text: "Your browser sends technical data to the server: your IP address, the date and time, the page requested, and the type of browser and operating system. The host needs this data to deliver the page and to detect attacks." },
       { type: "p", text: "The legal basis is our legitimate interest in a working and secure website, Article 6(1)(f) GDPR." },
-      pending.siteProviders,
+      { type: "p", text: ["This website is hosted by Cloudflare, Inc., 101 Townsend St., San Francisco, USA. Cloudflare delivers each page from one of its data centres, usually one near you. Your data can therefore be processed outside the European Economic Area, including in the USA. A processor contract is part of Cloudflare's terms. For transfers to the USA it relies on the EU-U.S. Data Privacy Framework, and on the EU standard contractual clauses if that framework does not apply. ", { label: "Cloudflare's processor contract", href: "https://www.cloudflare.com/cloudflare-customer-dpa/" }, "."] },
+      { type: "p", text: "We keep no server logs of our own." },
     ],
   },
   {
