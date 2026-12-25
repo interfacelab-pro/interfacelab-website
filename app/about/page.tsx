@@ -1,4 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
+import { TableSheets } from "@/components/artwork/Sheets";
 import { Blocks } from "@/components/Blocks";
 import { ClosingBand } from "@/components/ClosingBand";
 import { Facts } from "@/components/Facts";
@@ -16,21 +17,25 @@ export default function AboutPage() {
         <p className="page-lead">{about.lead}</p>
       </header>
 
-      <section className="people" id={people.id} aria-labelledby="people-title">
-        <div className="people-inner">
-          <h2 className="people-title" id="people-title">
-            {people.title}
-          </h2>
-          <ul className="people-list">
-            {people.items.map((person) => (
-              <li className="person" key={person.name} data-reveal>
-                <p className="person-name">{person.name}</p>
-                <p className="person-role">{person.role}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <div className="people-ground">
+        <TableSheets caption={about.artwork} />
+
+        <section className="people" id={people.id} aria-labelledby="people-title">
+          <div className="people-inner">
+            <h2 className="people-title" id="people-title">
+              {people.title}
+            </h2>
+            <ul className="people-list">
+              {people.items.map((person) => (
+                <li className="person" key={person.name} data-reveal>
+                  <p className="person-name">{person.name}</p>
+                  <p className="person-role">{person.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
 
       <section className="team" id={size.id} aria-labelledby="size-title" data-reveal>
         <h2 className="row-title" id="size-title">

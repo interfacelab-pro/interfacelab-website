@@ -1,0 +1,171 @@
+/* "Sheets", the artwork. Direction: docs/specs/artwork.md. Drawing: components/artwork/.
+   The picture changes with the screen (px), its caption with the text size (em). */
+.sheets {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black);
+  forced-color-adjust: none;
+}
+
+.sheets-picture {
+  width: 100%;
+  max-width: 1680px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.sheets-print {
+  fill: none;
+  stroke: var(--color-black);
+  stroke-width: var(--print-line);
+}
+
+.sheets-print-strong {
+  stroke-width: calc(var(--print-line) * 1.7);
+}
+
+.sheets-print-white {
+  stroke-opacity: 0.38;
+}
+
+.sheets-print-blue {
+  stroke: var(--color-white);
+  stroke-opacity: 0.6;
+}
+
+.sheets-print-strong {
+  stroke-opacity: 0.9;
+}
+
+.sheets-print-blue.sheets-print-strong {
+  stroke-opacity: 1;
+}
+
+.sheets-caption {
+  max-width: calc(26rem + var(--gutter) * 2);
+  padding: var(--space-5) var(--gutter) 0;
+  color: var(--color-line);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.sheets-caption-line {
+  display: block;
+}
+
+.sheets-site {
+  --print-line: 1.1px;
+}
+
+.sheets-table {
+  --print-line: 2px;
+}
+
+/* The blue sheets leave the picture at its lower edge, so the caption stands
+   below the black band. It shares one ground with the section that follows. */
+.sheets-table {
+  background: none;
+}
+
+.sheets-table .sheets-caption {
+  max-width: none;
+  color: var(--color-text);
+}
+
+.sheets-table .sheets-picture {
+  background: var(--color-black);
+  overflow: hidden;
+}
+
+.sheets-phone {
+  display: none;
+}
+
+@media screen and (max-width: 63.99em) {
+  .people-ground {
+    background: linear-gradient(168deg, var(--color-ground-light), var(--color-ground) 55%, var(--color-ground-dark));
+  }
+
+  .people-ground .people {
+    background: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sheets-site .sheets-picture {
+    width: 200%;
+    margin-left: -25%;
+  }
+
+  .sheets-site {
+    --print-line: 1.4px;
+  }
+
+  .sheets-table .sheets-picture {
+    width: 150%;
+    margin-left: -25%;
+  }
+
+  .sheets-table {
+    --print-line: 3.6px;
+  }
+
+  .sheets-from-tablet {
+    display: none;
+  }
+
+  .sheets-phone {
+    display: inline;
+  }
+
+  .sheets-blank .sheets-picture {
+    width: 150%;
+    margin-left: -42%;
+  }
+}
+
+@media (min-width: 64em) {
+  .sheets-caption {
+    position: absolute;
+    max-width: none;
+    padding: 0;
+  }
+
+  .sheets-site .sheets-caption {
+    /* The ninth of twelve columns, where the answers below begin. */
+    --content: min(var(--container), 100% - var(--gutter) * 2);
+    left: calc((100% - var(--content)) / 2 + (var(--content) + var(--grid-gap)) / 12 * 8);
+    bottom: 3.125rem;
+    width: calc((var(--content) + var(--grid-gap)) / 3 - var(--grid-gap));
+  }
+
+  .sheets-table {
+    background: var(--color-black);
+  }
+
+  .sheets-table .sheets-picture {
+    background: none;
+    overflow: visible;
+  }
+
+  .sheets-table .sheets-caption {
+    bottom: 2rem;
+    left: var(--edge);
+    width: 14rem;
+    background: none;
+    color: var(--color-line);
+  }
+
+  .sheets-blank .sheets-caption {
+    bottom: 3rem;
+    left: var(--edge);
+  }
+}
+
+@media (min-width: 80em) {
+  .sheets-table .sheets-caption {
+    bottom: 3.5rem;
+    width: 15rem;
+  }
+}

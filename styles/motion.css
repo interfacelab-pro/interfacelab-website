@@ -65,13 +65,13 @@
   }
 
   /* Blocks with their own surface or rule stay put; what is on them moves. */
-  [data-motion="held"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact),
+  [data-motion="held"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact, .sheets),
   [data-motion="held"]:is(section, .offer, .check, .showcase-stage, .study-stage, .artefact) > * {
     translate: var(--travel-x) var(--travel-y);
     rotate: var(--tilt);
   }
 
-  [data-motion="play"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact),
+  [data-motion="play"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact, .sheets),
   [data-motion="play"]:is(section, .offer, .check, .showcase-stage, .study-stage, .artefact) > * {
     animation: motion-arrive var(--settle) calc(var(--motion-order, 0) * 60ms) var(--ease-settle) backwards;
   }
@@ -138,6 +138,33 @@
 
   .artefact-caption {
     --travel-y: 0px;
+  }
+
+  /* Artwork. Units belong to the picture, so the travel scales with it.
+     Home: the pages are let down together, and the longest one keeps coming.
+     Its end is a level cut, so a level clip is simply a shorter sheet. */
+  .sheets {
+    --travel-x: 0px;
+    --travel-y: -32px;
+    --tilt: 0deg;
+  }
+
+  .sheets-site[data-motion="held"] .sheets-blue {
+    clip-path: inset(0 0 38%);
+  }
+
+  .sheets[data-motion="held"] :is(.sheets-white, .sheets-blue) {
+    translate: var(--travel-x) var(--travel-y);
+  }
+
+  .sheets[data-motion="play"] :is(.sheets-white, .sheets-blue) {
+    animation: motion-arrive 1000ms var(--ease-settle) backwards;
+  }
+
+  .sheets-site[data-motion="play"] .sheets-blue {
+    animation:
+      motion-arrive 1000ms var(--ease-settle) backwards,
+      motion-unroll 1500ms var(--ease-settle) backwards;
   }
 
   /* ---------- Hover and press: in quickly, out slowly ---------- */
@@ -269,6 +296,16 @@
   from {
     translate: var(--travel-x) var(--travel-y);
     rotate: var(--tilt);
+  }
+}
+
+@keyframes motion-unroll {
+  from {
+    clip-path: inset(0 0 38%);
+  }
+
+  to {
+    clip-path: inset(0);
   }
 }
 

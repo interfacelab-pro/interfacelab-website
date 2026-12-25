@@ -1,0 +1,16 @@
+[
+  {"path":"/","words":791,"sections":[48,119,328,355,444,557,612,718,783]},
+  {"path":"/pricing","words":1355,"sections":[23,49,82,112,224,299,447,513,862,887,944,1019,1342]},
+  {"path":"/procurement","words":2476,"sections":[81,315,753,1438,1701,2132,2363]},
+  {"path":"/services","words":687,"sections":[20,135,273,421,550,679]},
+  {"path":"/work","words":600,"sections":[15,63,291,456,539,572]},
+  {"path":"/about","words":316,"sections":[46,67,97,115,186,274,310]},
+  {"path":"/contact","words":181,"sections":[8,40,111,152]},
+  {"path":"/guides","words":118,"sections":[20,53,82]},
+  {"path":"/guides/research-project-website-cost","words":1118,"sections":[111,250,380,594,724,817,926,1023,1086]},
+  {"path":"/guides/website-specification","words":1074,"sections":[119,171,226,287,330,435,552,596,655,753,820,883,986,1034]},
+  {"path":"/guides/website-accessibility-rules","words":1078,"sections":[106,290,436,633,763,847,916,996,1042]},
+  {"path":"/legal-notice","words":120,"sections":[14,54,63,95]},
+  {"path":"/privacy","words":548,"sections":[48,99,116,265,299,435,457]},
+  {"path":"/accessibility","words":327,"sections":[18,47,107,250,315]}
+]

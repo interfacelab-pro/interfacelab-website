@@ -379,10 +379,6 @@
 }
 
 /* ---------- Offers ---------- */
-.offers {
-  background: var(--color-surface);
-}
-
 .offers-inner {
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
@@ -420,7 +416,7 @@
 .checks-inner {
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: var(--space-section) var(--gutter);
+  padding: var(--space-7) var(--gutter) var(--space-8);
 }
 
 .checks-title {
@@ -433,13 +429,17 @@
 .check {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4) var(--grid-gap);
-  margin-top: var(--space-8);
+  gap: var(--space-3) var(--grid-gap);
+  margin-top: 2.75rem;
+}
+
+.checks-title + .check {
+  margin-top: var(--space-6);
 }
 
 .check-office {
   display: block;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   color: var(--color-inverse-quiet);
   font-family: var(--font-body);
   font-size: var(--size-body);
@@ -461,18 +461,41 @@
 }
 
 .checks-close {
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+/* Question and answer side by side, closing on the same line. */
+@media (min-width: 48em) {
+  .check {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    margin-top: 3.5rem;
+  }
+
+  .checks-title + .check {
+    margin-top: var(--space-7);
+  }
 }
 
 @media (min-width: 64em) {
+  /* The heading stands in the free corner of the artwork, opposite the caption. */
+  .checks-inner {
+    position: relative;
+    margin-top: -5.5rem;
+    padding-block: 0 7.5rem;
+  }
+
   .check {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
+    margin-top: 5.5rem;
+  }
+
+  .checks-title + .check {
     margin-top: 7rem;
   }
 
   .check-question {
-    grid-column: 1 / span 7;
+    grid-column: 1 / span 8;
   }
 
   .check-answer {
@@ -480,7 +503,7 @@
   }
 
   .checks-close {
-    margin-top: 7rem;
+    margin-top: 4rem;
     margin-left: calc((100% + var(--grid-gap)) / 12 * 8);
   }
 }
@@ -688,10 +711,6 @@
     margin-left: calc(50% + var(--grid-gap) / 2);
   }
 
-  .check-answer {
-    margin-left: calc(50% + var(--grid-gap) / 2);
-  }
-
   .checks-close,
   .process-note {
     margin-left: calc(50% + var(--grid-gap) / 2);
@@ -709,5 +728,11 @@
   .after-list {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-6) var(--grid-gap);
+  }
+}
+
+@media screen and (37.5em <= width < 48em) {
+  .check-answer {
+    margin-left: calc(50% + var(--grid-gap) / 2);
   }
 }

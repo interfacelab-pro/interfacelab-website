@@ -1,4 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
+import { SiteSheets } from "@/components/artwork/Sheets";
 import { ClosingBand } from "@/components/ClosingBand";
 import { HeroDocument } from "@/components/HeroDocument";
 import { JsonLd } from "@/components/JsonLd";
@@ -92,6 +93,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="checks" aria-labelledby="checks-title">
+        <SiteSheets caption={checks.artwork} />
+        {/* The anchor lands on the heading, below the artwork. */}
+        <div className="checks-inner" id={checks.id}>
+          <h2 className="checks-title" id="checks-title" data-reveal>
+            {checks.title}
+          </h2>
+          {checks.items.map((item) => (
+            <article className="check" key={item.office} data-reveal>
+              <h3 className="check-question">
+                <span className="check-office">{item.office}</span>
+                <span className="visually-hidden">: </span>
+                {item.question}
+              </h3>
+              <div className="check-answer">
+                <p className="check-text">{item.answer}</p>
+                <ArrowLink link={item.link} className="arrow-link arrow-link-inverse" />
+              </div>
+            </article>
+          ))}
+          <div className="checks-close" data-reveal>
+            <SmartLink href={checks.close.href} className="button-inverse">
+              {checks.close.label}
+            </SmartLink>
+          </div>
+        </div>
+      </section>
+
       <section className="offers" id={offers.id} aria-labelledby="offers-title">
         <div className="offers-inner">
           <h2 className="offers-title" id="offers-title" data-reveal>
@@ -115,32 +144,6 @@ export default function HomePage() {
           <div className="offers-foot">
             <p className="offers-note">{offers.note}</p>
             <ArrowLink link={offers.link} />
-          </div>
-        </div>
-      </section>
-
-      <section className="checks" id={checks.id} aria-labelledby="checks-title">
-        <div className="checks-inner">
-          <h2 className="checks-title" id="checks-title" data-reveal>
-            {checks.title}
-          </h2>
-          {checks.items.map((item) => (
-            <article className="check" key={item.office} data-reveal>
-              <h3 className="check-question">
-                <span className="check-office">{item.office}</span>
-                <span className="visually-hidden">: </span>
-                {item.question}
-              </h3>
-              <div className="check-answer">
-                <p className="check-text">{item.answer}</p>
-                <ArrowLink link={item.link} className="arrow-link arrow-link-inverse" />
-              </div>
-            </article>
-          ))}
-          <div className="checks-close" data-reveal>
-            <SmartLink href={checks.close.href} className="button-inverse">
-              {checks.close.label}
-            </SmartLink>
           </div>
         </div>
       </section>

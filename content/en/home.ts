@@ -76,6 +76,8 @@ export const home = {
   checks: {
     id: "checks",
     title: "What the three offices will ask",
+    /** Under the artwork. True only while /procurement is the longest page: npm run sheets:check */
+    artwork: "Each sheet is one page of this website, as long as its text. The longest, in blue, answers your three offices.",
     items: [
       {
         office: "Purchasing",

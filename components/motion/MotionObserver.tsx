@@ -9,6 +9,9 @@ const ENTER = "0px 0px -6% 0px";
 /** Layered objects wait until enough of them shows for the settling to be seen. */
 const OBJECTS = ".showcase-stage, .study-stage, .artefact";
 const ENTER_OBJECT = "0px 0px -28% 0px";
+/** The longest sheet on Home unrolls at its lower end, so that end must be near. */
+const TALL = ".sheets-site";
+const ENTER_TALL = "0px 0px -55% 0px";
 const MAX_ORDER = 4;
 
 /**
@@ -21,10 +24,11 @@ const MAX_ORDER = 4;
 export function MotionObserver() {
   useEffect(() => {
     const allowed = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const blocks = document.querySelectorAll<HTMLElement>(`[data-reveal], ${OBJECTS}`);
+    const blocks = document.querySelectorAll<HTMLElement>(`[data-reveal], ${OBJECTS}, ${TALL}`);
     let approach: IntersectionObserver | undefined;
     let enter: IntersectionObserver | undefined;
     let enterObject: IntersectionObserver | undefined;
+    let enterTall: IntersectionObserver | undefined;
 
     const clear = (block: HTMLElement) => {
       delete block.dataset.motion;
@@ -51,6 +55,7 @@ export function MotionObserver() {
       };
       enter = new IntersectionObserver(onEnter, { rootMargin: ENTER });
       enterObject = new IntersectionObserver(onEnter, { rootMargin: ENTER_OBJECT });
+      enterTall = new IntersectionObserver(onEnter, { rootMargin: ENTER_TALL });
 
       approach = new IntersectionObserver(
         (entries) => {
@@ -60,7 +65,7 @@ export function MotionObserver() {
             approach?.unobserve(block);
             if (block.getBoundingClientRect().top < window.innerHeight) continue;
             block.dataset.motion = "held";
-            (block.matches(OBJECTS) ? enterObject : enter)?.observe(block);
+            (block.matches(TALL) ? enterTall : block.matches(OBJECTS) ? enterObject : enter)?.observe(block);
           }
         },
         { rootMargin: APPROACH },
@@ -74,6 +79,7 @@ export function MotionObserver() {
       approach?.disconnect();
       enter?.disconnect();
       enterObject?.disconnect();
+      enterTall?.disconnect();
       blocks.forEach(clear);
     };
 

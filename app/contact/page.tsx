@@ -1,4 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
+import { BlankSheet } from "@/components/artwork/Sheets";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
 import { contact } from "@/content/en/contact";
@@ -71,6 +72,8 @@ export default function ContactPage() {
           <ArrowLink link={company.link} />
         </section>
       </div>
+
+      <BlankSheet caption={contact.artwork} />
     </>
   );
 }

@@ -12,6 +12,9 @@ export const about = {
   title: "A small studio, founded in 2026",
   lead: "Before you recommend a supplier, you want to know who is behind it. Here is who we are, how we work, and when another supplier suits you better.",
 
+  /** Under the artwork, which shows four sheets on each side. If the team changes, change both. */
+  artwork: "Four of us. On your side: purchasing, data protection, accessibility, and you.",
+
   people: {
     id: "people",
     title: "Who you work with",

@@ -32,6 +32,8 @@ export const contact = {
       "You get a written offer, or the reason why we are not the right supplier.",
     ],
   },
+  /** Beside the artwork, one line each. */
+  artwork: ["This sheet is still empty.", "It is for your project."],
   company: {
     id: "company",
     title: "Who receives it",

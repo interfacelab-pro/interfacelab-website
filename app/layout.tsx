@@ -15,6 +15,7 @@ import "@/styles/procurement.css";
 import "@/styles/pages.css";
 import "@/styles/sample.css";
 import "@/styles/services.css";
+import "@/styles/artwork.css";
 import "@/styles/print.css";
 import "@/styles/motion.css";
 

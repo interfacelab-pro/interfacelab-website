@@ -12,13 +12,22 @@ npm run build      # static files in out/, marked noindex
 SITE_ENV=production npm run build   # launch build, indexable
 ```
 
-The launch build stops while a fact on the site is still marked as unconfirmed in `content/en/pending.ts`. This is deliberate.
+The artwork on Home draws the real length of every page. After changing texts:
+
+```
+npm run build
+npm run sheets:check   # fails if a page is missing, a count is over 5% off, or /procurement is not the longest page
+npm run sheets         # measures out/ again and writes content/sheets.json; then build once more
+```
+
+The launch build stops while a fact on the site is still marked as unconfirmed in `content/en/pending.ts`. This is deliberate. It also ends with `sheets:check`.
 
 ## Structure
 
 - `content/en/`: all text. Prices and company details live in `shared.ts`, legal statements with sources in `legal-facts.ts`
 - `app/`: pages
-- `components/`: header, footer, blocks, logo, icons, sample designs, motion
+- `components/`: header, footer, blocks, logo, icons, sample designs, artwork, motion
+- `content/sheets.json`: page lengths for the artwork, written by `scripts/sheets.mjs`
 - `styles/`: design tokens and CSS
 - `lib/`: metadata, structured data, typography
 
