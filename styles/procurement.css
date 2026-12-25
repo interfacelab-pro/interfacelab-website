@@ -1,0 +1,200 @@
+/* The document itself. Its quality comes from type and exact margins only. */
+.dossier-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--grid-gap);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: var(--space-5) var(--gutter) var(--space-6);
+}
+
+.dossier-title {
+  color: var(--color-black);
+  font-size: var(--size-title);
+  line-height: 0.98;
+  letter-spacing: var(--track-display);
+}
+
+.dossier-audience {
+  max-width: 32rem;
+  color: var(--color-black);
+  line-height: 1.45;
+}
+
+.dossier-meta {
+  color: var(--color-quiet);
+  font-size: var(--size-small);
+}
+
+.dossier-updated {
+  display: block;
+}
+
+.dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.dossier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--grid-gap);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-section);
+}
+
+.dossier-intro {
+  max-width: 40rem;
+  font-size: var(--size-lead);
+  line-height: 1.5;
+}
+
+.dossier-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-black);
+}
+
+.dossier-section-title {
+  display: flex;
+  gap: 0.6em;
+  color: var(--color-black);
+  font-size: var(--size-display);
+  line-height: 1.02;
+  letter-spacing: var(--track-display);
+}
+
+.dossier-number {
+  color: var(--color-quiet);
+}
+
+.answer {
+  position: relative;
+  margin-top: var(--space-7);
+}
+
+/* The question named in a forwarded link gets a blue rule in the margin. */
+.answer:target::before,
+.question:target::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) * -0.7);
+  width: 3px;
+  background: var(--color-blue);
+}
+
+.question {
+  position: relative;
+}
+
+.answer-question {
+  margin-bottom: var(--space-3);
+  color: var(--color-black);
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: var(--track-heading);
+}
+
+.dossier-disclaimer {
+  max-width: 40rem;
+  margin-top: var(--space-8);
+  color: var(--color-quiet);
+}
+
+.dossier-print-foot {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .dossier .contents-list {
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: var(--grid-gap);
+  }
+}
+
+@media (min-width: 64em) {
+  .dossier-head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    padding-block: var(--space-7) var(--space-7);
+  }
+
+  .dossier-title {
+    grid-column: 1 / span 10;
+    margin-bottom: var(--space-5);
+  }
+
+  .dossier-about {
+    grid-column: 1 / span 5;
+  }
+
+  .dossier-actions {
+    grid-column: 6 / -1;
+    justify-content: flex-end;
+  }
+
+  .dossier {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .dossier .contents {
+    grid-column: 1 / span 3;
+  }
+
+  .dossier .contents-list {
+    display: block;
+  }
+
+  .dossier-body {
+    grid-column: 5 / -1;
+  }
+
+  .dossier-section {
+    margin-top: 7rem;
+  }
+
+  .dossier-intro + .dossier-section {
+    margin-top: var(--space-7);
+  }
+
+  .answer {
+    margin-top: var(--space-8);
+  }
+}
+
+/* Tablets: the question in the margin, the answer beside it. */
+@media screen and (48em <= width < 64em) {
+  .answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-6);
+  }
+
+  .answer-question {
+    grid-row: 1 / span 20;
+    font-size: 1.375rem;
+  }
+
+  .answer > :not(.answer-question) {
+    grid-column: 2;
+  }
+
+  .dossier-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .dossier-title {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-4);
+  }
+}

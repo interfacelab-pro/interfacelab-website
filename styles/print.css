@@ -1,0 +1,344 @@
+/* A4, and it also fits US Letter. Black on white, no controls, one column. */
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  :root {
+    --size-title: 26pt;
+    --size-display: 18pt;
+    --size-line: 18pt;
+    --size-statement: 14pt;
+    --size-heading: 14pt;
+    --size-subheading: 12pt;
+    --size-lead: 11pt;
+    --size-body: 10.5pt;
+    --size-small: 9.5pt;
+    --size-fine: 9pt;
+    --space-section: 9mm;
+    --space-9: 9mm;
+    --space-8: 8mm;
+    --space-7: 6mm;
+    --space-6: 5mm;
+    --gutter: 0mm;
+    --edge: 0mm;
+    --color-text: #000000;
+    --color-quiet: #333333;
+    --color-inverse-quiet: #333333;
+    --color-line: #999999;
+    --color-inverse-line: #999999;
+    --color-surface: #ffffff;
+    --color-black: #000000;
+    --shadow-sheet: none;
+    --shadow-sheet-behind: none;
+  }
+
+  body {
+    line-height: 1.45;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .contents,
+  .breadcrumb,
+  .answer-link,
+  .copy,
+  .print-button,
+  .button,
+  .button-inverse,
+  .button-quiet,
+  .arrow-link,
+  .form,
+  .form-result,
+  .closing,
+  .related,
+  .hero-object,
+  .question-icon,
+  .contact-form {
+    display: none !important;
+  }
+
+  .print-masthead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12mm;
+    margin-bottom: 14mm;
+    padding-bottom: 5mm;
+    border-bottom: 0.5pt solid #000000;
+    color: #000000;
+  }
+
+  .print-logo {
+    height: 7mm;
+  }
+
+  .print-company {
+    max-width: 105mm;
+    font-size: 8.5pt;
+    line-height: 1.45;
+  }
+
+  /* Black sections become black text on white. */
+  .checks,
+  .included,
+  .service-dark,
+  .service-dark:nth-of-type(odd),
+  .service:nth-of-type(even),
+  .not-a-fit {
+    background: none;
+    color: #000000;
+  }
+
+  .check-text {
+    color: #000000;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  li,
+  tr,
+  .facts-row,
+  .offer,
+  .check,
+  .decision,
+  .plan,
+  .process-step,
+  .included-inner,
+  .review-inner,
+  .upkeep-plan .facts,
+  .hourly,
+  .prose-table,
+  .answer:not(#handover, #supplier-details, #prices, #subprocessors) {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    overflow-wrap: anywhere;
+  }
+
+  .answer:target::before,
+  .question:target::before {
+    display: none;
+  }
+
+  .upkeep-price,
+  .upkeep-year {
+    break-after: avoid;
+  }
+
+  .compare-note {
+    margin-top: 3mm;
+    break-before: avoid;
+  }
+
+  /* A grid moves to the next page as a whole. Blocks fill the page. */
+  .who-inner,
+  .after-inner,
+  .after-list,
+  .upkeep-plans,
+  .service-inner {
+    display: block;
+  }
+
+  .who-title,
+  .after-title,
+  .service-title {
+    margin-bottom: 5mm;
+  }
+
+  .who-note,
+  .after-item + .after-item,
+  .upkeep-plan + .upkeep-plan {
+    margin-top: 5mm;
+  }
+
+  .after-item,
+  .who-item {
+    break-inside: avoid;
+  }
+
+  .service-title {
+    font-size: 26pt;
+  }
+
+  .artefact-sheet {
+    padding: 6mm;
+    border: 0.5pt solid #999999;
+    zoom: 0.75;
+  }
+
+  .artefact-caption {
+    margin-top: 3mm;
+    break-before: avoid;
+  }
+
+  .map-branch {
+    padding-block: 1.5mm 0;
+  }
+
+  /* One column, whatever the paper width resolves to. */
+  .dossier-head,
+  .dossier,
+  .guide,
+  .legal {
+    display: block;
+    padding: 0;
+  }
+
+  .dossier-title {
+    max-width: none;
+  }
+
+  .dossier-about,
+  .dossier-intro {
+    margin-top: 4mm;
+  }
+
+  .dossier-section {
+    margin-top: 11mm;
+    padding-top: 4mm;
+  }
+
+  .answer {
+    margin-top: 7mm;
+  }
+
+  .included-list {
+    gap: 2mm;
+  }
+
+  .included-item,
+  .question-title {
+    font-size: 12pt;
+    letter-spacing: 0;
+  }
+
+  .answer-question {
+    margin-bottom: 1.5mm;
+    font-size: 12pt;
+    letter-spacing: 0;
+  }
+
+  .prose-text,
+  .prose-list,
+  .prose-note,
+  .facts,
+  .dossier-disclaimer {
+    max-width: none;
+  }
+
+  .facts {
+    gap: 1.25mm;
+  }
+
+  .facts-row {
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+  }
+
+  .prose-table-name,
+  .prose-table-cell {
+    padding-block: 1.75mm;
+  }
+
+  .dossier-print-foot {
+    display: block;
+    margin-top: 10mm;
+    font-weight: 600;
+  }
+
+  .question-answer {
+    padding: 0 0 4mm;
+  }
+
+  .question-summary {
+    min-height: 0;
+    padding-block: 3mm 1mm;
+  }
+
+  .review-price,
+  .upkeep-price {
+    font-size: 26pt;
+    line-height: 1.1;
+  }
+
+  /* The comparison always prints in four columns with a repeated head. */
+  .compare-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .compare-head {
+    position: static;
+    display: table-header-group;
+    clip-path: none;
+  }
+
+  .compare-column {
+    padding: 0 3mm 2mm 0;
+    font-size: 11pt;
+    text-align: left;
+  }
+
+  .compare-body {
+    display: table-row-group;
+  }
+
+  .compare-row {
+    display: table-row;
+  }
+
+  .compare-label,
+  .compare-cell {
+    display: table-cell;
+    padding: 1.5mm 3mm 1.5mm 0;
+    vertical-align: top;
+  }
+
+  .compare-offer {
+    display: none;
+  }
+}
+
+/* Sheets and the study keep their colours on paper. Home and pricing leave their sample out. */
+@media print {
+  .preview,
+  .showcase,
+  .report-stack::before {
+    display: none;
+  }
+
+  .hero,
+  .service {
+    overflow: visible;
+  }
+
+  .service,
+  .study-stage,
+  .artefact,
+  .artefact-sheet {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,310 @@
+/* Owned by the motion specialist. Imported last. Rules and reasons: docs/specs/motion.md.
+   Everything that moves is inside "screen and no-preference", so print and reduced motion get the
+   plain page. Text is never made transparent on arrival: it only travels. */
+
+:root {
+  /* Leaves fast, lands softly, never overshoots: a sheet of paper, not a spring. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ---------- Page to page: the old page lifts off a finished new one ---------- */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 120ms;
+  }
+
+  ::view-transition-old(*) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: motion-leave 120ms cubic-bezier(0, 0, 0.2, 1) both;
+  }
+
+  ::view-transition-new(*) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  /* ---------- Hero: three sheets are squared up, once ---------- */
+  .document-cover {
+    animation: motion-cover 1000ms var(--ease-settle) backwards;
+  }
+
+  .document-behind {
+    animation: motion-behind 1000ms 60ms var(--ease-settle) backwards;
+  }
+
+  .document-front {
+    animation: motion-front 1000ms 120ms var(--ease-settle) backwards;
+  }
+
+  /* ---------- Arrival on scroll. MotionObserver sets data-motion ---------- */
+  [data-reveal],
+  .showcase-stage,
+  .study-stage,
+  .artefact {
+    --travel-x: 0px;
+    --tilt: 0deg;
+    --travel-y: 1.25rem;
+    --settle: 700ms;
+  }
+
+  /* Large type is heavy: further and slower. */
+  h2[data-reveal],
+  .current-inner[data-reveal] {
+    --travel-y: 2.5rem;
+    --settle: 900ms;
+  }
+
+  /* Blocks with their own surface or rule stay put; what is on them moves. */
+  [data-motion="held"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact),
+  [data-motion="held"]:is(section, .offer, .check, .showcase-stage, .study-stage, .artefact) > * {
+    translate: var(--travel-x) var(--travel-y);
+    rotate: var(--tilt);
+  }
+
+  [data-motion="play"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact),
+  [data-motion="play"]:is(section, .offer, .check, .showcase-stage, .study-stage, .artefact) > * {
+    animation: motion-arrive var(--settle) calc(var(--motion-order, 0) * 60ms) var(--ease-settle) backwards;
+  }
+
+  /* The plan: each step slides out from where the step before it begins. */
+  @media (min-width: 64em) {
+    .process-step[data-reveal]:nth-child(n + 2) {
+      --travel-x: calc(var(--plan-column) * -1);
+      --travel-y: 0px;
+      --settle: 1000ms;
+    }
+  }
+
+  /* An office asks, then the answer follows. */
+  .check[data-reveal] {
+    --travel-y: 2.5rem;
+    --settle: 900ms;
+  }
+
+  .check[data-motion="play"] > .check-answer {
+    animation-delay: calc(var(--motion-order, 0) * 60ms + 140ms);
+  }
+
+  /* An offer is ruled in ink from the left. The ink then dries to the grey line below it. */
+  .offer::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-black);
+    opacity: 0;
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .offer[data-motion="play"]::after {
+    animation: motion-ink 1300ms calc(var(--motion-order, 0) * 60ms) var(--ease-settle) backwards;
+  }
+
+  /* Made objects settle like the hero: each layer from its own side, the nearest one furthest. */
+  .showcase-stage,
+  .study-stage,
+  .artefact {
+    --travel-y: 1.5rem;
+    --settle: 1100ms;
+  }
+
+  .showcase-results {
+    --travel-x: 5rem;
+    --travel-y: 0px;
+  }
+
+  .showcase-phone,
+  .study-pair {
+    --travel-y: 5rem;
+  }
+
+  .artefact-sheet {
+    --travel-y: 2.25rem;
+    --tilt: 0.8deg;
+  }
+
+  .artefact-caption {
+    --travel-y: 0px;
+  }
+
+  /* ---------- Hover and press: in quickly, out slowly ---------- */
+  .button,
+  .button-inverse,
+  .site-header-action {
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      transform 320ms var(--ease-settle);
+  }
+
+  .button:active,
+  .button-inverse:active,
+  .site-header-action:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 60ms;
+  }
+
+  .arrow-link-icon {
+    transition: transform 420ms var(--ease-settle);
+  }
+
+  .arrow-link:is(:hover, :focus-visible) .arrow-link-icon {
+    transform: translateX(0.375rem);
+    transition-duration: 240ms;
+  }
+
+  .arrow-link:active .arrow-link-icon {
+    transform: translateX(0.625rem);
+    transition-duration: 80ms;
+  }
+
+  .offer::before {
+    transition: transform 600ms var(--ease-settle);
+  }
+
+  /* ---------- Menu and questions: opening moves, closing is instant ---------- */
+  /* The panel itself is solid at once: moving it would cover the focus outline on "Menu". */
+  .menu[open] .menu-link {
+    animation: motion-menu-link 420ms var(--ease-settle) backwards;
+  }
+
+  .menu[open] li:nth-child(2) .menu-link {
+    animation-delay: 25ms;
+  }
+
+  .menu[open] li:nth-child(3) .menu-link {
+    animation-delay: 50ms;
+  }
+
+  .menu[open] li:nth-child(4) .menu-link {
+    animation-delay: 75ms;
+  }
+
+  .menu[open] li:nth-child(n + 5) .menu-link {
+    animation-delay: 100ms;
+  }
+
+  .menu-icon-open,
+  .menu-icon-close {
+    animation: motion-icon 240ms var(--ease-settle);
+  }
+
+  .question[open] .question-answer {
+    animation: motion-answer 320ms var(--ease-settle);
+  }
+
+  .question-icon {
+    transition: transform 320ms var(--ease-settle);
+  }
+
+  /* ---------- Leaving the hero, the blue cover slides in behind the sheets ---------- */
+  @supports (animation-timeline: scroll()) {
+    .document-cover {
+      animation:
+        motion-cover 1000ms var(--ease-settle) backwards,
+        motion-cover-scroll linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0px 800px;
+    }
+  }
+}
+
+/* Colour and underline changes stay: they are feedback, not movement. */
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link-icon,
+  .offer::before,
+  .question-icon {
+    transition: none;
+  }
+
+  .arrow-link:hover .arrow-link-icon {
+    transform: none;
+  }
+}
+
+@keyframes motion-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-cover {
+  from {
+    transform: translate(4rem, -0.5rem) rotate(2deg);
+  }
+}
+
+@keyframes motion-behind {
+  from {
+    transform: translate(1.75rem, -0.75rem) rotate(1.8deg);
+  }
+}
+
+@keyframes motion-front {
+  from {
+    transform: translate(-0.5rem, 1.75rem) rotate(-0.9deg);
+  }
+}
+
+@keyframes motion-cover-scroll {
+  to {
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes motion-arrive {
+  from {
+    translate: var(--travel-x) var(--travel-y);
+    rotate: var(--tilt);
+  }
+}
+
+@keyframes motion-ink {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes motion-menu-link {
+  from {
+    transform: translateY(-1rem);
+  }
+}
+
+@keyframes motion-icon {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+@keyframes motion-answer {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

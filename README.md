@@ -1,2 +1,27 @@
-# interfacelab-website
-Interface Lab Website
+# Interface Lab website
+
+Source of the redesigned interfacelab.pro. Next.js, plain CSS, static export. No cookies, no analytics, no third-party requests.
+
+## Commands
+
+```
+npm ci
+npm run dev        # local preview
+npm run typecheck
+npm run build      # static files in out/, marked noindex
+SITE_ENV=production npm run build   # launch build, indexable
+```
+
+The launch build stops while a fact on the site is still marked as unconfirmed in `content/en/pending.ts`. This is deliberate.
+
+## Structure
+
+- `content/en/`: all text. Prices and company details live in `shared.ts`, legal statements with sources in `legal-facts.ts`
+- `app/`: pages
+- `components/`: header, footer, blocks, logo, icons, sample designs, motion
+- `styles/`: design tokens and CSS
+- `lib/`: metadata, structured data, typography
+
+## Publishing
+
+The live site is served from the root of `main`. Do not merge this branch into `main` as it is: `main` needs the built files from `out/`, not the source.

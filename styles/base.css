@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  font-weight: var(--weight-body);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* German compounds: hyphenate where the language allows it, break as a last resort. */
+:lang(de) :is(h1, h2, h3, h4, p, li, dt, dd, th, td, a) {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+:lang(de) :is(p, li, dt, dd, th, td) {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+#main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --focus-color: Highlight;
+  }
+}

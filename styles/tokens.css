@@ -1,0 +1,117 @@
+/* Design tokens. Every colour, size and space on the site comes from here. */
+:root {
+  /* Colour */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-text: #333333;
+  --color-quiet: #5e5e5e;
+  --color-line: #dcdcda;
+  --color-line-plan: #c4c4c0;
+  --color-line-strong: #767676;
+  --color-surface: #f4f4f2;
+  --color-ground-light: #f1f1ee;
+  --color-ground: #e8e8e5;
+  --color-ground-dark: #dcdcd8;
+  --color-blue: #1638fb;
+  --color-blue-shade: #1230e4;
+  --color-blue-dark: #0726d9;
+  --color-orange: #f35700;
+  --color-error: #b3261e;
+  --color-inverse-quiet: #a8a8a8;
+  --color-inverse-line: #333333;
+  --color-paper: #ffffff;
+  --color-paper-shade: #f8f8f6;
+  --color-paper-edge: #cacac6;
+
+  /* Type */
+  --font-display: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+
+  --size-hero: min(clamp(2.5rem, 1.15rem + 5.8vw, 4.5rem), 13vw);
+  --size-title: min(clamp(2.5rem, 1.45rem + 4.5vw, 5rem), 13vw);
+  --size-display: min(clamp(2.125rem, 1.25rem + 3.6vw, 3.75rem), 13vw);
+  --size-line: min(clamp(2.125rem, 1.1rem + 4.1vw, 4.75rem), 13vw);
+  --size-statement: min(clamp(1.75rem, 1.2rem + 2.3vw, 3rem), 13vw);
+  --size-heading: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --size-subheading: 1.25rem;
+  --size-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --size-body: 1.0625rem;
+  --size-small: 0.9375rem;
+  --size-fine: 0.875rem;
+
+  --track-hero: -0.05em;
+  --track-display: -0.045em;
+  --track-heading: -0.03em;
+  --track-small: -0.012em;
+
+  --weight-display: 500;
+  --weight-body: 400;
+  --weight-strong: 500;
+
+  --measure: 50ch;
+  --measure-short: 44ch;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: 5.5rem;
+  --space-head: 2.5rem;
+
+  /* Layout */
+  --container: 80rem;
+  --gutter: min(1.25rem, 6.25vw);
+  --grid-gap: 1.5rem;
+  --header-height: 4rem;
+  --edge: max(var(--gutter), calc((100vw - var(--container)) / 2));
+
+  /* Detail */
+  --radius-control: 6px;
+  --radius-sheet: 3px;
+  --target: 2.75rem;
+  --focus-color: var(--color-blue);
+  --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* One light source, above and slightly to the left. */
+  --shadow-sheet:
+    0 0 0 0.5px rgb(0 0 0 / 0.07),
+    0 1px 1px rgb(0 0 0 / 0.05),
+    2px 6px 10px -2px rgb(0 0 0 / 0.07),
+    8px 24px 32px -8px rgb(0 0 0 / 0.12),
+    20px 56px 72px -20px rgb(0 0 0 / 0.24);
+  --shadow-sheet-behind:
+    0 0 0 0.5px rgb(0 0 0 / 0.06),
+    0 1px 1px rgb(0 0 0 / 0.05),
+    6px 18px 28px -10px rgb(0 0 0 / 0.16);
+}
+
+@media (min-width: 48em) {
+  :root {
+    --space-section: 7.5rem;
+    --space-head: 4rem;
+    --gutter: 2rem;
+    --header-height: 5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --size-hero: min(clamp(3.75rem, 6.25vw, 5.75rem), 13vw);
+    --gutter: 2.5rem;
+    --header-height: 5.5rem;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --space-section: 10rem;
+    --space-head: 5.5rem;
+  }
+}
