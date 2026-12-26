@@ -87,7 +87,7 @@ export const legal = {
     checked,
   },
   statementDuties: {
-    text: "German federal bodies must link an accessibility statement from every page, update it every year and say who carried out the assessment. They must also offer an electronic feedback contact, answer within one month and name the arbitration service.",
+    text: "German federal bodies must link an accessibility statement from every page, update it every year and after each major change, and say who carried out the assessment. They must also offer an electronic feedback contact, answer within one month and name the arbitration service.",
     sources: [
       { label: "BITV 2.0", href: "https://www.gesetze-im-internet.de/bitv_2_0/BJNR184300011.html" },
       { label: "BGG, §§ 12a and 12b", href: "https://www.gesetze-im-internet.de/bgg/BJNR146800002.html" },
@@ -131,8 +131,9 @@ export const legal = {
     checked,
   },
   euEmblem: {
-    text: "EU-funded projects must show the EU emblem with the funding statement, \"Funded by the European Union\" or \"Co-funded by the European Union\".",
+    text: "EU-funded projects must show the EU emblem with the funding statement, \"Funded by the European Union\" or \"Co-funded by the European Union\". The grant agreement also requires a disclaimer. Copy its exact text from Article 17.3 of your agreement.",
     sources: [
+      { label: "EU Annotated Grant Agreement v3.0, Article 17", href: "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf" },
       { label: "European Research Executive Agency: how to acknowledge EU funding", href: "https://rea.ec.europa.eu/communicating-about-your-eu-funded-project/how-acknowledge-eu-funding_en" },
     ],
     checked,

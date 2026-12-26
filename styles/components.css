@@ -477,7 +477,11 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--space-3);
+}
+
+/* No gap while it is empty; it stays in the page so that "copied" is announced. */
+.copy > .copy-status:not(:empty) {
+  margin-left: var(--space-3);
 }
 
 .copy-status {

@@ -1,12 +1,12 @@
 import { project } from "@/lib/project";
 import type { Meta } from "./types";
-import { links } from "./shared";
+import { links, prices } from "./shared";
 
 const meta: Meta = {
   title: project?.work.title ?? "How we work",
   description:
     project?.work.description ??
-    "Decisions you can check on this website, and the five questions we settle before the first design.",
+    "How Interface Lab plans a research website: no analytics, no third-party requests, and five questions settled before the first design.",
   path: "/work",
 };
 
@@ -63,8 +63,8 @@ export const work = {
 
   closing: {
     title: "See how we work on your site",
-    text: "Start with a technical review. You keep an ordered list of improvements.",
-    action: links.contact,
-    secondary: { label: "Technical review", href: "/pricing#technical-review" },
+    text: `Start with a technical review for ${prices.review} net. You keep an ordered list of improvements.`,
+    action: { label: "Ask for a review", href: "/contact?offer=technical-review#form" },
+    secondary: { label: "About the review", href: "/pricing#technical-review" },
   },
 };

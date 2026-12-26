@@ -45,14 +45,14 @@ export type SocialImage = {
 
 /** 1200 x 630, used on every page without its own image. */
 export const defaultSocialImage: SocialImage | null = {
-  path: "/og.png",
+  path: "/og-image.png",
   width: 1200,
   height: 630,
   alt: "Interface Lab. Websites for research projects and institutes.",
 };
 
 /** Path in public/ of a square logo, at least 112 x 112. Null until it exists. */
-export const logoPath: string | null = null;
+export const logoPath: string | null = "/brand/logo-512.png";
 
 /* ---------- Routes ---------- */
 
@@ -64,20 +64,20 @@ export type SitePage = {
 
 /** Every indexable page. The sitemap is generated from this list. */
 export const sitePages: readonly SitePage[] = [
-  { path: "/" },
-  { path: "/pricing" },
-  { path: "/procurement" },
-  { path: "/services" },
-  { path: "/work" },
-  { path: "/about" },
+  { path: "/", updated: "2026-12-26" },
+  { path: "/pricing", updated: "2026-12-26" },
+  { path: "/procurement", updated: "2026-12-26" },
+  { path: "/services", updated: "2026-12-26" },
+  { path: "/work", updated: "2026-12-26" },
+  { path: "/about", updated: "2026-12-26" },
   { path: "/contact" },
   { path: "/guides" },
-  { path: "/guides/research-project-website-cost" },
-  { path: "/guides/website-specification" },
-  { path: "/guides/website-accessibility-rules" },
-  { path: "/legal-notice" },
-  { path: "/privacy" },
-  { path: "/accessibility" },
+  { path: "/guides/research-project-website-cost", updated: "2026-12-26" },
+  { path: "/guides/website-specification", updated: "2026-12-26" },
+  { path: "/guides/website-accessibility-rules", updated: "2026-12-26" },
+  { path: "/legal-notice", updated: "2026-12-25" },
+  { path: "/privacy", updated: "2026-12-25" },
+  { path: "/accessibility", updated: "2026-12-26" },
 ];
 
 /** Absolute URL of a page, with the trailing slash the static export serves. */
@@ -197,6 +197,7 @@ export function organizationJsonLd(): JsonLd {
     name: site.name,
     legalName: site.legalName,
     alternateName: "InterfaceLab",
+    description: "Interface Lab designs and builds fixed-price websites for publicly funded research projects and research institutes.",
     url: pageUrl("/"),
     email: site.email,
     foundingDate: site.registeredOn,
@@ -267,6 +268,7 @@ export function serviceJsonLd({ name, description, path, offers }: ServiceInput)
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    serviceType: "Website design and development",
     name,
     description,
     url: pageUrl(path),

@@ -85,7 +85,7 @@ function ProseTable({ caption, head, rows }: Extract<Block, { type: "table" }>) 
                 </th>
               ) : (
                 <td className="prose-table-cell" role="cell" key={column}>
-                  {stacked ? <span className="prose-table-inline">{head[column]}</span> : null}
+                  {stacked ? <span className="prose-table-inline" aria-hidden="true">{head[column]}</span> : null}
                   {cell}
                 </td>
               ),

@@ -19,8 +19,8 @@ import "@/styles/artwork.css";
 import "@/styles/print.css";
 import "@/styles/motion.css";
 
-const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist" });
-const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-dm-sans" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",

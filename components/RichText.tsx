@@ -3,16 +3,16 @@ import type { RichText as RichTextValue } from "@/content/en/types";
 import { SmartLink } from "@/components/SmartLink";
 import { keepTogether } from "@/lib/typography";
 
-/** German terms used in the English text. Marked so that a screen reader pronounces them as German (WCAG 3.1.2). */
-const GERMAN_TERMS = /(Auftragsverarbeitungsvertrag|Leichte Sprache|Leistungsbeschreibung|Impressum)/;
+/** German and Estonian terms in the English text. Marked so that a screen reader pronounces them right (WCAG 3.1.2). */
+const FOREIGN_TERMS = /(Auftragsverarbeitungsvertrag|AV-Vertrag|Leichte Sprache|Leistungsbeschreibung|Impressum|osaühing)/;
 
-function PlainText({ text }: { text: string }) {
-  const parts = keepTogether(text).split(GERMAN_TERMS);
+export function PlainText({ text }: { text: string }) {
+  const parts = keepTogether(text).split(FOREIGN_TERMS);
   if (parts.length === 1) return parts[0];
   // split() with one capture group puts every matched term at an odd index.
   return parts.map((part, index) =>
     index % 2 === 1 ? (
-      <span lang="de" key={index}>
+      <span lang={part === "osaühing" ? "et" : "de"} key={index}>
         {part}
       </span>
     ) : (

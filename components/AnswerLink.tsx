@@ -2,6 +2,7 @@
 
 import { CopyFallback } from "@/components/CopyFallback";
 import { Icon } from "@/components/icons";
+import { PlainText } from "@/components/RichText";
 import { buttons } from "@/content/en/shared";
 import { useCopy } from "@/lib/use-copy";
 
@@ -21,7 +22,7 @@ export function AnswerLink({ id, question, pageAddress }: AnswerLinkProps) {
       <a className="answer-link-anchor" href={`#${id}`} onClick={copy}>
         <Icon name="link" />
         <span className="visually-hidden">
-          {buttons.linkToAnswer}: {question}
+          {buttons.linkToAnswer}: <PlainText text={question} />
         </span>
       </a>
       <span className="copy-status" role="status">

@@ -28,7 +28,7 @@ export const contact = {
     title: "What happens then",
     items: [
       "We read your email and reply with questions.",
-      "If it could fit, we suggest a free 30-minute call.",
+      "If it could fit, we suggest a free 30‑minute call.",
       "You get a written offer, or the reason why not.",
     ],
   },

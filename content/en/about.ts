@@ -46,7 +46,7 @@ export const about = {
   company: {
     id: "company",
     title: "The company",
-    text: `${company.brand} is ${company.legalName}, Estonian register no. ${company.registerNumber}.`,
+    text: `${company.brand} is the brand of ${company.legalName}, registered in Estonia under no. ${company.registerNumber}. It builds fixed-price websites for research projects and institutes, from ${prices.project} net.`,
     facts: [
       { label: "Registered on", value: company.registeredOn },
       { label: "Address", value: `${company.street}, ${company.city}, ${company.country}` },

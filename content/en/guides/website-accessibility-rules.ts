@@ -9,9 +9,9 @@ export const accessibilityGuide: Guide = {
     path: "/guides/website-accessibility-rules",
   },
   title: "Which accessibility rules apply to a research website?",
-  shortAnswer: "It depends on who operates the website. A public-sector body must meet EN 301 549, which uses WCAG 2.1 AA today. In Germany, federal or state law adds duties such as an accessibility statement. For a private organisation, accessibility may still be a condition of its funding.",
+  shortAnswer: "It depends on who operates the website. A public-sector body must make its website accessible. The reference standard is EN 301 549, which uses WCAG 2.1 AA today. In Germany, federal or state law adds duties such as an accessibility statement. For a private organisation, accessibility may still be a condition of its funding.",
   published: "2026-12-25",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   sections: [
     {
       id: "covered",

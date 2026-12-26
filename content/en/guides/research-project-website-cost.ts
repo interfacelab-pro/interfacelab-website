@@ -10,9 +10,9 @@ export const costGuide: Guide = {
     path: "/guides/research-project-website-cost",
   },
   title: "How much does a research project website cost?",
-  shortAnswer: `Published figures range from €700 for a ready-made site to more than €50,000 for a site with a database. Our own project sites start at ${prices.project} net. Budget for the years after launch as well: hosting and our smaller maintenance plan add about €1,300 a year.`,
+  shortAnswer: `Published figures range from €700 for a ready-made site to more than €50,000 for a site with a database. Project sites from Interface Lab start at ${prices.project} net. Budget for the years after launch as well: hosting and our smaller maintenance plan add about €1,300 a year.`,
   published: "2026-12-25",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   sections: [
     {
       id: "figures",
@@ -42,7 +42,7 @@ export const costGuide: Guide = {
           type: "list",
           items: [
             "Page types: every new layout is designed, built and tested.",
-            "Languages: each one adds work in the editing system, the menus and the tests, plus a translation bill.",
+            "Languages: each one adds work in the editing system, the menus and the tests. Ask whether translation is included.",
             "Identity: if the project has no logo, someone designs one and gets it through the consortium.",
             "Functions: logins, databases and submissions need security and later support.",
             "Old content: moving 300 news items by hand can take longer than building the site.",
@@ -85,7 +85,7 @@ export const costGuide: Guide = {
         {
           type: "list",
           items: [
-            "Photos, translation and proofreading",
+            "Photos, video and paid fonts",
             "Licence fees for the editing system",
             "An independent accessibility audit, if your institution asks for one",
             "Sign language videos and Easy Language texts, if you are a German federal body",
@@ -122,7 +122,7 @@ export const costGuide: Guide = {
     },
   ],
   sources: [
-    { label: "ZOE Institute: tender specification, 2025 (PDF)", href: "https://zoe-institut.de/wp-content/uploads/2025/03/2025-OJS062-00201687-en-ts.pdf" },
+    { label: "ZOE Institute: contract notice, 2025 (PDF)", href: "https://zoe-institut.de/wp-content/uploads/2025/03/2025-OJS062-00201687-en-ts.pdf" },
     { label: "OPERAS: request for proposals, June 2026 (PDF)", href: "https://operas-eu.org/wp-content/uploads/2026/06/EDCH-RfP-202606.pdf" },
     { label: "University of Kassel: policy for external websites", href: "https://www.uni-kassel.de/hochschulverwaltung/themen/toolbox-fuer-oeffentlichkeitsarbeit/richtlinien-und-vorgaben/webpolicy-leitfaden-fuer-externe-webauftritte.html" },
     ...legal.horizonWebsite.sources,
@@ -132,7 +132,7 @@ export const costGuide: Guide = {
   sourcesChecked: "2026-12-25",
   related: {
     title: "Our own prices",
-    text: "Three starting prices, with everything that costs extra.",
+    text: "Three starting prices, and what is not included.",
     link: { label: "Offers and prices", href: "/pricing" },
   },
 };

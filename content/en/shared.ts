@@ -97,7 +97,7 @@ export const maintenanceHours = `${officeHours} The times above are reply and st
 
 export const links = {
   home: { label: "Home", href: "/" },
-  pricing: { label: "Offers & prices", href: "/pricing" },
+  pricing: { label: "Offers and prices", href: "/pricing" },
   services: { label: "Services", href: "/services" },
   procurement: { label: "For procurement", href: "/procurement" },
   /** "Work" again, once the page shows a project. */

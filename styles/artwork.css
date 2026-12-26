@@ -4,7 +4,6 @@
   position: relative;
   overflow: hidden;
   background: var(--color-black);
-  forced-color-adjust: none;
 }
 
 .sheets-picture {
@@ -13,6 +12,7 @@
   height: auto;
   margin-inline: auto;
   overflow: visible;
+  forced-color-adjust: none;
 }
 
 .sheets-print {
@@ -48,6 +48,13 @@
   color: var(--color-line);
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+@media (forced-colors: active) {
+  .sheets-caption {
+    background: Canvas;
+    color: CanvasText;
+  }
 }
 
 .sheets-caption-line {

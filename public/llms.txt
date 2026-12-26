@@ -2,17 +2,20 @@
 
 > Interface Lab designs and builds websites for publicly funded research projects and research institutes. The company behind it is InterfaceLab OÜ, registered in Estonia.
 
-All prices are net of VAT.
+All prices are net of VAT. InterfaceLab OÜ currently has no VAT ID.
 
 - Project site: from €4,500
 - Institute site: from €7,500
 - Platform: from €12,000
-- Included in every offer: writing, translation and proofreading with AI, moving the old website's content, making existing PDFs accessible, and our own accessibility audit with a report
-- Technical review: €290, credited to a project
+- Included in every offer, in the amounts the offer states: writing, translation and proofreading, moving the old website's content, making existing PDFs accessible, and our own accessibility audit with a report
+- Not included: photos, video, paid images and fonts, German Sign Language, Easy Language, legal texts and advice, hosting, domain and licence fees
+- Technical review: €290, deducted if you order a project within 90 days
 - Hourly rate: €85
 - Maintenance, optional: Care €99 per month (€1,188 per year, billed yearly), Care Plus from €500 per month (from €6,000 per year)
 - Hosting: for a Project site or Institute site, Hetzner Online GmbH in Nuremberg, Germany, by default, in the client's own account. For a Platform, the offer names the host
 - Default editing system: Sanity, a US company. It states that its content database runs in Belgium and lists the USA as a processing location
+- Use of AI: Claude, from the US company Anthropic, for research and drafts. The team directs it and reviews every text, and the client approves it
+- Source code and build: GitHub, a US company, by default
 - Accessibility: We build to WCAG 2.2 AA. The current legal reference, EN 301 549 v3.2.1, uses WCAG 2.1 AA.
 
 ## Offers

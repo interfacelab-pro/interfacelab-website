@@ -13,7 +13,7 @@ export const home = {
 
   hero: {
     title: "Research websites, paperwork included",
-    lead: "We design and build websites for research projects and institutes, and answer what purchasing and data protection will ask.",
+    lead: "Interface Lab builds websites for publicly funded research projects and institutes, and answers what purchasing and data protection will ask.",
     price: `From ${prices.project}, net of VAT`,
     action: buttons.seePrices,
     secondary: buttons.procurement,
@@ -37,7 +37,7 @@ export const home = {
         office: "Data protection",
         question: "Where does the data go?",
         href: "/procurement#data-protection",
-        answer: "By default, Hetzner in Germany and two US companies: Sanity for editing and GitHub for the code.",
+        answer: "By default, Hetzner in Germany and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
       },
       {
         office: "Accessibility",
@@ -46,7 +46,7 @@ export const home = {
         answer: "We do, by hand and with a tool. You get the report.",
       },
     ],
-    close: { label: "Open the page to forward", href: "/procurement" },
+    close: { label: "Open the procurement page", href: "/procurement" },
   },
 
   offers: {
@@ -85,8 +85,8 @@ export const home = {
       { id: "accessibility-report", title: "Accessibility report", text: "At launch, with the open points" },
       { id: "instructions", title: "Instructions", text: "At launch, to run the site without us" },
     ] as const,
-    text: "The code and accounts are yours too.",
-    link: { label: "What happens if we stop?", href: "/procurement#continuity" },
+    text: "The code is yours after the final payment. Hosting, domain and the Sanity account are in your name.",
+    link: { label: "What if Interface Lab stops working?", href: "/procurement#continuity" },
   },
 
   contact: {

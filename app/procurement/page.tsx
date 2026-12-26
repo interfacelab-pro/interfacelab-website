@@ -7,7 +7,7 @@ import { Fold } from "@/components/Fold";
 import { Icon } from "@/components/icons";
 import { OpenAll } from "@/components/OpenAll";
 import { PrintButton } from "@/components/PrintButton";
-import { RichText } from "@/components/RichText";
+import { PlainText, RichText } from "@/components/RichText";
 import { procurement } from "@/content/en/procurement";
 import { buttons, ui } from "@/content/en/shared";
 import { formatDate } from "@/lib/href";
@@ -56,7 +56,7 @@ export default function ProcurementPage() {
               </h2>
               {section.questions.map((item) => (
                 <article className="answer" id={item.id} key={item.id}>
-                  <h3 className="item-title answer-question">{item.question}</h3>
+                  <h3 className="item-title answer-question"><PlainText text={item.question} /></h3>
                   <div className="answer-text">
                     <p className="prose-text">
                       <RichText text={item.short} />
@@ -67,7 +67,7 @@ export default function ProcurementPage() {
                         summary={
                           <>
                             {buttons.fullAnswer}
-                            <span className="visually-hidden">: {item.question}</span>
+                            <span className="visually-hidden">: <PlainText text={item.question} /></span>
                           </>
                         }
                       >

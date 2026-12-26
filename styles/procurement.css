@@ -61,6 +61,13 @@
   margin: -0.625rem max(-0.75rem, var(--gutter) * -0.6) 0 0;
 }
 
+/* The button is taller than one line and must not push the answer down. */
+@media (width < 48em) {
+  .answer .answer-link {
+    margin-bottom: -0.625rem;
+  }
+}
+
 .answer .copy-status {
   position: absolute;
   z-index: 1;

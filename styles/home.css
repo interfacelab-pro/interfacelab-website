@@ -371,6 +371,17 @@
   }
 }
 
+/* All four names fit on one line. */
+@media (48em <= width < 64em) {
+  .documents {
+    column-gap: var(--grid-gap);
+  }
+
+  .document .item-title {
+    font-size: 1.125rem;
+  }
+}
+
 @media (min-width: 64em) {
   .document-picture {
     max-width: 17rem;

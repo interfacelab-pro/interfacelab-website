@@ -33,7 +33,7 @@ export default function PricingPage() {
     <>
       <JsonLd
         data={serviceJsonLd({
-          name: pricing.title,
+          name: "Website design and development for research projects and institutes",
           description: pricing.meta.description,
           path: pricing.meta.path,
           offers: [

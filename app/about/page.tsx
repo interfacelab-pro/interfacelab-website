@@ -22,7 +22,7 @@ export default function AboutPage() {
             {people.title}
           </h2>
           <div className="people-picture band picture">
-            <Picture name="people" />
+            <Picture name="people" first />
           </div>
         </div>
         <div className="people-copy">

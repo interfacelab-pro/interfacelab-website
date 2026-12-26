@@ -11,7 +11,7 @@ export const specificationGuide: Guide = {
   title: "What to put in a research website specification",
   shortAnswer: "Two to four pages are enough for a small site. State the purpose, the page types, the fixed requirements and what you will check before you pay. Leave the technical solution to the supplier, unless your IT department has set one.",
   published: "2026-12-25",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   sections: [
     {
       id: "why",
@@ -118,13 +118,13 @@ export const specificationGuide: Guide = {
       id: "compare",
       title: "How do we compare the offers?",
       body: [
-        { type: "p", text: ["Fix the criteria before the offers arrive. Two published calls show how project buyers do it. The ", { label: "ZOE Institute", href: "https://zoe-institut.de/wp-content/uploads/2025/03/2025-OJS062-00201687-en-ts.pdf" }, " gave 40% to price, 30% to experience and technical background, and 10% each to public or EU project experience, language, and inclusive, barrier-free design. ", { label: "OPERAS", href: "https://operas-eu.org/wp-content/uploads/2026/06/EDCH-RfP-202606.pdf" }, " gave 30 points to price and 14 each to accessibility, to design and to the implementation plan."] },
+        { type: "p", text: ["Fix the criteria before the offers arrive. Two published calls show how project buyers do it. The ", { label: "ZOE Institute (PDF)", href: "https://zoe-institut.de/wp-content/uploads/2025/03/2025-OJS062-00201687-en-ts.pdf" }, " gave 40% to price, 30% to experience and technical background, and 10% each to public or EU project experience, language, and inclusive, barrier-free design. ", { label: "OPERAS (PDF)", href: "https://operas-eu.org/wp-content/uploads/2026/06/EDCH-RfP-202606.pdf" }, " gave 30 points to price and 14 each to accessibility, to design and to the implementation plan."] },
         { type: "p", text: ["For a small order, a table with price, missing items and open questions may be enough. Your purchasing office knows which form it needs. For the budget itself, see ", { label: "how much a research project website costs", href: "/guides/research-project-website-cost" }, "."] },
       ],
     },
   ],
   sources: [
-    { label: "ZOE Institute: tender specification, 2025 (PDF)", href: "https://zoe-institut.de/wp-content/uploads/2025/03/2025-OJS062-00201687-en-ts.pdf" },
+    { label: "ZOE Institute: contract notice, 2025 (PDF)", href: "https://zoe-institut.de/wp-content/uploads/2025/03/2025-OJS062-00201687-en-ts.pdf" },
     { label: "OPERAS: request for proposals, June 2026 (PDF)", href: "https://operas-eu.org/wp-content/uploads/2026/06/EDCH-RfP-202606.pdf" },
     ...legal.wcagLegalVersion.sources,
     ...legal.cookieConsent.sources,

@@ -1,4 +1,5 @@
 import { Pending, isPending } from "@/components/Pending";
+import { PlainText } from "@/components/RichText";
 import type { Pending as PendingFact } from "@/content/en/types";
 
 type FactsProps = {
@@ -13,7 +14,7 @@ export function Facts({ items }: FactsProps) {
         <div className="facts-row" key={label}>
           <dt className="facts-label">{label}</dt>
           <dd className="facts-value">
-            {isPending(value) ? <Pending id={value.id} needs={value.needs} /> : value}
+            {isPending(value) ? <Pending id={value.id} needs={value.needs} /> : <PlainText text={value} />}
           </dd>
         </div>
       ))}

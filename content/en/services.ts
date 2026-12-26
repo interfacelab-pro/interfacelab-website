@@ -61,11 +61,11 @@ const items: Service[] = [
   {
     id: "migration",
     title: "Migration",
-    text: "Nobody supports the old system, or nobody has the password. We move the content, and old links still work.",
+    text: "Nobody supports the old system, or nobody has the password. We move the agreed pages and redirect their old links.",
     limit: "Included in all three offers.",
     receive: "a page inventory, moved content and redirects.",
     details: [
-      "We list the existing pages and agree with you what to keep. Old addresses lead to the new ones, so links in publications still work. The offer states how many pages we move. ",
+      "We list the existing pages and agree with you what to keep. If you control the old address, links to moved pages lead to the new ones. The offer states how many pages we move. ",
       { label: "What every offer includes", href: "/pricing#included" },
     ],
     need: "access to the old site or its hosting, and a decision on what may be deleted. Without access, we look for another way first.",

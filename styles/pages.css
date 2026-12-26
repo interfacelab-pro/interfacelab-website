@@ -68,6 +68,20 @@
   }
 }
 
+@media (min-width: 64em) {
+  .service-copy {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .service-copy > * {
+    grid-column: 5 / -1;
+  }
+
+  .service-copy > .section-title {
+    grid-area: 1 / 1 / span 2 / span 4;
+  }
+}
+
 /* ---------- About ---------- */
 /* As wide as the page, so the line reaches both edges. */
 .people-stage > .section-title,
@@ -161,6 +175,20 @@
 @media (min-width: 48em) {
   .line {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .people-copy {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .people-copy > :first-child {
+    grid-column: 1 / span 8;
+  }
+
+  .people-text {
+    grid-column: 9 / -1;
   }
 }
 
@@ -279,6 +307,10 @@
   color: var(--color-black);
 }
 
+.contact-step:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
 .contact-step-number {
   font-family: var(--font-display);
   font-size: var(--size-heading);
@@ -293,7 +325,12 @@
 @media (min-width: 64em) {
   .contact {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    padding-block: var(--space-7) var(--space-9);
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  .form,
+  .form-result {
+    max-width: none;
   }
 
   .contact-side {
@@ -372,6 +409,12 @@
 .breadcrumb-item:not(.breadcrumb-current)::after {
   content: "/" / "";
   margin-left: var(--space-2);
+}
+
+@media (width < 40em) {
+  .breadcrumb-item:nth-last-child(2)::after {
+    content: none;
+  }
 }
 
 @media (min-width: 40em) {
@@ -506,9 +549,12 @@
     padding-block: var(--space-4) var(--space-9);
   }
 
-  .guide-title,
-  .guide-answer {
+  .guide-title {
     max-width: calc((100% + var(--grid-gap)) / 12 * 9 - var(--grid-gap));
+  }
+
+  .guide-answer {
+    max-width: calc((100% + var(--grid-gap)) / 12 * 8 - var(--grid-gap));
   }
 
   .guide {

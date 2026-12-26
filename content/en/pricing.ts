@@ -21,7 +21,7 @@ const questions: Question[] = [
     id: "how-much",
     question: "What does a project website cost?",
     answer: [
-      { type: "p", text: `A Project site starts at ${prices.project} net of VAT. The written offer fixes the price for the scope we agree. We quote a later change before we start on it.` },
+      { type: "p", text: `A Project site from Interface Lab starts at ${prices.project} net of VAT. The written offer fixes the price for the scope we agree. We quote a later change before we start on it.` },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const pricing = {
         name: "Institute site",
         price: prices.institute,
         text: "For an institute, programme or foundation that needs an identity and more languages.",
-        limit: "Translation with AI is included.",
+        limit: "Logo and brand guidelines included.",
         action: { label: "Ask about the Institute site", href: "/contact?offer=institute-site#form" },
       },
       {
@@ -104,7 +104,7 @@ export const pricing = {
     items: [
       "Design for phone and desktop",
       "An editing system, by default Sanity",
-      "Writing, translation and proofreading with AI",
+      "Writing, translation and proofreading",
       "Moving your old website's content",
       "Built to WCAG 2.2 AA",
       "Our own accessibility audit, with a report",
@@ -113,9 +113,9 @@ export const pricing = {
       "No tracking by default",
       "One named contact",
       "Training, code, access and written instructions",
-      "30 days of support after launch",
+      "Defects fixed at no cost, for at least 30 days",
     ],
-    note: "You check and approve every text. The offer states how many pages we move and how many PDFs we work on.",
+    note: "We use AI to work faster. Our team directs it and reviews every text, and you approve it. The offer states the languages, how many pages we write and move, and how many PDFs we work on.",
   },
 
   exclusions: {

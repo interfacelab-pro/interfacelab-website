@@ -32,6 +32,8 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const [errors, setErrors] = useState<ErrorField[]>([]);
+  /** Read out when focus is already in the first wrong field, so nothing else announces the error. */
+  const [announcement, setAnnouncement] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const { fields } = form;
 
@@ -63,6 +65,10 @@ export function ContactForm() {
 
     const invalid = (["name", "message"] as const).filter((name) => !read(name));
     setErrors(invalid);
+    // A changing last character makes a repeated message count as new.
+    setAnnouncement((previous) =>
+      invalid.length ? invalid.map((name) => form.errors[name]).join(" ") + (previous.endsWith("\u00a0") ? "" : "\u00a0") : "",
+    );
     if (invalid[0]) {
       const first = event.currentTarget.elements.namedItem(invalid[0]);
       if (first instanceof HTMLElement) first.focus();
@@ -108,6 +114,9 @@ export function ContactForm() {
         onSubmit={onSubmit}
       >
         <p className="form-required">{form.requiredHint}</p>
+        <p className="visually-hidden" role="status">
+          {announcement}
+        </p>
 
         <div className="field">
           <label className="field-label" htmlFor="field-name">

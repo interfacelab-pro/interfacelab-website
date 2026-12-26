@@ -4,7 +4,7 @@ import { legal, legalDisclaimer } from "./legal-facts";
 import { buttons, company, links, maintenanceHours, maintenancePlans, prices } from "./shared";
 
 const meta: Meta = {
-  title: "For procurement and data protection",
+  title: "Research website supplier: procurement, data protection",
   description: "Supplier details, prices, hosting, personal data, processor contract, accessibility, updates, ownership and exit. One page to forward or print.",
   path: "/procurement",
 };
@@ -96,7 +96,7 @@ const sections: ProcurementSection[] = [
               ["Maintenance, Care Plus", `from ${prices.carePlusMonth} per month (from ${prices.carePlusYear} per year)`],
             ],
           },
-          { type: "p", text: ["The offer states a fixed price, with design and build as separate lines, and lists what is excluded. ", { label: "Compare the three offers", href: "/pricing#compare" }] },
+          { type: "p", text: ["The offer states a fixed price, with design and build as separate lines. Included, in the amounts the offer states: writing and translation, moving old content, accessible PDFs and our accessibility audit. Not included: photos, video, paid images and fonts, German Sign Language and Easy Language, legal texts, and hosting, domain and licence fees. ", { label: "Compare the three offers", href: "/pricing#compare" }] },
         ],
       },
       {
@@ -118,6 +118,14 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "timeline",
+        question: "How long does it take?",
+        short: "The written offer contains a timeline built around your launch date.",
+        answer: [
+          { type: "p", text: "Two things move it most: when your texts and images arrive, and how fast your partners approve." },
+        ],
+      },
+      {
         id: "scope-changes",
         question: "What if the scope changes?",
         short: `We quote changes in writing first, at ${prices.hourly} an hour net. Without your written approval, scope and price stand.`,
@@ -133,10 +141,10 @@ const sections: ProcurementSection[] = [
       {
         id: "cancellation",
         question: "Can we cancel during the project?",
-        short: "Yes. The cost depends on the stage, and on whether you are a public or a private client.",
+        short: "Yes. The cost depends on the stage, and on your payment plan.",
         answer: [
-          { type: "p", text: `Public bodies pay for accepted deliverables, and for the hours already worked on the next one at ${prices.hourly} per hour.` },
-          { type: "p", text: `Private organisations that cancel before they approve the design lose the 30% deposit. We invoice nothing more. After approval, we invoice all hours worked since the order at ${prices.hourly} per hour and deduct everything you have paid, including the deposit.` },
+          { type: "p", text: `Public bodies and grant-funded projects pay for accepted deliverables, and for the hours already worked on the next one at ${prices.hourly} per hour.` },
+          { type: "p", text: `Other private organisations that cancel before they approve the design lose the 30% deposit. We invoice nothing more. After approval, we invoice all hours worked since the order at ${prices.hourly} per hour and deduct everything you have paid, including the deposit.` },
           { type: "p", text: `Example: a Project site costs ${prices.project} net, and you paid a deposit of €1,350. You cancel after approving the design, before the second payment. We have worked 40 hours, which is €3,400. We deduct the €1,350, and you pay €2,050.` },
         ],
       },
@@ -149,7 +157,7 @@ const sections: ProcurementSection[] = [
       {
         id: "hosting",
         question: "Where is the website hosted?",
-        short: "By default with Hetzner, in Nuremberg, Germany. For a Platform, the offer names the host.",
+        short: "Interface Lab sets up hosting with Hetzner in Nuremberg, Germany, by default, in your own account. For a Platform, the offer names the host.",
         answer: [
           { type: "p", text: "The default applies to a Project site or Institute site. Hetzner Online GmbH is a German company. The account is yours: we set it up and you accept the contract. Backups stay in the EU. Hetzner's data centre operation is certified to ISO 27001." },
           { type: "p", text: "Alternatives are mittwald, also in Germany, or your own servers. A Platform can need a different kind of hosting. In every case you know the provider and the location before you sign." },
@@ -159,7 +167,7 @@ const sections: ProcurementSection[] = [
       {
         id: "subprocessors",
         question: "Who else processes data?",
-        short: "By default, Hetzner in Germany and two US companies: Sanity for editing and GitHub for the code.",
+        short: "By default, Hetzner in Germany and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
         answer: [
           { type: "p", text: "These are the defaults for a Project site or Institute site. The offer lists the providers for your site." },
           {
@@ -171,6 +179,7 @@ const sections: ProcurementSection[] = [
               ["The same, as an alternative", "Mittwald CM Service GmbH & Co. KG, Germany", "Germany"],
               ["Editing system (CMS)", "Sanity US Inc., USA", "Belgium (primary) and USA, with cached copies in other countries"],
               ["Source code and build of the website", "GitHub, Inc., USA", "USA"],
+              ["AI help with research and texts (Claude)", "Anthropic, USA", "Stated in the offer"],
             ],
           },
           { type: "p", text: "For online subscriptions, the contract is with Sanity US Inc., San Francisco. Sanity states that its content database currently runs in Belgium, on Google Cloud. It also lists the United States as a processing location, and some providers it uses are in the US. Its processor contract includes the EU standard contractual clauses." },
@@ -190,6 +199,15 @@ const sections: ProcurementSection[] = [
             ],
           },
           { type: "p", text: "A Platform can process more. We list those data fields with you before the design starts." },
+        ],
+      },
+      {
+        id: "ai",
+        question: "Do you use AI?",
+        short: "Yes. We use Claude, from the US company Anthropic, to research and draft faster. Our team directs it and reviews every text.",
+        answer: [
+          { type: "p", text: "We set the direction, check the facts against their sources and edit the wording. Nothing goes online until you approve it." },
+          { type: "p", text: "The offer states which contract applies and where the data is processed. If you do not want AI used on your texts, tell us before the offer. This can change the price." },
         ],
       },
       {
@@ -316,7 +334,7 @@ const sections: ProcurementSection[] = [
       },
       {
         id: "continuity",
-        question: "What if you stop working with us?",
+        question: "What if Interface Lab stops working?",
         short: "Your website stays online. Hosting, domain and the Sanity account are in your name, and another developer can continue.",
         answer: [
           { type: "p", text: "The developer works from the code and the instructions, and the content in Sanity can be exported. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
