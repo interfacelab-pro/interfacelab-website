@@ -1,0 +1,138 @@
+/* The project on Home and Work: real screens, large, on one ground colour. */
+.project-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--grid-gap);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: var(--space-section) var(--gutter) var(--space-7);
+}
+
+.project-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.08),
+    0 24px 48px -12px rgb(0 0 0 / 0.3),
+    0 60px 100px -30px rgb(0 0 0 / 0.35);
+}
+
+.project-caption {
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: var(--space-4) var(--gutter) 0;
+  color: var(--color-quiet);
+  font-size: var(--size-small);
+}
+
+/* A phone shows the site on a phone, large enough to read. */
+.project-pair {
+  padding: 11vw;
+}
+
+.project-pair .project-screen:first-child {
+  display: none;
+}
+
+.project-pair .project-screen:last-child,
+.project-phones .project-screen {
+  border-radius: clamp(1.125rem, 2vw, 2rem);
+}
+
+/* The screen runs off the lower edge of its ground. */
+.project-wide {
+  padding: 9vw 0 0 5vw;
+}
+
+/* On a phone the wide screen runs off the right edge as well, so its headline can be read. */
+.project-wide .project-screen {
+  width: 160%;
+  max-width: none;
+  border-radius: 6px 0 0 0;
+}
+
+.project-phones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 11vw;
+}
+
+.project-phones .project-screen:not(:first-child) {
+  display: none;
+}
+
+.project-gallery {
+  display: grid;
+  gap: var(--space-7);
+  padding-bottom: var(--space-section);
+}
+
+@media (min-width: 37.5em) {
+  .project-pair {
+    height: 40vw;
+    padding: 0;
+  }
+
+  .project-pair .project-screen {
+    position: absolute;
+  }
+
+  .project-pair .project-screen:first-child {
+    bottom: 0;
+    left: min(var(--edge), 5.6vw);
+    display: block;
+    width: 69vw;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .project-pair .project-screen:last-child {
+    top: 4vw;
+    right: min(var(--edge), 5.6vw);
+    width: 15vw;
+  }
+
+  .project-wide {
+    padding: 6vw 10vw 0;
+  }
+
+  .project-wide .project-screen {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .project-phones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6vw;
+    padding: 7vw 8vw;
+  }
+
+  .project-phones .project-screen:not(:first-child) {
+    display: block;
+  }
+}
+
+@media (min-width: 48em) {
+  .project-head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .project-head > .section-title {
+    grid-column: 1 / span 6;
+  }
+
+  .project-side {
+    grid-column: 8 / -1;
+  }
+
+  .project-gallery {
+    gap: var(--space-8);
+  }
+}

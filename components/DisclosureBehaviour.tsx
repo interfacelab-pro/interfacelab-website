@@ -2,19 +2,22 @@
 
 import { useEffect } from "react";
 
-/** Opens the question named in the address, and all questions while printing. */
+const FOLDS = "main details";
+
+/** Opens the fold named in the address, and all folds while printing. In the layout, so on every page. */
 export function DisclosureBehaviour() {
   useEffect(() => {
     const openFromHash = () => {
       const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-      if (!(target instanceof HTMLDetailsElement)) return;
-      target.open = true;
+      const fold = target?.matches(".answer") ? target.querySelector("details") : target?.closest<HTMLDetailsElement>(FOLDS);
+      if (!target || !fold) return;
+      fold.open = true;
       target.scrollIntoView();
     };
 
     let openedForPrint: HTMLDetailsElement[] = [];
     const beforePrint = () => {
-      openedForPrint = [...document.querySelectorAll<HTMLDetailsElement>("details.question:not([open])")];
+      openedForPrint = [...document.querySelectorAll<HTMLDetailsElement>(`${FOLDS}:not([open])`)];
       openedForPrint.forEach((details) => {
         details.open = true;
       });

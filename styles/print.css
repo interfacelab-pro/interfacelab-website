@@ -7,15 +7,16 @@
   :root {
     --size-title: 26pt;
     --size-display: 18pt;
-    --size-line: 18pt;
+    --size-line: 14pt;
     --size-statement: 14pt;
-    --size-heading: 14pt;
+    --size-heading: 12pt;
     --size-subheading: 12pt;
     --size-lead: 11pt;
     --size-body: 10.5pt;
     --size-small: 9.5pt;
     --size-fine: 9pt;
     --space-section: 9mm;
+    --space-head: 5mm;
     --space-9: 9mm;
     --space-8: 8mm;
     --space-7: 6mm;
@@ -24,9 +25,10 @@
     --edge: 0mm;
     --color-text: #000000;
     --color-quiet: #333333;
+    --color-inverse-text: #000000;
     --color-inverse-quiet: #333333;
     --color-line: #999999;
-    --color-inverse-line: #999999;
+    --color-line-plan: #999999;
     --color-surface: #ffffff;
     --color-black: #000000;
     --shadow-sheet: none;
@@ -54,10 +56,36 @@
   .closing,
   .related,
   .hero-object,
+  .project-home,
   .sheets,
-  .question-icon,
+  .picture,
+  .fold-mark,
   .contact-form {
     display: none !important;
+  }
+
+  /* Folded text is part of the document, also where no script opens it. */
+  details:not([open])::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  .fold-inline > .fold-summary {
+    display: none;
+  }
+
+  .fold-row > .fold-summary {
+    min-height: 0;
+    padding-block: 2.5mm 1mm;
+    break-after: avoid;
+  }
+
+  .fold-inline {
+    margin-block: 2mm 0;
+  }
+
+  .fold-inline > .fold-body {
+    padding: 0;
   }
 
   .print-masthead {
@@ -82,17 +110,13 @@
   }
 
   /* Black sections become black text on white. */
-  .checks,
-  .included,
-  .service-dark,
-  .service-dark:nth-of-type(odd),
-  .service:nth-of-type(even),
-  .not-a-fit {
+  .ground-black,
+  .ground-soft {
     background: none;
     color: #000000;
   }
 
-  .check-text {
+  .ground-black :is(h2, h3, .item-title, .label, .fold-summary, .inline-link) {
     color: #000000;
   }
 
@@ -112,17 +136,11 @@
   li,
   tr,
   .facts-row,
-  .offer,
   .check,
-  .decision,
   .plan,
-  .process-step,
-  .included-inner,
-  .review-inner,
-  .upkeep-plan .facts,
-  .hourly,
+  .process-detail,
   .prose-table,
-  .answer:not(#handover, #supplier-details, #prices, #subprocessors) {
+  .answer:not(#handover, #supplier-details, #prices, #subprocessors, #updates) {
     break-inside: avoid;
   }
 
@@ -137,117 +155,66 @@
   }
 
   .answer:target::before,
-  .question:target::before {
+  .fold-row:target::before {
     display: none;
   }
 
-  .upkeep-price,
-  .upkeep-year {
-    break-after: avoid;
-  }
-
-  .compare-note {
-    margin-top: 3mm;
-    break-before: avoid;
-  }
-
   /* A grid moves to the next page as a whole. Blocks fill the page. */
-  .who-inner,
-  .after-inner,
-  .after-list,
-  .upkeep-plans,
-  .service-inner {
+  .page-head,
+  .rows,
+  .dossier,
+  .answer,
+  .guide,
+  .legal-head,
+  .legal,
+  .upkeep-plan {
     display: block;
   }
 
-  .who-title,
-  .after-title,
-  .service-title {
-    margin-bottom: 5mm;
-  }
-
-  .who-note,
-  .after-item + .after-item,
-  .upkeep-plan + .upkeep-plan {
-    margin-top: 5mm;
-  }
-
-  .after-item,
-  .who-item {
-    break-inside: avoid;
-  }
-
-  .service-title {
-    font-size: 26pt;
-  }
-
-  .artefact-sheet {
-    padding: 6mm;
-    border: 0.5pt solid #999999;
-    zoom: 0.75;
-  }
-
-  .artefact-caption {
-    margin-top: 3mm;
-    break-before: avoid;
-  }
-
-  .map-branch {
-    padding-block: 1.5mm 0;
-  }
-
-  /* One column, whatever the paper width resolves to. */
-  .dossier-head,
+  .page-head,
   .dossier,
   .guide,
   .legal {
-    display: block;
-    padding: 0;
+    padding-inline: 0;
+    padding-top: 0;
   }
 
-  .dossier-title {
-    max-width: none;
+  .page-head {
+    padding-bottom: 9mm;
   }
 
-  .dossier-about,
-  .dossier-intro {
-    margin-top: 4mm;
+  .rows > .section-title {
+    margin-bottom: 4mm;
   }
 
   .dossier-section {
-    margin-top: 11mm;
-    padding-top: 4mm;
+    margin-top: 9mm;
+  }
+
+  .dossier-section-title {
+    margin-bottom: 3mm;
   }
 
   .answer {
-    margin-top: 7mm;
-  }
-
-  .included-list {
-    gap: 2mm;
-  }
-
-  .included-item,
-  .question-title {
-    font-size: 12pt;
-    letter-spacing: 0;
+    padding-block: 3.5mm;
   }
 
   .answer-question {
     margin-bottom: 1.5mm;
-    font-size: 12pt;
-    letter-spacing: 0;
   }
 
   .prose-text,
   .prose-list,
   .prose-note,
   .facts,
+  .page-lead,
+  .fold-row > .fold-body,
   .dossier-disclaimer {
     max-width: none;
   }
 
   .facts {
+    container-type: normal;
     gap: 1.25mm;
   }
 
@@ -267,19 +234,70 @@
     font-weight: 600;
   }
 
-  .question-answer {
-    padding: 0 0 4mm;
+  .compare-note {
+    margin-top: 3mm;
+    break-before: avoid;
   }
 
-  .question-summary {
-    min-height: 0;
-    padding-block: 3mm 1mm;
+  /* Without their pictures the offers stand in one row, at any paper width. */
+  .price-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 8mm;
   }
 
-  .review-price,
-  .upkeep-price {
-    font-size: 26pt;
-    line-height: 1.1;
+  .price-offer {
+    display: block;
+    break-inside: avoid;
+  }
+
+  .people-stage {
+    padding-block: 4mm;
+    border-bottom-width: 1pt;
+  }
+
+  .people-copy {
+    padding-block: 4mm 8mm;
+  }
+
+  .people-name {
+    font-size: 24pt;
+  }
+
+  .people-text {
+    margin-top: 0;
+    font-size: inherit;
+  }
+
+  /* The bars are the one picture that carries figures. */
+  .plan-step {
+    print-color-adjust: exact;
+  }
+
+  .scope {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm 8mm;
+  }
+
+  .scope-list {
+    margin-top: 4mm;
+  }
+
+  .scope-item {
+    padding-block: 1.5mm;
+  }
+
+  .scope-note {
+    grid-column: 2;
+  }
+
+  .compare-price {
+    display: block;
+    font-weight: 400;
+  }
+
+  .compare-table,
+  .payment {
+    break-inside: avoid;
   }
 
   /* The comparison always prints in four columns with a repeated head. */
@@ -322,23 +340,13 @@
   }
 }
 
-/* Sheets and the study keep their colours on paper. Home and pricing leave their sample out. */
+/* The project keeps its colours on paper. */
 @media print {
-  .preview,
-  .showcase,
-  .report-stack::before {
-    display: none;
-  }
-
-  .hero,
-  .service {
+  .hero {
     overflow: visible;
   }
 
-  .service,
-  .study-stage,
-  .artefact,
-  .artefact-sheet {
+  .project-stage {
     break-inside: avoid;
     print-color-adjust: exact;
   }

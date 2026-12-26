@@ -33,6 +33,8 @@ export const prices = {
 /**
  * Maintenance plans, smaller one first. Used by /pricing and /procurement.
  * Both plans have the same fields, and `terms` has the same labels in the same order.
+ * /pricing shows `changes` and the term in the open and folds the rest.
+ * /procurement prints `terms` as a table.
  */
 export const maintenancePlans = [
   {
@@ -42,7 +44,8 @@ export const maintenancePlans = [
     price: prices.careMonth,
     unit: "per month",
     perYear: `${prices.careYear} a year, billed yearly in advance`,
-    text: "Keeps a finished website safe and online, with a few small changes.",
+    text: "For a finished website.",
+    changes: "3 hours of small changes a year",
     includes: [
       "Four planned rounds of updates a year, each with a test of the main pages",
       "Critical security fixes that affect your site",
@@ -57,6 +60,7 @@ export const maintenancePlans = [
       { label: "Term", value: "12 months, no automatic renewal" },
       { label: "Notice", value: "None needed, it ends on the agreed date" },
     ],
+    unusedHours: "",
   },
   {
     id: "care-plus",
@@ -66,6 +70,7 @@ export const maintenancePlans = [
     unit: "per month",
     perYear: `From ${prices.carePlusYear} a year`,
     text: "For a website that changes every month.",
+    changes: "4 hours of small changes a month",
     includes: [
       "Everything in Care, with updates every month",
       "Help with content and small new features within the monthly hours",
@@ -80,11 +85,15 @@ export const maintenancePlans = [
       { label: "Term", value: "3 months minimum, then month to month" },
       { label: "Notice", value: "1 month to the end of a month" },
     ],
+    /** Part of "Small changes" in `terms`; /pricing folds it as a line of its own. */
+    unusedHours: "last until the end of the quarter",
   },
 ];
 
-export const maintenanceHours =
-  "We work Monday to Friday, 9:00 to 17:00 Central European Time, except Estonian public holidays and closing days we announce in advance. The times above are reply and start times, not repair times. There is no service at night or on weekends.";
+export const officeHours =
+  "We work Monday to Friday, 9:00 to 17:00 Central European Time, except Estonian public holidays and closing days we announce in advance.";
+
+export const maintenanceHours = `${officeHours} The times above are reply and start times, not repair times. There is no service at night or on weekends.`;
 
 export const links = {
   home: { label: "Home", href: "/" },
@@ -138,6 +147,9 @@ export const buttons = {
   messageCopied: "Message copied",
   copyFallback: "Press Ctrl+C or Cmd+C to copy",
   linkToAnswer: "Link to this answer",
+  openAll: "Open all answers",
+  closeAll: "Close all answers",
+  fullAnswer: "Full answer",
 };
 
 export const ui = {
@@ -152,14 +164,13 @@ export const ui = {
   pendingLabel: "To be confirmed",
   from: "From",
   fromYou: "From you:",
-  net: "net of VAT",
 };
 
 /** Contact form. It composes an email in the visitor's own mail program. */
 export const form = {
   title: "Prefer a form?",
-  explanation: "This form sends nothing to us. It opens an email in your mail program, and you send it.",
-  requiredHint: "All fields are required unless marked optional.",
+  explanation: "It sends nothing to us. It opens an email, and you send it.",
+  requiredHint: "Required unless marked optional.",
   optional: "(optional)",
   fields: {
     name: { label: "Your name", autocomplete: "name", required: true },
@@ -177,11 +188,11 @@ export const form = {
       ],
     },
     deadline: {
-      label: "Launch date or deadline",
-      hint: "For example: March 2027, or not fixed",
+      label: "Launch date",
+      hint: "For example: March 2027",
       required: false,
     },
-    message: { label: "Message", hint: "What you need and what already exists", required: true },
+    message: { label: "Message", hint: "What you need, and what exists", required: true },
   },
   submit: "Open email",
   errors: {

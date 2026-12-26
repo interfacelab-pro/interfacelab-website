@@ -4,18 +4,20 @@ type Compare = (typeof pricing)["compare"];
 const offerKeys = ["project", "institute", "platform"] as const;
 
 /** Four columns from 768px. Below that each row is a block, with the offer name beside each value. */
-export function CompareTable({ caption, columns, rows }: Pick<Compare, "caption" | "columns" | "rows">) {
+export function CompareTable({ caption, feature, columns, rows }: Pick<Compare, "caption" | "feature" | "columns" | "rows">) {
   return (
     <table className="compare-table" role="table">
       <caption className="visually-hidden">{caption}</caption>
       <thead className="compare-head" role="rowgroup">
         <tr role="row">
           <th className="compare-column" role="columnheader" scope="col">
-            <span className="visually-hidden">{columns.feature}</span>
+            <span className="visually-hidden">{feature}</span>
           </th>
           {offerKeys.map((key) => (
             <th className="compare-column" role="columnheader" scope="col" key={key}>
-              {columns[key]}
+              {columns[key].name}
+              <span className="visually-hidden">, </span>
+              <span className="compare-price">{columns[key].price}</span>
             </th>
           ))}
         </tr>
@@ -28,7 +30,7 @@ export function CompareTable({ caption, columns, rows }: Pick<Compare, "caption"
             </th>
             {offerKeys.map((key) => (
               <td className="compare-cell" role="cell" key={key}>
-                <span className="compare-offer">{columns[key]}</span>
+                <span className="compare-offer">{columns[key].name}</span>
                 <span>{row[key]}</span>
               </td>
             ))}

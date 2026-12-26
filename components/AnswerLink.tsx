@@ -1,6 +1,7 @@
 "use client";
 
 import { CopyFallback } from "@/components/CopyFallback";
+import { Icon } from "@/components/icons";
 import { buttons } from "@/content/en/shared";
 import { useCopy } from "@/lib/use-copy";
 
@@ -16,15 +17,17 @@ export function AnswerLink({ id, question, pageAddress }: AnswerLinkProps) {
   const address = `${pageAddress}#${id}`;
   const { state, copy } = useCopy(address);
   return (
-    <p className="answer-link">
+    <div className="answer-link">
       <a className="answer-link-anchor" href={`#${id}`} onClick={copy}>
-        {buttons.linkToAnswer}
-        <span className="visually-hidden">: {question}</span>
+        <Icon name="link" />
+        <span className="visually-hidden">
+          {buttons.linkToAnswer}: {question}
+        </span>
       </a>
       <span className="copy-status" role="status">
         {state === "copied" ? buttons.linkCopied : ""}
       </span>
       {state === "failed" ? <CopyFallback value={address} /> : null}
-    </p>
+    </div>
   );
 }

@@ -7,7 +7,7 @@ const APPROACH = "0px 0px 50% 0px";
 /** A block arrives once this much of the screen is above its top edge. */
 const ENTER = "0px 0px -6% 0px";
 /** Layered objects wait until enough of them shows for the settling to be seen. */
-const OBJECTS = ".showcase-stage, .study-stage, .artefact";
+const OBJECTS = ".project-stage";
 const ENTER_OBJECT = "0px 0px -28% 0px";
 /** The longest sheet on Home unrolls at its lower end, so that end must be near. */
 const TALL = ".sheets-site";

@@ -1,3 +1,4 @@
+import { project } from "@/lib/project";
 import type { Meta, Section } from "./types";
 import { legal } from "./legal-facts";
 import { company, links } from "./shared";
@@ -40,13 +41,14 @@ const sections: Section[] = [
     title: "Results and known gaps",
     body: [
       { type: "p", text: "We tested all pages on 25 December 2026 in Google Chrome, on a preview before launch, against WCAG 2.2, levels A and AA. The test found one failure, which we have corrected: German terms were not marked as German. The automated checker, axe-core 4.10.3, reported no errors." },
+      { type: "p", text: "The design changed after that. On 26 December 2026 we repeated these checks on all pages, in the same browser: the automated checker, operation with the keyboard, contrast, zoom, larger text and text spacing. They found no new failure." },
       { type: "p", text: "These points are open:" },
       {
         type: "list",
         items: [
           "We have not yet tested with a real screen reader, and no person with a disability took part.",
           "We have not yet tested in Safari, in Firefox or on real phones.",
-          "The sample designs are pictures with a description. A screen reader may also read the small texts inside them.",
+          ...(project ? [project.texts.picturesNote] : []),
           "The contact form needs a mail program. Without one, you can copy the email address and your text.",
         ],
       },
@@ -72,6 +74,6 @@ export const accessibility = {
   meta,
   title: "Accessibility statement",
   lead: "If something here does not work for you, we want to know.",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   sections,
 };

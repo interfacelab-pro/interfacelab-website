@@ -48,51 +48,27 @@
 
   /* ---------- Arrival on scroll. MotionObserver sets data-motion ---------- */
   [data-reveal],
-  .showcase-stage,
-  .study-stage,
-  .artefact {
+  .project-stage {
     --travel-x: 0px;
-    --tilt: 0deg;
     --travel-y: 1.25rem;
     --settle: 700ms;
   }
 
   /* Large type is heavy: further and slower. */
-  h2[data-reveal],
-  .current-inner[data-reveal] {
-    --travel-y: 2.5rem;
+  h2[data-reveal] {
+    --travel-y: 1.75rem;
     --settle: 900ms;
   }
 
   /* Blocks with their own surface or rule stay put; what is on them moves. */
-  [data-motion="held"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact, .sheets),
-  [data-motion="held"]:is(section, .offer, .check, .showcase-stage, .study-stage, .artefact) > * {
+  [data-motion="held"]:not(section, .offer, .check, .project-stage, .sheets),
+  [data-motion="held"]:is(section, .offer, .check, .project-stage) > * {
     translate: var(--travel-x) var(--travel-y);
-    rotate: var(--tilt);
   }
 
-  [data-motion="play"]:not(section, .offer, .check, .showcase-stage, .study-stage, .artefact, .sheets),
-  [data-motion="play"]:is(section, .offer, .check, .showcase-stage, .study-stage, .artefact) > * {
+  [data-motion="play"]:not(section, .offer, .check, .project-stage, .sheets),
+  [data-motion="play"]:is(section, .offer, .check, .project-stage) > * {
     animation: motion-arrive var(--settle) calc(var(--motion-order, 0) * 60ms) var(--ease-settle) backwards;
-  }
-
-  /* The plan: each step slides out from where the step before it begins. */
-  @media (min-width: 64em) {
-    .process-step[data-reveal]:nth-child(n + 2) {
-      --travel-x: calc(var(--plan-column) * -1);
-      --travel-y: 0px;
-      --settle: 1000ms;
-    }
-  }
-
-  /* An office asks, then the answer follows. */
-  .check[data-reveal] {
-    --travel-y: 2.5rem;
-    --settle: 900ms;
-  }
-
-  .check[data-motion="play"] > .check-answer {
-    animation-delay: calc(var(--motion-order, 0) * 60ms + 140ms);
   }
 
   /* An offer is ruled in ink from the left. The ink then dries to the grey line below it. */
@@ -114,30 +90,13 @@
   }
 
   /* Made objects settle like the hero: each layer from its own side, the nearest one furthest. */
-  .showcase-stage,
-  .study-stage,
-  .artefact {
+  .project-stage {
     --travel-y: 1.5rem;
     --settle: 1100ms;
   }
 
-  .showcase-results {
-    --travel-x: 5rem;
-    --travel-y: 0px;
-  }
-
-  .showcase-phone,
-  .study-pair {
+  .project-pair .project-screen:last-child {
     --travel-y: 5rem;
-  }
-
-  .artefact-sheet {
-    --travel-y: 2.25rem;
-    --tilt: 0.8deg;
-  }
-
-  .artefact-caption {
-    --travel-y: 0px;
   }
 
   /* Artwork. Units belong to the picture, so the travel scales with it.
@@ -146,7 +105,6 @@
   .sheets {
     --travel-x: 0px;
     --travel-y: -32px;
-    --tilt: 0deg;
   }
 
   .sheets-site[data-motion="held"] .sheets-blue {
@@ -202,7 +160,7 @@
     transition: transform 600ms var(--ease-settle);
   }
 
-  /* ---------- Menu and questions: opening moves, closing is instant ---------- */
+  /* ---------- Menu and folds: opening moves, closing is instant ---------- */
   /* The panel itself is solid at once: moving it would cover the focus outline on "Menu". */
   .menu[open] .menu-link {
     animation: motion-menu-link 420ms var(--ease-settle) backwards;
@@ -229,11 +187,11 @@
     animation: motion-icon 240ms var(--ease-settle);
   }
 
-  .question[open] .question-answer {
+  .fold[open] > .fold-body {
     animation: motion-answer 320ms var(--ease-settle);
   }
 
-  .question-icon {
+  .fold-mark::after {
     transition: transform 320ms var(--ease-settle);
   }
 
@@ -253,7 +211,7 @@
 @media (prefers-reduced-motion: reduce) {
   .arrow-link-icon,
   .offer::before,
-  .question-icon {
+  .fold-mark::after {
     transition: none;
   }
 
@@ -295,7 +253,6 @@
 @keyframes motion-arrive {
   from {
     translate: var(--travel-x) var(--travel-y);
-    rotate: var(--tilt);
   }
 }
 

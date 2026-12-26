@@ -17,8 +17,8 @@
   --color-blue-dark: #0726d9;
   --color-orange: #f35700;
   --color-error: #b3261e;
+  --color-inverse-text: #dcdcda;
   --color-inverse-quiet: #a8a8a8;
-  --color-inverse-line: #333333;
   --color-paper: #ffffff;
   --color-paper-shade: #f8f8f6;
   --color-paper-edge: #cacac6;
@@ -53,21 +53,22 @@
   --font-body: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
 
-  --size-hero: min(clamp(2.5rem, 1.15rem + 5.8vw, 4.5rem), 13vw);
-  --size-title: min(clamp(2.5rem, 1.45rem + 4.5vw, 5rem), 13vw);
-  --size-display: min(clamp(2.125rem, 1.25rem + 3.6vw, 3.75rem), 13vw);
-  --size-line: min(clamp(2.125rem, 1.1rem + 4.1vw, 4.75rem), 13vw);
-  --size-statement: min(clamp(1.75rem, 1.2rem + 2.3vw, 3rem), 13vw);
-  --size-heading: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --size-subheading: 1.25rem;
-  --size-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --size-body: 1.0625rem;
-  --size-small: 0.9375rem;
-  --size-fine: 0.875rem;
+  /* One large thing per screen: hero on Home, title on other pages, display for sections. */
+  --size-hero: min(clamp(2.5rem, 1.757rem + 3.05vw, 4.5rem), 13vw);
+  --size-title: min(clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem), 13vw);
+  --size-display: min(clamp(1.75rem, 1.471rem + 1.143vw, 2.5rem), 13vw);
+  --size-line: min(clamp(1.5rem, 1.314rem + 0.762vw, 2rem), 13vw);
+  --size-statement: min(clamp(1.375rem, 1.282rem + 0.381vw, 1.625rem), 13vw);
+  --size-heading: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --size-subheading: 1.125rem;
+  --size-lead: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  --size-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem);
+  --size-small: 1rem;
+  --size-fine: 0.9375rem;
 
-  --track-hero: -0.05em;
-  --track-display: -0.045em;
-  --track-heading: -0.03em;
+  --track-hero: -0.045em;
+  --track-display: -0.035em;
+  --track-heading: -0.025em;
   --track-small: -0.012em;
 
   --weight-display: 500;
@@ -87,8 +88,8 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --space-section: 5.5rem;
-  --space-head: 2.5rem;
+  --space-section: 4.5rem;
+  --space-head: 2rem;
 
   /* Layout */
   --container: 80rem;
@@ -119,8 +120,8 @@
 
 @media (min-width: 48em) {
   :root {
-    --space-section: 7.5rem;
-    --space-head: 4rem;
+    --space-section: 6rem;
+    --space-head: 2.5rem;
     --gutter: 2rem;
     --header-height: 5rem;
   }
@@ -128,7 +129,6 @@
 
 @media (min-width: 64em) {
   :root {
-    --size-hero: min(clamp(3.75rem, 6.25vw, 5.75rem), 13vw);
     --gutter: 2.5rem;
     --header-height: 5.5rem;
   }
@@ -136,7 +136,7 @@
 
 @media (min-width: 80em) {
   :root {
-    --space-section: 10rem;
-    --space-head: 5.5rem;
+    --space-section: 8rem;
+    --space-head: 3rem;
   }
 }

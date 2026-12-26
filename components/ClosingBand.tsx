@@ -9,7 +9,7 @@ type ClosingBandProps = {
   email?: Link;
   action: Link;
   secondary?: Link;
-  /** Home uses the largest setting. */
+  /** Home uses the larger setting. */
   size?: "default" | "large";
 };
 

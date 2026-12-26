@@ -13,7 +13,8 @@ export const SITE_ORIGIN = "https://interfacelab.pro";
 
 /**
  * Builds are noindex unless SITE_ENV is exactly "production":
- *   SITE_ENV=production next build
+ *   SITE_ENV=production LAUNCH_CONFIRMED=yes npm run build
+ * next.config.ts stops the build without the second value.
  */
 export const isProductionBuild = process.env.SITE_ENV === "production";
 

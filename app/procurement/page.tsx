@@ -2,8 +2,12 @@ import { AnswerLink } from "@/components/AnswerLink";
 import { Blocks } from "@/components/Blocks";
 import { Contents } from "@/components/Contents";
 import { CopyButton } from "@/components/CopyButton";
+import { Facts } from "@/components/Facts";
+import { Fold } from "@/components/Fold";
 import { Icon } from "@/components/icons";
+import { OpenAll } from "@/components/OpenAll";
 import { PrintButton } from "@/components/PrintButton";
+import { RichText } from "@/components/RichText";
 import { procurement } from "@/content/en/procurement";
 import { buttons, ui } from "@/content/en/shared";
 import { formatDate } from "@/lib/href";
@@ -21,17 +25,15 @@ export default function ProcurementPage() {
 
   return (
     <>
-      <header className="dossier-head">
-        <h1 className="dossier-title">{procurement.title}</h1>
-        <div className="dossier-about">
-          <p className="dossier-audience">{procurement.audience}</p>
-          <p className="dossier-meta">
-            {procurement.companyLine}
-            <span className="dossier-updated">
-              {ui.updated} {formatDate(procurement.updated)}
-            </span>
-          </p>
-        </div>
+      <header className="page-head dossier-head">
+        <h1 className="page-title">{procurement.title}</h1>
+        <p className="page-lead">{procurement.lead}</p>
+        <p className="dossier-meta">
+          {procurement.companyLine}
+          <span className="dossier-updated">
+            {ui.updated} {formatDate(procurement.updated)}
+          </span>
+        </p>
         <div className="dossier-actions">
           <a className="button" href={emailHref}>
             <Icon name="email" />
@@ -46,17 +48,32 @@ export default function ProcurementPage() {
         <Contents items={sections} numbered />
 
         <div className="dossier-body">
-          <p className="dossier-intro">{procurement.intro}</p>
+          <OpenAll />
           {sections.map((section, index) => (
             <section className="dossier-section" id={section.id} aria-labelledby={`${section.id}-title`} key={section.id}>
-              <h2 className="dossier-section-title" id={`${section.id}-title`}>
+              <h2 className="section-title dossier-section-title" id={`${section.id}-title`}>
                 <span className="dossier-number">{index + 1}</span> {section.title}
               </h2>
               {section.questions.map((item) => (
                 <article className="answer" id={item.id} key={item.id}>
-                  <h3 className="answer-question">{item.question}</h3>
+                  <h3 className="item-title answer-question">{item.question}</h3>
                   <div className="answer-text">
-                    <Blocks blocks={item.answer} headingLevel={4} />
+                    <p className="prose-text">
+                      <RichText text={item.short} />
+                    </p>
+                    {item.facts ? <Facts items={item.facts} /> : null}
+                    {item.answer ? (
+                      <Fold
+                        summary={
+                          <>
+                            {buttons.fullAnswer}
+                            <span className="visually-hidden">: {item.question}</span>
+                          </>
+                        }
+                      >
+                        <Blocks blocks={item.answer} headingLevel={4} />
+                      </Fold>
+                    ) : null}
                   </div>
                   <AnswerLink id={item.id} question={item.question} pageAddress={pageAddress} />
                 </article>

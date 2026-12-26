@@ -63,7 +63,7 @@
 }
 
 /* The blue sheets leave the picture at its lower edge, so the caption stands
-   below the black band. It shares one ground with the section that follows. */
+   below the black band. */
 .sheets-table {
   background: none;
 }
@@ -80,16 +80,6 @@
 
 .sheets-phone {
   display: none;
-}
-
-@media screen and (max-width: 63.99em) {
-  .people-ground {
-    background: linear-gradient(168deg, var(--color-ground-light), var(--color-ground) 55%, var(--color-ground-dark));
-  }
-
-  .people-ground .people {
-    background: none;
-  }
 }
 
 @media (max-width: 767.98px) {

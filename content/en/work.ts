@@ -1,66 +1,60 @@
+import { project } from "@/lib/project";
 import type { Meta } from "./types";
-import { pending } from "./pending";
 import { links } from "./shared";
 
 const meta: Meta = {
-  title: "Current work",
-  description: "One website for a research organisation in Germany, in progress. How we decide, and which of our decisions you can check on this website.",
+  title: project?.work.title ?? "Work",
+  description:
+    project?.work.description ??
+    "A website for a research organisation in Germany, the decisions you can check on this website, and the questions we settle before design.",
   path: "/work",
 };
 
 export const work = {
   meta,
-  title: "One project, in progress",
+  title: project?.work.title ?? "Our work",
 
-  status: {
-    id: "status",
-    label: "Status",
-    value: "In progress",
-    text: "A website for a research organisation in Germany.",
-  },
-
-  situation: {
-    id: "situation",
-    title: "The situation",
-    text: "In research organisations, more people can say no. A website touches purchasing, data protection, IT, communications and the scientists themselves. So we ask the difficult questions first, while a change still costs little.",
-    /** Task and decisions of the client project, once the client agrees. */
-    detail: pending.projectDetail,
-  },
+  /** The head of the page. Its three ids are older anchors. */
+  status: { id: "status", text: project?.work.lead ?? "A website for a research organisation in Germany." },
+  situation: { id: "situation" },
+  /** Without the project. With it, the link to the project stands here. */
+  notYet: { id: "not-yet", text: "We do not name the client. You can check how we work on this website itself." },
 
   decisions: {
     id: "decisions",
-    title: "Decisions you can check on this website",
-    intro: "We cannot publish the client's decisions, so here are ours. Open your browser's developer tools and test them.",
+    title: project?.work.decisionsTitle ?? "Decisions you can check on this website",
     labels: { question: "Question", choice: "Choice", reason: "Reason" },
     items: [
       {
-        question: "Do we need visitor statistics?",
+        question: "Do we count visitors?",
         choice: "No analytics",
         reason: "Without tracking there is no cookie banner. The price is that we do not know how many people read this page.",
       },
       {
-        question: "Where do fonts and images come from?",
-        choice: "Same address as the page",
-        reason: "Fonts and images come from interfacelab.pro, like the page itself. Your browser contacts only our host. That leaves less to explain to a data protection officer.",
+        question: "Where do fonts and images load from?",
+        choice: "Our own address",
+        reason: "They come from interfacelab.pro, like the page itself, and your browser contacts only our host. That leaves less to explain to a data protection officer. Open your browser's developer tools and test it.",
       },
       {
-        question: "How should the contact form work?",
-        choice: "Your own mail program",
+        question: "How does the contact form work?",
+        choice: "Through your mail program",
         reason: "The form writes an email that you send yourself. This is less convenient than a normal form, and no form data passes through our website.",
       },
       {
-        question: "What happens to the page for purchasing?",
-        choice: "It prints as a document",
-        reason: "Offices file things. The page keeps its questions, tables and date on paper.",
+        question: "What can purchasing file?",
+        choice: "A page that prints as a document",
+        reason: "On paper, the page for purchasing keeps its questions, tables and date.",
       },
     ],
   },
 
   process: {
     id: "process",
-    title: "Questions we settle before the design",
+    title: "Questions we settle while changes are cheap",
+    /** Under the artwork. It names the number of questions below. */
+    artwork: "Our side and yours. Five questions are settled before the first design.",
     items: [
-      { title: "Who approves?", text: "We write down which office decides on what." },
+      { title: "Who approves?", text: "We write down which office decides on what. In research organisations, more people can say no." },
       { title: "Who will edit?", text: "The number of editors and their experience decide which editing system fits." },
       { title: "Where may data be stored?", text: "A video player that data protection rejects should never reach the draft." },
       { title: "What counts as finished?", text: "Both sides test against the same written list." },
@@ -68,15 +62,9 @@ export const work = {
     ],
   },
 
-  notYet: {
-    id: "not-yet",
-    title: "What we will publish",
-    text: "The website is not online yet. When it is, and if the client agrees, we will publish what was built, what we measured and what we would do differently.",
-  },
-
   closing: {
     title: "You would be an early client",
-    text: "A technical review is a small first order. You see how we work before you commit to a website.",
+    text: "A technical review is a small first order that shows how we work.",
     action: links.contact,
     secondary: { label: "Technical review", href: "/pricing#technical-review" },
   },

@@ -24,8 +24,16 @@ export type Section = { id: string; title: string; body: Block[] };
 
 export type Question = { id: string; question: string; answer: Block[] };
 
-/** A procurement question with a one-line version for the home page and the summary. */
-export type ProcurementQuestion = Question & { short?: string };
+/** A procurement question: a short answer in 20 words or fewer, then the rest, folded. */
+export type ProcurementQuestion = {
+  id: string;
+  question: string;
+  short: RichText;
+  /** Label and value pairs that stay visible. */
+  facts?: { label: string; value: string }[];
+  /** Left out when the short answer is complete. */
+  answer?: Block[];
+};
 
 /** One legal statement with its sources. Text lives only in legal-facts.ts. */
 export type LegalFact = {

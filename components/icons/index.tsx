@@ -105,6 +105,9 @@ const paths = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.75l4.5 4.5L19 7.25" />,
   minus: <path d="M6 12h12" />,
+  link: (
+    <path d="M10 14a4.25 4.25 0 0 0 6.4.45l3-3a4.25 4.25 0 0 0-6-6l-1.7 1.7M14 10a4.25 4.25 0 0 0-6.4-.45l-3 3a4.25 4.25 0 0 0 6 6l1.7-1.7" />
+  ),
   email: (
     <>
       <path d="M8 5h8c3.6 0 5 1.4 5 5v4c0 3.6-1.4 5-5 5H8c-3.6 0-5-1.4-5-5v-4c0-3.6 1.4-5 5-5z" />
@@ -121,8 +124,6 @@ const paths = {
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;
-
-export const iconNames = Object.keys(paths) as IconName[];
 
 export type IconProps = {
   name: IconName;

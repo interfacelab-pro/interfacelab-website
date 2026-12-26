@@ -1,3 +1,4 @@
+import { project } from "@/lib/project";
 import type { Meta, ProcurementQuestion } from "./types";
 import { legal, legalDisclaimer } from "./legal-facts";
 import { buttons, company, links, maintenanceHours, maintenancePlans, prices } from "./shared";
@@ -11,7 +12,7 @@ const meta: Meta = {
 /** Section and question ids are permanent: people put them in emails. */
 type ProcurementSection = { id: string; title: string; questions: ProcurementQuestion[] };
 
-/** Short versions used by the hero sheet on the home page. */
+/** Used by the hero sheet on the home page. Prices and accessibility are also the short answers here. */
 export const procurementShort = {
   supplier: {
     question: "Who would we contract with?",
@@ -40,38 +41,40 @@ const sections: ProcurementSection[] = [
       {
         id: "supplier-details",
         question: procurementShort.supplier.question,
-        answer: [
-          { type: "p", text: `You would contract with ${company.legalName}, an Estonian private limited company. Interface Lab is its brand name.` },
-          {
-            type: "facts",
-            items: [
-              { label: "Legal form", value: company.legalForm },
-              { label: "Register", value: `${company.registerName}, no. ${company.registerNumber}` },
-              { label: "Registered on", value: company.registeredOn },
-              { label: "Address", value: `${company.street}, ${company.city}, ${company.country}` },
-              { label: "Represented by", value: `${company.representative}, ${company.representativeRole.toLowerCase()}` },
-              { label: "Email", value: company.email },
-            ],
-          },
+        short: `${company.legalName} (osaühing), an Estonian private limited company. Interface Lab is its brand name.`,
+        facts: [
+          { label: "Register", value: `${company.registerName}, no. ${company.registerNumber}` },
+          { label: "Registered on", value: company.registeredOn },
+          { label: "Address", value: `${company.street}, ${company.city}, ${company.country}` },
+          { label: "Represented by", value: `${company.representative}, ${company.representativeRole.toLowerCase()}` },
+          { label: "Email", value: company.email },
         ],
       },
       {
         id: "team",
         question: "Who does the work?",
+        short: "Interface Lab is a small team. When a job needs a specialist we don't have, we bring one in. The offer names your contact, who is responsible for what, and any subcontractor.",
         answer: [
-          { type: "p", text: "Interface Lab names one contact person for your project in the offer. The offer also says who is responsible for design, development and accessibility testing, and whether a subcontractor takes part." },
-          { type: "p", text: `Four people: ${company.representative} (${company.representativeRole.toLowerCase()}), Ahmed (Solution Architect), Saad (AI Expert) and Waleed (Industrial Design Expert).` },
+          { type: "p", text: `You contract only with ${company.legalName}. We check the specialist's work and are responsible for it as for our own.` },
+          { type: "p", text: "The responsibilities in the offer cover design, development and accessibility testing." },
         ],
       },
       {
         id: "references",
         question: "What references do you have?",
+        short:
+          project?.texts.referencesShort ??
+          "None we can name yet. We have built one website for a research organisation in Germany.",
         answer: [
-          { type: "p", text: "Interface Lab has one research client, an organisation in Germany. That project is in progress, so there is no completed reference yet, and we do not name the client." },
+          { type: "p", text: project?.texts.referencesDetail ?? "We do not name the client." },
           { type: "p", text: `The company was registered on ${company.registeredOn}. We cannot show turnover for earlier years, and we advertise no certificates. If your procedure requires either, we do not qualify.` },
         ],
       },
-      { id: "insurance", question: "Are you insured?", answer: [{ type: "p", text: `No. ${company.legalName} currently has no business liability insurance. If your rules require it, please tell us before we write the offer.` }] },
+      {
+        id: "insurance",
+        question: "Are you insured?",
+        short: `No. ${company.legalName} currently has no business liability insurance. If you require it, tell us before the offer.`,
+      },
     ],
   },
   {
@@ -81,8 +84,8 @@ const sections: ProcurementSection[] = [
       {
         id: "prices",
         question: procurementShort.prices.question,
+        short: procurementShort.prices.answer,
         answer: [
-          { type: "p", text: procurementShort.prices.answer },
           {
             type: "table",
             caption: "Other prices, net of VAT",
@@ -100,41 +103,42 @@ const sections: ProcurementSection[] = [
       {
         id: "vat",
         question: "Is VAT included?",
+        short: `No. All prices are net. ${company.legalName} currently has no VAT ID.`,
         answer: [
-          { type: "p", text: `No. All prices of ${company.legalName} are net. The offer shows how VAT is handled for your organisation and country.` },
-          { type: "p", text: `${company.legalName} currently has no VAT ID.` },
+          { type: "p", text: "The offer shows how VAT is handled for your organisation and country." },
         ],
       },
       {
         id: "payment",
         question: "When do we pay?",
+        short: "Public bodies and grant-funded projects pay after accepting each deliverable. Private organisations pay 70% before launch, including a deposit.",
         answer: [
-          { type: "p", text: "Public bodies and grant-funded projects pay after they accept each deliverable: 40% for the design, 40% for the build and 20% after launch." },
-          { type: "p", text: "Private organisations pay 30% with the order, 40% when they approve the design and 30% at launch." },
+          { type: "p", text: "For public bodies and grant-funded projects: 40% for the design, 40% for the build and 20% after launch." },
+          { type: "p", text: "For private organisations: 30% with the order, 40% when they approve the design and 30% at launch." },
           { type: "p", text: legal.advancePayment.text },
         ],
       },
       {
         id: "scope-changes",
         question: "What if the scope changes?",
-        answer: [
-          { type: "p", text: `Interface Lab quotes every change in writing before starting on it. The rate is ${prices.hourly} per hour, net. Without your written approval the original scope and price stay in force.` },
-        ],
+        short: `We quote changes in writing first, at ${prices.hourly} an hour net. Without your written approval, scope and price stand.`,
       },
       {
         id: "defects",
         question: "What if the result does not match the offer?",
+        short: "Interface Lab corrects its own defects at no cost, for at least 30 days after launch.",
         answer: [
-          { type: "p", text: "Interface Lab corrects its own defects at no cost. The offer contains the acceptance criteria that both sides test against. It also states how long corrections are free after launch, with a minimum of 30 days. Your statutory rights are not affected." },
+          { type: "p", text: "The offer states the exact period. It also contains the acceptance criteria that both sides test against. Your statutory rights are not affected." },
         ],
       },
       {
         id: "cancellation",
         question: "Can we cancel during the project?",
+        short: "Yes. The cost depends on the stage, and on whether you are a public or a private client.",
         answer: [
-          { type: "p", text: `Yes. Public bodies pay for accepted deliverables and for the hours already worked on the next one, at ${prices.hourly} per hour.` },
-          { type: "p", text: `For private organisations it depends on the stage. Before you approve the design, we keep the 30% deposit and invoice nothing more. After you approve it, we invoice all hours worked since the order at ${prices.hourly} per hour and deduct everything you have paid, including the 30% deposit.` },
-          { type: "p", text: "Example: a Project site costs €4,500 net, and you paid a deposit of €1,350. You cancel after approving the design, before the second payment. We have worked 40 hours, which is €3,400. We deduct the €1,350, and you pay €2,050." },
+          { type: "p", text: `Public bodies pay for accepted deliverables, and for the hours already worked on the next one at ${prices.hourly} per hour.` },
+          { type: "p", text: `Private organisations that cancel before they approve the design lose the 30% deposit. We invoice nothing more. After approval, we invoice all hours worked since the order at ${prices.hourly} per hour and deduct everything you have paid, including the deposit.` },
+          { type: "p", text: `Example: a Project site costs ${prices.project} net, and you paid a deposit of €1,350. You cancel after approving the design, before the second payment. We have worked 40 hours, which is €3,400. We deduct the €1,350, and you pay €2,050.` },
         ],
       },
     ],
@@ -146,17 +150,19 @@ const sections: ProcurementSection[] = [
       {
         id: "hosting",
         question: "Where is the website hosted?",
+        short: "By default with Hetzner, in Nuremberg, Germany. For a Platform, the offer names the host.",
         answer: [
-          { type: "p", text: "A Project site or Institute site runs by default in your own account with Hetzner Online GmbH, a German company, in its data centre in Nuremberg. Interface Lab sets up the account and you accept the contract. Backups stay in the EU. Hetzner's data centre operation is certified to ISO 27001." },
-          { type: "p", text: "Alternatives are mittwald, also in Germany, or your own servers. A Platform can need a different kind of hosting, so there the offer names the host. In every case you know the provider and the location before you sign." },
+          { type: "p", text: "The default applies to a Project site or Institute site. Hetzner Online GmbH is a German company. The account is yours: we set it up and you accept the contract. Backups stay in the EU. Hetzner's data centre operation is certified to ISO 27001." },
+          { type: "p", text: "Alternatives are mittwald, also in Germany, or your own servers. A Platform can need a different kind of hosting. In every case you know the provider and the location before you sign." },
           { type: "p", text: "The domain is in your name too. The editing system is a separate service from a US company, described in the next answer." },
         ],
       },
       {
         id: "subprocessors",
         question: "Who else processes data?",
+        short: "By default, Hetzner in Germany and two US companies: Sanity for editing and GitHub for the code.",
         answer: [
-          { type: "p", text: "These are the providers Interface Lab uses by default for a Project site or Institute site. The offer lists those for your site." },
+          { type: "p", text: "These are the defaults for a Project site or Institute site. The offer lists the providers for your site." },
           {
             type: "table",
             caption: "Default providers",
@@ -168,10 +174,10 @@ const sections: ProcurementSection[] = [
               ["Source code and build of the website", "GitHub, Inc., USA", "USA"],
             ],
           },
-          { type: "p", text: "Editors manage content in Sanity. For online subscriptions the contracting company is Sanity US Inc., San Francisco. Sanity states that its content database currently runs in Belgium, on Google Cloud. It also lists the United States as a processing location, and some providers it uses are in the US. Its processor contract includes the EU standard contractual clauses." },
-          { type: "p", text: "Sanity holds the website content, including any names or photos you publish, and the accounts of your editors. Visitors to your website do not connect to Sanity. We build it this way: the content is fetched when the site is built, and pages, images and files come from your own host." },
+          { type: "p", text: "For online subscriptions, the contract is with Sanity US Inc., San Francisco. Sanity states that its content database currently runs in Belgium, on Google Cloud. It also lists the United States as a processing location, and some providers it uses are in the US. Its processor contract includes the EU standard contractual clauses." },
+          { type: "p", text: "Sanity holds the website content, including any names or photos you publish, and the accounts of your editors. Visitors to your website do not connect to Sanity: the content is fetched when the site is built, and pages, images and files come from your own host." },
           { type: "p", text: ["You own the Sanity account and accept its contract. If your data protection officer does not accept Sanity, we propose another CMS in the offer. This can change the price. ", { label: "Sanity's list of subprocessors", href: "https://www.sanity.io/legal/third-party-sub-processors" }] },
-          { type: "p", text: "GitHub receives the website code and the published content. It receives no data about your visitors. The offer states whose GitHub account is used and which contract applies." },
+          { type: "p", text: "GitHub receives the website code and the published content, and no data about your visitors. The offer states whose GitHub account is used and which contract applies." },
           { type: "p", text: "A standard site involves this personal data:" },
           {
             type: "table",
@@ -190,8 +196,8 @@ const sections: ProcurementSection[] = [
       {
         id: "processor-contract",
         question: "Is there a processor contract (AV-Vertrag)?",
+        short: "Yes. Interface Lab signs one before it accesses personal data for you. You can send us your own template.",
         answer: [
-          { type: "p", text: "Yes. Interface Lab signs one before it gets access to personal data that it processes for you. You can send us your own template for this contract." },
           { type: "p", text: legal.processorContract.text },
           { type: "p", text: "The accounts with Hetzner and Sanity are in your name, so you accept their standard processor contracts yourself, online. Hetzner does not sign custom versions." },
         ],
@@ -199,8 +205,8 @@ const sections: ProcurementSection[] = [
       {
         id: "cookies",
         question: "Does the website need a cookie banner?",
+        short: "Not as we deliver it by default: no analytics, no embedded videos or maps, no fonts from other addresses.",
         answer: [
-          { type: "p", text: "Not as Interface Lab delivers it by default. There is no analytics tool and no embedded video or map, and fonts load from the same address as the page." },
           { type: "p", text: legal.cookieConsent.text },
           { type: "p", text: "If you ask for a service that needs consent, we tell you before we build it in, so your data protection officer can decide." },
         ],
@@ -214,26 +220,29 @@ const sections: ProcurementSection[] = [
       {
         id: "accessibility-standard",
         question: procurementShort.accessibility.question,
+        short: procurementShort.accessibility.answer,
         answer: [
-          { type: "p", text: `${legal.wcagReference.text} The level is the same in every offer.` },
+          { type: "p", text: "The level is the same in every offer." },
           { type: "p", text: legal.enMoreThanWcag.text },
         ],
       },
       {
         id: "accessibility-testing",
         question: "How do you test, and what do we receive?",
+        short: "We test by hand and with a tool, and give you a written report. It is not an independent audit.",
         answer: [
-          { type: "p", text: "Interface Lab tests every type of page with the keyboard, with a screen reader, at 400% zoom, for contrast and with an automated checker." },
-          { type: "p", text: "You receive a written report with the date, the pages, the method and the open points. You can use it for your accessibility statement." },
-          { type: "p", text: "We test our own work. An independent audit is a separate item in the offer if you need one." },
+          { type: "p", text: "We test every type of page with the keyboard, with a screen reader, at 400% zoom, for contrast and with an automated checker." },
+          { type: "p", text: "The report gives the date, the pages, the method and the open points. You can use it for your accessibility statement." },
+          { type: "p", text: "If you need an independent audit, it is a separate item in the offer." },
           { type: "p", text: ["For our own website, see the ", { label: "accessibility statement", href: "/accessibility" }, "."] },
         ],
       },
       {
         id: "accessibility-your-part",
         question: "What remains our responsibility?",
+        short: "You publish the accessibility statement and answer for the content you add later.",
         answer: [
-          { type: "p", text: "Your organisation publishes the accessibility statement and answers for the content it adds later. New images, tables and PDF files can create new barriers. Our training covers this." },
+          { type: "p", text: "New images, tables and PDF files can create new barriers. Our training covers this." },
           { type: "p", text: legal.signLanguage.text },
           { type: "p", text: ["Our price does not include these explanations. ", { label: "Which accessibility rules apply", href: "/guides/website-accessibility-rules" }] },
         ],
@@ -247,16 +256,9 @@ const sections: ProcurementSection[] = [
       {
         id: "updates",
         question: "Who installs updates?",
+        short: "Interface Lab, until 30 days after launch. Then you choose: a maintenance plan, your IT department or single orders.",
         answer: [
-          { type: "p", text: "Interface Lab does, until 30 days after launch. After that you choose:" },
-          {
-            type: "list",
-            items: [
-              "one of our two maintenance plans, described below",
-              "your IT department, with our written instructions",
-              `single orders at ${prices.hourly} per hour, in which case nobody watches the site between orders`,
-            ],
-          },
+          { type: "p", text: `Your IT department would work with our written instructions. Single orders cost ${prices.hourly} per hour, and nobody watches the site between them.` },
           { type: "p", text: "Please name a responsible person before launch. A site without updates becomes a security risk." },
           {
             type: "table",
@@ -276,16 +278,18 @@ const sections: ProcurementSection[] = [
       {
         id: "backups",
         question: "Who keeps backups?",
+        short: "By default Hetzner, every day. Its backups do not contain the content in Sanity, which needs its own export.",
         answer: [
-          { type: "p", text: "On the default setup, Hetzner backs up the website every day and keeps each backup for 14 days. With another host, the offer states the rules. The source code is stored separately, with its full history." },
-          { type: "p", text: "Hetzner's backups do not contain the content database in Sanity. Our maintenance plans include a monthly export of your content, and the last twelve exports are kept in the EU. Without a plan, your team has to export the content itself." },
+          { type: "p", text: "Hetzner keeps each backup for 14 days. With another host, the offer states the rules. The source code is stored separately, with its full history." },
+          { type: "p", text: "Our maintenance plans include a monthly export of your content, and the last twelve exports are kept in the EU. Without a plan, your team has to export the content itself." },
         ],
       },
       {
         id: "incidents",
         question: "What happens in a security incident?",
+        short: "We email you without undue delay when we learn of an incident that affects your website or its data.",
         answer: [
-          { type: "p", text: "Interface Lab informs you by email without undue delay when it learns of an incident that affects your website or its data. We tell you what we know, what we are doing and what you have to decide. The processor contract contains the details." },
+          { type: "p", text: "We tell you what we know, what we are doing and what you have to decide. The processor contract contains the details." },
         ],
       },
     ],
@@ -297,34 +301,26 @@ const sections: ProcurementSection[] = [
       {
         id: "rights",
         question: "Who owns the code and the design?",
+        short: "You do, from the final payment. Some parts, such as open-source software, keep their own terms.",
         answer: [
-          { type: "p", text: `You do, from the final payment. Until then the work belongs to ${company.legalName}.` },
-          { type: "p", text: "Some parts keep their own terms: open-source software, purchased fonts or images, and the editing system if it is a rented service. The offer lists them." },
+          { type: "p", text: `Until the final payment, the work belongs to ${company.legalName}.` },
+          { type: "p", text: "Purchased fonts or images also keep their own terms, and so does the editing system if it is a rented service. The offer lists these parts." },
         ],
       },
       {
         id: "handover",
         question: "What do we receive?",
+        short: "Code, design files, accounts, instructions, the accessibility report and a training session. Another supplier can continue with them.",
         answer: [
-          { type: "p", text: "Interface Lab hands over everything another supplier needs to continue:" },
-          {
-            type: "list",
-            items: [
-              "source code with its change history",
-              "design files",
-              "accounts for hosting, domain and editing system, in your name",
-              "written instructions for editing and updating the site",
-              "the accessibility report",
-              "a training session for your editors",
-            ],
-          },
+          { type: "p", text: "The source code comes with its change history. The accounts for hosting, domain and editing system are in your name. The instructions are written, and cover editing and updating the site. The training is for your editors." },
         ],
       },
       {
         id: "continuity",
         question: "What if you stop working with us?",
+        short: "Your website stays online. Hosting, domain and the Sanity account are in your name, and another developer can continue.",
         answer: [
-          { type: "p", text: "Your website stays online if Interface Lab stops, because hosting and domain run in your name. The Sanity account is yours too, and its content can be exported. A developer can continue with the code and the instructions. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
+          { type: "p", text: "The developer works from the code and the instructions, and the content in Sanity can be exported. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
           { type: "p", text: "The same applies if you want to leave us. You remove our access and need no permission from us." },
           { type: "p", text: "We are a small, young supplier, so this question is fair. Complete the handover at launch, even if you book maintenance with us." },
         ],
@@ -338,17 +334,15 @@ const sections: ProcurementSection[] = [
       {
         id: "available-documents",
         question: "What can we request?",
+        short: "A written offer, after the first call. Our company details are public in the Estonian commercial register.",
         answer: [
-          { type: "p", text: "Interface Lab sends you a written offer after the first call. You can check the company in the Estonian commercial register under the number above." },
-          { type: "p", text: ["Also public: ", links.legalNotice, ", ", links.privacy, " and the ", { label: "accessibility statement", href: "/accessibility" }, " of this website."] },
+          { type: "p", text: [`Look for number ${company.registerNumber} in the register. Also public: `, links.legalNotice, ", ", links.privacy, " and the ", { label: "accessibility statement", href: "/accessibility" }, " of this website."] },
         ],
       },
       {
         id: "missing-question",
         question: "Is your question missing?",
-        answer: [
-          { type: "p", text: ["Send it to ", links.email, ", or send us your own form or checklist. We fill it in and tell you where we do not meet a point."] },
-        ],
+        short: ["Write to ", links.email, " or send your own checklist. We fill it in, including the points we do not meet."],
       },
     ],
   },
@@ -357,8 +351,7 @@ const sections: ProcurementSection[] = [
 export const procurement = {
   meta,
   title: "For procurement and data protection",
-  audience: "Information for purchasing, data protection, IT and accessibility offices",
-  intro: "A colleague may have sent you this page because they want to order a website from us. You can print it for your file.",
+  lead: "If a colleague wants to order a website from us, here are answers for purchasing, data protection, IT and accessibility.",
   companyLine: `${company.legalName}, register no. ${company.registerNumber}`,
   updated: "2026-12-25",
   actions: {

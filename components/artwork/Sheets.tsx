@@ -10,7 +10,6 @@ import pages from "@/content/sheets.json";
 
 type Tone = "white" | "blue";
 type Print = { body: string; strong: string };
-type Page = (typeof pages)[number];
 
 /** Shares of the sweep, measured down the picture, at which a shade is reached. */
 const TURN = [0, 0.3, 0.6, 0.85, 1];

@@ -13,7 +13,7 @@ All prices are net of VAT.
 - Hosting: for a Project site or Institute site, Hetzner Online GmbH in Nuremberg, Germany, by default, in the client's own account. For a Platform, the offer names the host
 - Default editing system: Sanity, a US company. It states that its content database runs in Belgium and lists the USA as a processing location
 - Accessibility: We build to WCAG 2.2 AA. The current legal reference, EN 301 549 v3.2.1, uses WCAG 2.1 AA.
-- Current work: one research client, in progress
+- Work: one website for a research organisation in Germany
 
 ## Offers
 

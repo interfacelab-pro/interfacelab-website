@@ -9,10 +9,6 @@ export function toHref(href: string): string {
   return `${path}/${rest}`;
 }
 
-export function isExternal(href: string): boolean {
-  return /^https?:/.test(href);
-}
-
 /** "2026-12-25" -> "25 December 2026". Other text passes through unchanged. */
 export function formatDate(value: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;

@@ -7,29 +7,30 @@ import { metadataFor } from "@/lib/page-metadata";
 
 export const metadata = metadataFor(guidesIndex.meta);
 
+/** Each guide shows its own date. This list shows the latest one. */
+const lastUpdate = guides.map(({ updated }) => updated).sort().at(-1) ?? "";
+
 export default function GuidesPage() {
   return (
     <>
-      <header className="page-head guides-head">
+      <header className="page-head">
         <h1 className="page-title">{guidesIndex.title}</h1>
         <p className="page-lead">{guidesIndex.lead}</p>
+        <p className="guides-date">
+          {ui.updated} {formatDate(lastUpdate)}
+        </p>
       </header>
       <ul className="guides-list">
         {guides.map((guide) => (
           <li className="guide-entry" key={guide.slug} data-reveal>
-            <h2 className="guide-entry-title">
+            <h2 className="section-title">
               <SmartLink className="guide-entry-link" href={guide.meta.path}>
                 {guide.title}
               </SmartLink>
             </h2>
-            <div className="guide-entry-side">
-              <p>
-                <RichText text={guide.meta.description} />
-              </p>
-              <p className="guide-entry-date">
-                {ui.updated} {formatDate(guide.updated)}
-              </p>
-            </div>
+            <p>
+              <RichText text={guide.meta.description} />
+            </p>
           </li>
         ))}
       </ul>

@@ -1,12 +1,23 @@
-import { Artefact, type ArtefactId } from "@/components/artefacts/Artefacts";
 import { ArrowLink } from "@/components/ArrowLink";
 import { ClosingBand } from "@/components/ClosingBand";
+import { Fold } from "@/components/Fold";
+import { Picture } from "@/components/Picture";
+import { RichText } from "@/components/RichText";
 import { services } from "@/content/en/services";
 import { metadataFor } from "@/lib/page-metadata";
 
 export const metadata = metadataFor(services.meta);
 
+/** Dark and light in turn, so five pictures do not become one black page. */
+const grounds: Partial<Record<(typeof services.items)[number]["id"], string>> = {
+  design: " ground-black",
+  build: " ground-soft",
+  accessibility: " ground-black",
+  migration: " ground-black",
+};
+
 export default function ServicesPage() {
+  const { labels } = services;
   return (
     <>
       <header className="page-head">
@@ -14,38 +25,45 @@ export default function ServicesPage() {
         <p className="page-lead">{services.lead}</p>
       </header>
 
-      {services.items.map((item) => {
-        const isDark = item.id === "accessibility";
-        return (
-          <section
-            className={isDark ? "service service-dark" : "service"}
-            id={item.id}
-            aria-labelledby={`${item.id}-title`}
-            key={item.id}
-          >
-            <div className="service-inner">
-              <h2 className="service-title" id={`${item.id}-title`} data-reveal>
+      <div className="services">
+        {services.items.map((item) => (
+          <section className={`service${grounds[item.id] ?? ""}`} id={item.id} aria-labelledby={`${item.id}-title`} key={item.id}>
+            <div className="service-picture band picture">
+              <Picture name={`service-${item.id}`} first={item.id === "design"} />
+            </div>
+            <div className="service-copy">
+              <h2 className="section-title" id={`${item.id}-title`} data-reveal>
                 {item.title}
               </h2>
-              <div className="service-main" data-reveal>
-                <p className="service-text">{item.text}</p>
-                <dl className="service-facts">
-                  <div>
-                    <dt className="service-label">{services.labels.receive}</dt>
-                    <dd>{item.receive}</dd>
-                  </div>
-                  <div>
-                    <dt className="service-label">{services.labels.need}</dt>
-                    <dd>{item.need}</dd>
-                  </div>
-                </dl>
-                <ArrowLink link={item.link} className={isDark ? "arrow-link arrow-link-inverse" : undefined} />
+              <div className="service-text">
+                <p>{item.text}</p>
+                {item.limit ? <p>{item.limit}</p> : null}
               </div>
-              <Artefact id={item.id as ArtefactId} />
+              <div className="service-result">
+                <p>
+                  <strong className="label">{labels.receive}</strong> {item.receive}
+                </p>
+                {item.link ? <ArrowLink link={item.link} /> : null}
+                <Fold
+                  summary={
+                    <>
+                      {labels.fold}
+                      <span className="visually-hidden">: {item.title}</span>
+                    </>
+                  }
+                >
+                  <p className="prose-text">
+                    <RichText text={item.details} />
+                  </p>
+                  <p className="prose-text">
+                    <strong className="label">{labels.need}</strong> {item.need}
+                  </p>
+                </Fold>
+              </div>
             </div>
           </section>
-        );
-      })}
+        ))}
+      </div>
 
       <ClosingBand {...services.closing} />
     </>

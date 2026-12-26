@@ -1,8 +1,7 @@
 import { ArrowLink } from "@/components/ArrowLink";
-import { TableSheets } from "@/components/artwork/Sheets";
-import { Blocks } from "@/components/Blocks";
 import { ClosingBand } from "@/components/ClosingBand";
 import { Facts } from "@/components/Facts";
+import { Picture } from "@/components/Picture";
 import { about } from "@/content/en/about";
 import { metadataFor } from "@/lib/page-metadata";
 
@@ -17,78 +16,49 @@ export default function AboutPage() {
         <p className="page-lead">{about.lead}</p>
       </header>
 
-      <div className="people-ground">
-        <TableSheets caption={about.artwork} />
-
-        <section className="people" id={people.id} aria-labelledby="people-title">
-          <div className="people-inner">
-            <h2 className="people-title" id="people-title">
-              {people.title}
-            </h2>
-            <ul className="people-list">
-              {people.items.map((person) => (
-                <li className="person" key={person.name} data-reveal>
-                  <p className="person-name">{person.name}</p>
-                  <p className="person-role">{person.role}</p>
-                </li>
-              ))}
-            </ul>
+      <section className="people" id={people.id} aria-labelledby="people-title">
+        <div className="people-stage">
+          <h2 className="section-title" id="people-title" data-reveal>
+            {people.title}
+          </h2>
+          <div className="people-picture band picture">
+            <Picture name="people" />
           </div>
+        </div>
+        <div className="people-copy">
+          <div>
+            <p className="people-name">{people.name}</p>
+            <p className="people-role">{people.role}</p>
+          </div>
+          <p className="people-text" id={size.id}>
+            {size.text}
+          </p>
+        </div>
+      </section>
+
+      <section className="section rows" id={howWeWork.id} aria-labelledby="manners-title">
+        <h2 className="section-title" id="manners-title" data-reveal>
+          {howWeWork.title}
+        </h2>
+        <LineList items={howWeWork.items} />
+      </section>
+
+      <div className="ground-soft">
+        <section className="section rows" id={notAFit.id} aria-labelledby="not-a-fit-title">
+          <h2 className="section-title" id="not-a-fit-title" data-reveal>
+            {notAFit.title}
+          </h2>
+          <LineList items={notAFit.items} />
         </section>
       </div>
 
-      <section className="team" id={size.id} aria-labelledby="size-title" data-reveal>
-        <h2 className="row-title" id="size-title">
-          {size.title}
-        </h2>
-        <div className="row-main team-text">
-          <Blocks blocks={size.body} />
-        </div>
-      </section>
-
-      <section className="place" id={location.id} aria-labelledby="location-title" data-reveal>
-        <h2 className="row-title" id="location-title">
-          {location.title}
-        </h2>
-        <p className="row-main place-text">{location.text}</p>
-      </section>
-
-      <section className="manners" id={howWeWork.id} aria-labelledby="manners-title">
-        <div className="manners-inner">
-          <h2 className="section-title manners-title" id="manners-title" data-reveal>
-            {howWeWork.title}
-          </h2>
-          <ul className="manners-list">
-            {howWeWork.items.map((item) => (
-              <li className="manner" key={item.title} data-reveal>
-                <h3 className="manner-name">{item.title}</h3>
-                <p className="manner-text">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="not-a-fit" id={notAFit.id} aria-labelledby="not-a-fit-title" data-reveal>
-        <h2 className="row-title" id="not-a-fit-title">
-          {notAFit.title}
-        </h2>
-        <ul className="row-main">
-          {notAFit.items.map((item) => (
-            <li className="not-a-fit-item" key={item.title}>
-              <h3 className="not-a-fit-name">{item.title}</h3>
-              <p className="not-a-fit-text">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="company" id={company.id} aria-labelledby="company-title" data-reveal>
-        <h2 className="row-title" id="company-title">
+      <section className="section rows" id={company.id} aria-labelledby="company-title">
+        <h2 className="section-title" id="company-title" data-reveal>
           {company.title}
         </h2>
-        <div className="row-main">
-          <p className="company-text">{company.text}</p>
+        <div className="rows-main company-main">
+          <p>{company.text}</p>
+          <p id={location.id}>{location.text}</p>
           <Facts items={company.facts} />
           <ArrowLink link={company.link} />
         </div>
@@ -96,5 +66,19 @@ export default function AboutPage() {
 
       <ClosingBand {...about.closing} />
     </>
+  );
+}
+
+/** One statement and one short sentence per line. */
+function LineList({ items }: { items: readonly { title: string; text: string }[] }) {
+  return (
+    <ul className="rows-main">
+      {items.map((item) => (
+        <li className="line" key={item.title}>
+          <h3 className="item-title">{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

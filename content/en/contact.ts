@@ -16,8 +16,8 @@ export const contact = {
     copy: buttons.copyAddress,
     includeTitle: "Helpful in a first email",
     include: [
-      "What the project does, in one sentence",
-      "The date the site must be online, and why",
+      "The project, in one sentence",
+      "The launch date, and why",
       "Languages and number of partners",
       "Your budget, if it is fixed",
     ],
@@ -28,17 +28,16 @@ export const contact = {
     title: "What happens then",
     items: [
       "We read your email and reply with questions.",
-      "If it could fit, we suggest a free call of 30 minutes.",
-      "You get a written offer, or the reason why we are not the right supplier.",
+      "If it could fit, we suggest a free 30-minute call.",
+      "You get a written offer, or the reason why not.",
     ],
   },
   /** Beside the artwork, one line each. */
   artwork: ["This sheet is still empty.", "It is for your project."],
+  /** Below the form. */
   company: {
     id: "company",
-    title: "Who receives it",
-    lines: [company.legalName, company.street, company.city, company.country],
-    privacyNote: "We use your email to answer you.",
+    text: `${company.legalName} uses your email to answer you.`,
     link: links.privacy,
   },
 };

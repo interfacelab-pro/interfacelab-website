@@ -14,7 +14,7 @@ export default function ContactPage() {
     <>
       <div className="contact">
         <div className="contact-side">
-          <h1 className="contact-title">{contact.title}</h1>
+          <h1 className="page-title">{contact.title}</h1>
           <div className="contact-email" id={email.id}>
             <a className="contact-address" href={email.link.href}>
               {email.link.label}
@@ -32,46 +32,33 @@ export default function ContactPage() {
         </div>
 
         <section className="contact-form" id={form.id} aria-labelledby="form-title">
-          <h2 className="contact-form-title" id="form-title">
+          <h2 className="section-title" id="form-title">
             {form.title}
           </h2>
           <p className="contact-form-text">{form.explanation}</p>
           <ContactForm />
+          <div className="contact-company" id={company.id}>
+            <p>{company.text}</p>
+            <ArrowLink link={company.link} />
+          </div>
         </section>
       </div>
 
-      <div className="contact-after">
-        <section className="contact-next" id={next.id} aria-labelledby="next-title">
-          <h2 className="section-title contact-next-title" id="next-title">
-            {next.title}
-          </h2>
-          <ol className="contact-steps">
-            {next.items.map((item, index) => (
-              <li className="contact-step" key={item}>
-                <span className="contact-step-number" aria-hidden="true">
-                  {index + 1}
-                </span>
-                {item}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="contact-company" id={company.id} aria-labelledby="company-title">
-          <h2 className="contact-heading" id="company-title">
-            {company.title}
-          </h2>
-          <address className="contact-lines">
-            {company.lines.map((line) => (
-              <span className="contact-line" key={line}>
-                {line}
+      <section className="section section-joined rows" id={next.id} aria-labelledby="next-title">
+        <h2 className="section-title" id="next-title">
+          {next.title}
+        </h2>
+        <ol className="rows-main">
+          {next.items.map((item, index) => (
+            <li className="contact-step" key={item}>
+              <span className="contact-step-number" aria-hidden="true">
+                {index + 1}
               </span>
-            ))}
-          </address>
-          <p>{company.privacyNote}</p>
-          <ArrowLink link={company.link} />
-        </section>
-      </div>
+              {item}
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <BlankSheet caption={contact.artwork} />
     </>

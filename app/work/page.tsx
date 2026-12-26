@@ -1,124 +1,84 @@
+import { ArrowLink } from "@/components/ArrowLink";
+import { TableSheets } from "@/components/artwork/Sheets";
 import { ClosingBand } from "@/components/ClosingBand";
-import { Pending } from "@/components/Pending";
-import {
-  SampleMark,
-  SamplePhone,
-  SampleResults,
-  SampleRidges,
-  SampleStage,
-} from "@/components/sample/SampleScreens";
-import { sample } from "@/content/en/samples";
+import { Fold } from "@/components/Fold";
+import { ProjectPicture } from "@/components/ProjectPicture";
 import { work } from "@/content/en/work";
 import { metadataFor } from "@/lib/page-metadata";
+import { project } from "@/lib/project";
 
 export const metadata = metadataFor(work.meta);
 
 export default function WorkPage() {
-  const { status, situation, decisions, process, notYet } = work;
+  const { status, situation, notYet, decisions, process } = work;
   return (
     <>
-      <header className="work-head">
-        <h1 className="work-title">{work.title}</h1>
-        <p className="work-status" id={status.id}>
-          <span className="status">
-            <span className="visually-hidden">{status.label}: </span>
-            {status.value}
-          </span>
+      <header className="page-head">
+        <h1 className="page-title">{work.title}</h1>
+        <p className="page-lead" id={status.id}>
           {status.text}
         </p>
+        <div className="work-state" id={situation.id}>
+          <p id={notYet.id}>{project ? <ArrowLink link={project.work.link} /> : notYet.text}</p>
+        </div>
       </header>
 
-      <section className="situation" id={situation.id} aria-labelledby="situation-title">
-        <h2 className="situation-title" id="situation-title">
-          {situation.title}
-        </h2>
-        <div className="situation-main">
-          <p className="situation-text">{situation.text}</p>
-          <Pending id={situation.detail.id} needs={situation.detail.needs} />
-        </div>
-      </section>
+      {/* An older anchor. */}
+      <div id="sample" />
 
-      <section className="study" id={sample.work.id} aria-labelledby="sample-title">
-        <div className="study-head" data-reveal>
-          <h2 className="section-title study-title" id="sample-title">
-            {sample.work.title}
-          </h2>
-          <p className="study-text">{sample.work.text}</p>
-        </div>
-        <figure>
-          <SampleStage className="study-stage" alt={sample.work.alt}>
-            <div className="study-band">
-              <SampleMark />
-              <SampleRidges className="study-ridges" />
-            </div>
-            <div className="study-pair">
-              <SampleResults className="study-results" />
-              <SamplePhone className="study-phone" />
-            </div>
-          </SampleStage>
-          <figcaption className="study-notes">
-            <p className="sample-label">{sample.label}</p>
-            <ul className="study-list">
-              {sample.work.decisions.map((item) => (
-                <li className="study-item" key={item.title} data-reveal>
-                  <h3 className="study-name">{item.title}</h3>
-                  <p className="study-reason">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </figcaption>
-        </figure>
-      </section>
+      {project ? (
+        <section className="project-gallery" aria-label={work.title}>
+          {project.work.figures.map((figure) => (
+            <ProjectPicture figure={figure} key={figure.caption} />
+          ))}
+        </section>
+      ) : null}
 
-      <section className="decisions" id={decisions.id} aria-labelledby="decisions-title">
-        <div className="decisions-inner">
-          <h2 className="section-title decisions-title" id="decisions-title" data-reveal>
+      <div className="ground-soft">
+        <section className="section rows" id={decisions.id} aria-labelledby="decisions-title">
+          <h2 className="section-title" id="decisions-title" data-reveal>
             {decisions.title}
           </h2>
-          <p className="decisions-intro" data-reveal>
-            {decisions.intro}
-          </p>
-          <div className="decisions-list">
+          <div className="rows-main">
             {decisions.items.map((item) => (
-              <article className="decision" key={item.choice} data-reveal>
-                <p className="decision-question">
-                  <span className="visually-hidden">{decisions.labels.question}: </span>
-                  {item.question}
-                </p>
-                <h3 className="decision-choice">
-                  <span className="visually-hidden">{decisions.labels.choice}: </span>
-                  {item.choice}
-                </h3>
-                <p className="decision-reason">
+              <Fold
+                kind="row"
+                key={item.choice}
+                summary={
+                  <>
+                    <span className="decision-question">
+                      <span className="visually-hidden">{decisions.labels.question}: </span>
+                      {item.question}
+                    </span>
+                    <h3 className="item-title">
+                      <span className="visually-hidden">{decisions.labels.choice}: </span>
+                      {item.choice}
+                    </h3>
+                  </>
+                }
+              >
+                <p className="prose-text">
                   <span className="visually-hidden">{decisions.labels.reason}: </span>
                   {item.reason}
                 </p>
-              </article>
+              </Fold>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="settle" id={process.id} aria-labelledby="settle-title">
-        <h2 className="section-title settle-title" id="settle-title" data-reveal>
+      <TableSheets caption={process.artwork} />
+
+      <section className="section rows" id={process.id} aria-labelledby="settle-title">
+        <h2 className="section-title" id="settle-title" data-reveal>
           {process.title}
         </h2>
-        <ol className="settle-list">
+        <div className="rows-main">
           {process.items.map((item) => (
-            <li className="settle-item" key={item.title} data-reveal>
-              <h3 className="settle-name">{item.title}</h3>
-              <p className="settle-text">{item.text}</p>
-            </li>
+            <Fold kind="row" key={item.title} summary={<h3 className="item-title">{item.title}</h3>}>
+              <p className="prose-text">{item.text}</p>
+            </Fold>
           ))}
-        </ol>
-      </section>
-
-      <section className="not-yet" id={notYet.id} aria-labelledby="not-yet-title">
-        <div className="not-yet-inner" data-reveal>
-          <h2 className="not-yet-title" id="not-yet-title">
-            {notYet.title}
-          </h2>
-          <p className="not-yet-text">{notYet.text}</p>
         </div>
       </section>
 

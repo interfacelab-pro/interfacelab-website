@@ -1,4 +1,5 @@
 import { DM_Sans, Geist, JetBrains_Mono } from "next/font/google";
+import { DisclosureBehaviour } from "@/components/DisclosureBehaviour";
 import { MotionObserver } from "@/components/motion/MotionObserver";
 import { PrintMasthead } from "@/components/PrintMasthead";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -13,8 +14,7 @@ import "@/styles/home.css";
 import "@/styles/pricing.css";
 import "@/styles/procurement.css";
 import "@/styles/pages.css";
-import "@/styles/sample.css";
-import "@/styles/services.css";
+import "@/styles/project.css";
 import "@/styles/artwork.css";
 import "@/styles/print.css";
 import "@/styles/motion.css";
@@ -44,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        <DisclosureBehaviour />
         <MotionObserver />
       </body>
     </html>

@@ -21,8 +21,8 @@ export default function NotFoundPage() {
   return (
     <div className="not-found">
       <div className="not-found-main">
-        <h1 className="not-found-title">{notFound.title}</h1>
-        <p className="not-found-text">{notFound.text}</p>
+        <h1 className="page-title">{notFound.title}</h1>
+        <p className="page-lead">{notFound.text}</p>
       </div>
       <div className="not-found-side">
         <ul>

@@ -1,27 +1,6 @@
 /* The document itself. Its quality comes from type and exact margins only. */
-.dossier-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4) var(--grid-gap);
-  max-width: calc(var(--container) + var(--gutter) * 2);
-  margin-inline: auto;
-  padding: var(--space-5) var(--gutter) var(--space-6);
-}
-
-.dossier-title {
-  color: var(--color-black);
-  font-size: var(--size-title);
-  line-height: 0.98;
-  letter-spacing: var(--track-display);
-}
-
-.dossier-audience {
-  max-width: 32rem;
-  color: var(--color-black);
-  line-height: 1.45;
-}
-
 .dossier-meta {
+  margin-top: var(--space-5);
   color: var(--color-quiet);
   font-size: var(--size-small);
 }
@@ -35,50 +14,74 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .dossier {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8) var(--grid-gap);
+  gap: var(--space-6) var(--grid-gap);
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
   padding: 0 var(--gutter) var(--space-section);
 }
 
-.dossier-intro {
-  max-width: 40rem;
-  font-size: var(--size-lead);
-  line-height: 1.5;
-}
-
 .dossier-section {
   margin-top: var(--space-8);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-black);
 }
 
 .dossier-section-title {
-  display: flex;
-  gap: 0.6em;
-  color: var(--color-black);
-  font-size: var(--size-display);
-  line-height: 1.02;
-  letter-spacing: var(--track-display);
+  margin-bottom: var(--space-5);
 }
 
 .dossier-number {
-  color: var(--color-quiet);
+  margin-right: 0.15em;
 }
 
 .answer {
   position: relative;
-  margin-top: var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--target);
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.answer-text {
+  grid-column: 1 / -1;
+}
+
+/* In reading order the link follows the answer; on screen it stands beside the question. */
+.answer .answer-link {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  position: relative;
+  margin: -0.625rem max(-0.75rem, var(--gutter) * -0.6) 0 0;
+}
+
+.answer .copy-status {
+  position: absolute;
+  z-index: 1;
+  right: 100%;
+  background: var(--color-white);
+  white-space: nowrap;
+}
+
+.answer .copy-fallback {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  width: min(20rem, 80vw);
+  padding: var(--space-3);
+  background: var(--color-white);
 }
 
 /* The question named in a forwarded link gets a blue rule in the margin. */
 .answer:target::before,
-.question:target::before {
+.fold-row:target::before {
   content: "";
   position: absolute;
   top: 0;
@@ -88,22 +91,13 @@
   background: var(--color-blue);
 }
 
-.question {
-  position: relative;
-}
-
-.answer-question {
-  margin-bottom: var(--space-3);
-  color: var(--color-black);
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  line-height: 1.15;
-  letter-spacing: var(--track-heading);
+.answer .facts {
+  margin-top: var(--space-4);
 }
 
 .dossier-disclaimer {
   max-width: 40rem;
   margin-top: var(--space-8);
-  color: var(--color-quiet);
 }
 
 .dossier-print-foot {
@@ -118,29 +112,29 @@
     grid-auto-flow: column;
     column-gap: var(--grid-gap);
   }
+
+  /* The question in the margin, the answer beside it. */
+  .answer {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) var(--target);
+    column-gap: var(--grid-gap);
+    padding-block: var(--space-6);
+  }
+
+  .answer-question {
+    text-wrap: balance;
+  }
+
+  .answer-text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .answer .answer-link {
+    grid-column: 3;
+  }
 }
 
 @media (min-width: 64em) {
-  .dossier-head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    padding-block: var(--space-7) var(--space-7);
-  }
-
-  .dossier-title {
-    grid-column: 1 / span 10;
-    margin-bottom: var(--space-5);
-  }
-
-  .dossier-about {
-    grid-column: 1 / span 5;
-  }
-
-  .dossier-actions {
-    grid-column: 6 / -1;
-    justify-content: flex-end;
-  }
-
   .dossier {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: start;
@@ -159,42 +153,10 @@
   }
 
   .dossier-section {
-    margin-top: 7rem;
+    margin-top: var(--space-9);
   }
 
-  .dossier-intro + .dossier-section {
-    margin-top: var(--space-7);
-  }
-
-  .answer {
-    margin-top: var(--space-8);
-  }
-}
-
-/* Tablets: the question in the margin, the answer beside it. */
-@media screen and (48em <= width < 64em) {
-  .answer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: var(--space-6);
-  }
-
-  .answer-question {
-    grid-row: 1 / span 20;
-    font-size: 1.375rem;
-  }
-
-  .answer > :not(.answer-question) {
-    grid-column: 2;
-  }
-
-  .dossier-head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-  }
-
-  .dossier-title {
-    grid-column: 1 / -1;
-    margin-bottom: var(--space-4);
+  .open-all + .dossier-section {
+    margin-top: var(--space-6);
   }
 }
