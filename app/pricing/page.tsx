@@ -93,9 +93,9 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+            <p className="scope-note">{list.note}</p>
           </div>
         ))}
-        <p className="scope-note">{exclusions.note}</p>
       </section>
 
       <section className="section section-joined compare" id={compare.id} aria-labelledby="compare-title">
@@ -121,7 +121,6 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ol>
-              {plan.note ? <p className="plan-note">{plan.note}</p> : null}
             </div>
           ))}
         </div>

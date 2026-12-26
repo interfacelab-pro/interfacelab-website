@@ -39,7 +39,10 @@ function countWords(html) {
 }
 
 function measure(path) {
-  const main = read(`out${path === "/" ? "" : path}/index.html`).match(/<main[\s\S]*<\/main>/)?.[0];
+  // The comparison is there twice, for phones and for wide screens. It counts once.
+  const main = read(`out${path === "/" ? "" : path}/index.html`)
+    .match(/<main[\s\S]*<\/main>/)?.[0]
+    .replace(/<table class="compare-table"[\s\S]*?<\/table>/, " ");
   if (!main) throw new Error(`No <main> in ${path}`);
   const sections = [...main.matchAll(/<h2\b/g)].map(({ index }) => countWords(main.slice(0, index)));
   return { path, words: countWords(main), sections };

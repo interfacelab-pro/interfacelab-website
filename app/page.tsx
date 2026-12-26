@@ -3,7 +3,7 @@ import { SiteSheets } from "@/components/artwork/Sheets";
 import { ClosingBand } from "@/components/ClosingBand";
 import { DocumentPicture } from "@/components/DocumentPicture";
 import { Fold } from "@/components/Fold";
-import { HeroDocument } from "@/components/HeroDocument";
+import { HeroPicture } from "@/components/HeroPicture";
 import { JsonLd } from "@/components/JsonLd";
 import { Picture } from "@/components/Picture";
 import { ProjectPicture } from "@/components/ProjectPicture";
@@ -39,7 +39,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-object">
-            <HeroDocument />
+            <HeroPicture />
           </div>
         </div>
       </section>
@@ -178,7 +178,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ClosingBand title={contact.title} email={contact.email} action={contact.action} size="large" />
+      <ClosingBand title={contact.title} action={contact.action} size="large" />
     </>
   );
 }

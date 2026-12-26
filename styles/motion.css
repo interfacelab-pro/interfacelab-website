@@ -33,17 +33,9 @@
     animation: none;
   }
 
-  /* ---------- Hero: three sheets are squared up, once ---------- */
-  .document-cover {
-    animation: motion-cover 1000ms var(--ease-settle) backwards;
-  }
-
-  .document-behind {
-    animation: motion-behind 1000ms 60ms var(--ease-settle) backwards;
-  }
-
-  .document-front {
-    animation: motion-front 1000ms 120ms var(--ease-settle) backwards;
+  /* ---------- Hero: the sheets settle, once ---------- */
+  .hero-picture {
+    animation: motion-hero 1000ms var(--ease-settle) backwards;
   }
 
   /* ---------- Arrival on scroll. MotionObserver sets data-motion ---------- */
@@ -194,17 +186,6 @@
   .fold-mark::after {
     transition: transform 320ms var(--ease-settle);
   }
-
-  /* ---------- Leaving the hero, the blue cover slides in behind the sheets ---------- */
-  @supports (animation-timeline: scroll()) {
-    .document-cover {
-      animation:
-        motion-cover 1000ms var(--ease-settle) backwards,
-        motion-cover-scroll linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0px 800px;
-    }
-  }
 }
 
 /* Colour and underline changes stay: they are feedback, not movement. */
@@ -226,27 +207,9 @@
   }
 }
 
-@keyframes motion-cover {
+@keyframes motion-hero {
   from {
-    transform: translate(4rem, -0.5rem) rotate(2deg);
-  }
-}
-
-@keyframes motion-behind {
-  from {
-    transform: translate(1.75rem, -0.75rem) rotate(1.8deg);
-  }
-}
-
-@keyframes motion-front {
-  from {
-    transform: translate(-0.5rem, 1.75rem) rotate(-0.9deg);
-  }
-}
-
-@keyframes motion-cover-scroll {
-  to {
-    translate: 0 2.5rem;
+    transform: translateY(1.75rem);
   }
 }
 

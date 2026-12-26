@@ -5,27 +5,20 @@ import type { Link } from "@/content/en/types";
 type ClosingBandProps = {
   title: string;
   text?: string;
-  /** Shown as a large link, on Home only. */
-  email?: Link;
   action: Link;
   secondary?: Link;
   /** Home uses the larger setting. */
   size?: "default" | "large";
 };
 
-/** The black closing section. It runs into the footer without a seam. */
-export function ClosingBand({ title, text, email, action, secondary, size = "default" }: ClosingBandProps) {
+/** The black closing section. It runs into the footer without a seam, and the footer opens with the email address. */
+export function ClosingBand({ title, text, action, secondary, size = "default" }: ClosingBandProps) {
   return (
     <section className="closing" id="contact" aria-labelledby="closing-title">
       <div className="closing-inner">
         <h2 className={size === "large" ? "closing-title-large" : "closing-title"} id="closing-title" data-reveal>
           {title}
         </h2>
-        {email ? (
-          <a className="closing-email" href={email.href} data-reveal>
-            {email.label}
-          </a>
-        ) : null}
         {text ? (
           <p className="closing-text" data-reveal>
             {text}

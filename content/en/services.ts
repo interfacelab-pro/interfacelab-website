@@ -36,7 +36,7 @@ const items: Service[] = [
     text: "Your team should publish a news item without calling a developer. We build with Next.js and the editing system Sanity.",
     receive: "the website, its code, instructions and training.",
     details: "Sanity gets fields for news, people, events and publications. The layout stays intact when many people edit.",
-    need: "texts and images, and one future editor who tries the system early.",
+    need: "texts or notes, images, and one future editor who tries the system early.",
   },
   {
     id: "accessibility",
@@ -62,11 +62,11 @@ const items: Service[] = [
     id: "migration",
     title: "Migration",
     text: "Nobody supports the old system, or nobody has the password. We move the content, and old links still work.",
-    limit: "Not included in the three offers.",
+    limit: "Included in all three offers.",
     receive: "a page inventory, moved content and redirects.",
     details: [
-      "We list the existing pages and agree with you what to keep. Old addresses lead to the new ones, so links in publications still work. Migration is a separate line in your offer, priced by the amount of content. ",
-      { label: "What is not included", href: "/pricing#exclusions" },
+      "We list the existing pages and agree with you what to keep. Old addresses lead to the new ones, so links in publications still work. The offer states how many pages we move. ",
+      { label: "What every offer includes", href: "/pricing#included" },
     ],
     need: "access to the old site or its hosting, and a decision on what may be deleted. Without access, we look for another way first.",
   },

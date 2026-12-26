@@ -10,7 +10,7 @@ const NOTHING = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAA
 
 const formats = {
   all: { widths: [1280, 2560], width: 2560, height: 1120, sizes: "(min-width: 85em) 80rem, 94vw", hiddenOn: NARROW },
-  single: { widths: [300, 600], width: 600, height: 760, sizes: "(min-width: 48em) 22vw, 43vw", hiddenOn: WIDE },
+  single: { widths: [300, 600, 1200], width: 600, height: 760, sizes: "(min-width: 48em) 22vw, (min-width: 37.5em) 43vw, min(24rem, 90vw)", hiddenOn: WIDE },
 };
 
 /** A rendered picture from public/documents/. Decorative: the caption names each document. */

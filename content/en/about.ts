@@ -10,8 +10,8 @@ const meta: Meta = {
 
 export const about = {
   meta,
-  title: "A small studio, founded in 2026",
-  lead: "We design and build websites for research projects, and say when another supplier suits you better.",
+  title: "Research deserves better websites",
+  lead: "We want your results to be found, read and used. Design, code, accessibility and AI come from one team.",
 
   people: {
     id: "people",
@@ -19,11 +19,11 @@ export const about = {
     name: company.representative,
     role: company.representativeRole,
   },
-  size: { id: "size", text: "We are a small team. When a job needs a specialist we don't have, we bring one in. The offer names them, and we stay responsible for the result." },
+  size: { id: "size", text: "We take a project from the first call to the finished website, and you see progress every week. When it needs one more specialist, we bring one in. The offer names them, and we stay responsible for the result." },
 
   howWeWork: {
     id: "how-we-work",
-    title: "How we work",
+    title: "What you can expect",
     items: [
       { title: "In writing", text: "Scope, price and decisions." },
       { title: "Every week", text: "A short report: done, next, needed." },
@@ -38,7 +38,6 @@ export const about = {
     items: [
       { title: "Your university's free project page is enough", text: "Use it." },
       { title: `Your budget is far below ${prices.project}`, text: "Take a template." },
-      { title: "You need a site for a whole university", text: "Take a larger team." },
       { title: "You must see completed references", text: project?.texts.aboutReferences ?? "We can name none yet." },
       { title: "TYPO3 is mandatory", text: "Take a specialist." },
     ],

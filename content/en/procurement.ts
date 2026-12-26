@@ -12,7 +12,6 @@ const meta: Meta = {
 /** Section and question ids are permanent: people put them in emails. */
 type ProcurementSection = { id: string; title: string; questions: ProcurementQuestion[] };
 
-/** Used by the hero sheet on the home page. Prices and accessibility are also the short answers here. */
 export const procurementShort = {
   supplier: {
     question: "Who would we contract with?",
@@ -53,7 +52,7 @@ const sections: ProcurementSection[] = [
       {
         id: "team",
         question: "Who does the work?",
-        short: "Interface Lab is a small team. When a job needs a specialist we don't have, we bring one in. The offer names your contact, who is responsible for what, and any subcontractor.",
+        short: "Our own team designs, builds and tests. When a job needs one more specialist, we bring one in. The offer names your contact, who is responsible for what, and any subcontractor.",
         answer: [
           { type: "p", text: `You contract only with ${company.legalName}. We check the specialist's work and are responsible for it as for our own.` },
           { type: "p", text: "The responsibilities in the offer cover design, development and accessibility testing." },
@@ -229,11 +228,11 @@ const sections: ProcurementSection[] = [
       {
         id: "accessibility-testing",
         question: "How do you test, and what do we receive?",
-        short: "We test by hand and with a tool, and give you a written report. It is not an independent audit.",
+        short: "We test by hand and with a tool, and give you a written report. It is our own audit, not an independent one.",
         answer: [
           { type: "p", text: "We test every type of page with the keyboard, with a screen reader, at 400% zoom, for contrast and with an automated checker." },
           { type: "p", text: "The report gives the date, the pages, the method and the open points. You can use it for your accessibility statement." },
-          { type: "p", text: "If you need an independent audit, it is a separate item in the offer." },
+          { type: "p", text: "Our audit is included in every offer. If you need one by an independent body, it is a separate item." },
           { type: "p", text: ["We have not yet tested our own website with a real screen reader. Its ", { label: "accessibility statement", href: "/accessibility" }, " lists all open points."] },
         ],
       },
@@ -322,7 +321,7 @@ const sections: ProcurementSection[] = [
         answer: [
           { type: "p", text: "The developer works from the code and the instructions, and the content in Sanity can be exported. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
           { type: "p", text: "The same applies if you want to leave us. You remove our access and need no permission from us." },
-          { type: "p", text: "We are a small, young supplier, so this question is fair. Complete the handover at launch, even if you book maintenance with us." },
+          { type: "p", text: "We are a young company, so this question is fair. Complete the handover at launch, even if you book maintenance with us." },
         ],
       },
     ],

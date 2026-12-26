@@ -11,10 +11,9 @@ const meta: Meta = {
 const compareRows: { label: string; project: string; institute: string; platform: string }[] = [
   { label: "Languages", project: "One", institute: "More than one", platform: "More than one" },
   { label: "Visual identity", project: "Uses your logo", institute: "Logo and brand guidelines", platform: "Extended guidelines and templates" },
-  { label: "Search engine setup", project: "Basic", institute: "Extended", platform: "Extended" },
+  { label: "Search engines", project: "Basic", institute: "Extended", platform: "Extended" },
   { label: "Hosting by default", project: "Hetzner, Germany", institute: "Hetzner, Germany", platform: "Host named in the offer" },
-  { label: "Login, database or search", project: "Not included", institute: "Not included", platform: "As agreed" },
-  { label: "Links to other systems", project: "Not included", institute: "Not included", platform: "As agreed" },
+  { label: "Login, database or other systems", project: "Not included", institute: "Not included", platform: "As agreed" },
 ];
 
 const questions: Question[] = [
@@ -85,7 +84,7 @@ export const pricing = {
         name: "Institute site",
         price: prices.institute,
         text: "For an institute, programme or foundation that needs an identity and more languages.",
-        limit: "Translation is not included.",
+        limit: "Translation with AI is included.",
         action: { label: "Ask about the Institute site", href: "/contact?offer=institute-site#form" },
       },
       {
@@ -103,30 +102,30 @@ export const pricing = {
     id: "included",
     title: "In every offer",
     items: [
-      "Built to WCAG 2.2 AA, with a test report",
       "Design for phone and desktop",
       "An editing system, by default Sanity",
+      "Writing, translation and proofreading with AI",
+      "Moving your old website's content",
+      "Built to WCAG 2.2 AA",
+      "Our own accessibility audit, with a report",
+      "Making your existing PDFs accessible",
       "A contact form to your mailbox",
       "No tracking by default",
       "One named contact",
       "Training, code, access and written instructions",
       "30 days of support after launch",
     ],
+    note: "You check and approve every text. The offer states how many pages we move and how many PDFs we work on.",
   },
 
-  /** Beside `included`, so both lists have the same number of items. */
   exclusions: {
     id: "exclusions",
     title: "Not included",
     items: [
-      "Writing, translating and proofreading",
       "Photos, video, paid images and fonts",
       "German Sign Language and Easy Language",
-      "An independent accessibility audit",
-      "Making existing PDFs accessible",
       "Hosting, domain and licence fees",
       "Legal texts and advice",
-      "Moving an old website's content",
     ],
     note: "Need one? We quote it separately, or tell you which kind of specialist to ask.",
   },
@@ -152,21 +151,20 @@ export const pricing = {
       {
         title: "Public bodies and grant-funded projects",
         steps: [
-          { share: "40%", when: "after you accept the design" },
-          { share: "40%", when: "after you accept the build" },
-          { share: "20%", when: "after launch" },
+          { share: "40%", when: "Design accepted" },
+          { share: "40%", when: "Build accepted" },
+          { share: "20%", when: "After launch" },
         ],
       },
       {
         title: "Private organisations",
         steps: [
-          { share: "30%", when: "with the order" },
-          { share: "40%", when: "when you approve the design" },
-          { share: "30%", when: "at launch" },
+          { share: "30%", when: "With order" },
+          { share: "40%", when: "Design approved" },
+          { share: "30%", when: "At launch" },
         ],
-        note: "70% is due before launch.",
       },
-    ] as { title: string; steps: { share: string; when: string }[]; note?: string }[],
+    ] as { title: string; steps: { share: string; when: string }[] }[],
     link: { label: "Payment, defects and cancellation", href: "/procurement#payment" },
   },
 

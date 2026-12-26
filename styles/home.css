@@ -46,172 +46,25 @@
 }
 
 .hero-object {
-  position: relative;
   margin-inline: calc(var(--gutter) * -1);
-  padding: var(--space-7) var(--gutter) var(--space-8);
-  background: linear-gradient(168deg, var(--color-ground-light), var(--color-ground) 55%, var(--color-ground-dark));
+  background: var(--color-ground);
 }
 
-/* ---------- The document set ---------- */
-.document-set {
-  position: relative;
-  padding-top: 8rem;
-}
-
-/* The blue cover, lying at the back and cropped by the screen edge. */
-.document-cover {
-  position: absolute;
-  top: 0;
-  right: calc(var(--gutter) * -1);
-  left: 14%;
-  height: 30rem;
-  overflow: hidden;
-  background: linear-gradient(160deg, var(--color-blue), var(--color-blue-shade));
-  border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
-  color: var(--color-white);
-  box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 0.28),
-    inset 1.125rem 0 0 -1px rgb(0 0 0 / 0.07),
-    inset 1.1875rem 0 0 -1px rgb(255 255 255 / 0.1),
-    var(--shadow-sheet-behind);
-}
-
-.document-cover-mark {
-  position: absolute;
-  top: 1.25rem;
-  left: 2.5rem;
-  height: 2rem;
-}
-
-/* The next page: only its running head shows above the front sheet. */
-.document-behind {
-  position: absolute;
-  top: 5rem;
-  right: 0;
-  left: 7%;
-  height: 24rem;
-  padding: 0.875rem 1.25rem;
-  background: var(--color-paper-shade);
-  border-radius: var(--radius-sheet);
-  box-shadow: var(--shadow-sheet-behind);
-}
-
-.document-behind-title {
-  display: flex;
-  justify-content: space-between;
-  color: var(--color-quiet);
-  font-size: var(--size-fine);
-  line-height: 1.25rem;
-}
-
-.document-front {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 1.375rem 1.375rem 1.25rem;
-  background: linear-gradient(172deg, var(--color-paper) 55%, var(--color-paper-shade) 100%);
-  border-radius: var(--radius-sheet);
-  /* Two more pages show at the foot, then the cast shadow. */
-  box-shadow:
-    0 1px 0 var(--color-paper),
-    0 2px 0 var(--color-paper-edge),
-    1px 4px 0 var(--color-paper),
-    1px 5px 0 var(--color-paper-edge),
-    var(--shadow-sheet);
-}
-
-.document-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--color-black);
-}
-
-.document-logo {
-  height: 1.25rem;
-}
-
-.document-date,
-.document-foot {
-  color: var(--color-quiet);
-  font-size: var(--size-fine);
-  line-height: 1.4;
-}
-
-.document-title {
-  max-width: 13ch;
-  margin-top: 2rem;
-  color: var(--color-black);
-  font-size: min(2rem, 9vw);
-  line-height: 1.02;
-  letter-spacing: var(--track-display);
-}
-
-.document-rows {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.125rem;
-  margin-block: 2rem;
-}
-
-.document-question {
-  color: var(--color-black);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: var(--track-small);
-}
-
-.document-link {
-  display: inline-block;
-  margin-block: -0.625rem;
-  padding-block: 0.75rem;
-  text-decoration: underline transparent 1px;
-  text-underline-offset: 0.25em;
-  transition: text-decoration-color var(--transition);
-}
-
-.document-link:hover {
-  text-decoration-color: currentcolor;
-}
-
-.document-answer {
-  font-size: var(--size-small);
-  line-height: 1.5;
-}
-
-.document-foot {
-  margin-top: auto;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--color-line);
+/* On narrow screens without the empty ground above and below the sheets. */
+.hero-picture {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  aspect-ratio: 1400 / 1480;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: 50% 60%;
 }
 
 @media (min-width: 48em) {
   .hero-inner {
     padding-top: var(--space-7);
-  }
-
-  .hero-object {
-    padding-block: var(--space-8) var(--space-9);
-  }
-
-  .document-set {
-    max-width: 32rem;
-    margin-inline: auto;
-  }
-
-  .document-cover {
-    right: calc((32rem - 100vw) / 2);
-  }
-
-  .document-front {
-    min-height: 38rem;
-    padding: 1.75rem 2rem 1.5rem;
-  }
-
-  .document-title {
-    margin-top: 3rem;
-    font-size: 2.375rem;
   }
 }
 
@@ -243,65 +96,21 @@
   }
 
   .hero-object {
+    display: grid;
     grid-column: 8 / -1;
+    align-items: center;
     margin: 0 calc(var(--edge) * -1) 0 0;
-    padding: 0 var(--edge) var(--space-7) 1.5rem;
   }
 
-  .document-set {
-    max-width: none;
-    margin: 0;
-    padding: 7.75rem 1rem 0 0;
-  }
-
-  .document-cover {
-    right: calc(var(--edge) * -1);
-    left: 5.5rem;
-    height: 37rem;
-  }
-
-  .document-cover-mark {
-    left: 2.75rem;
-    height: 2.25rem;
-  }
-
-  .document-behind {
-    top: 5rem;
-    right: -0.5rem;
-    left: 2rem;
-    height: 34rem;
-  }
-
-  .document-front {
-    min-height: 36rem;
-    padding: 1.5rem 1.5rem 1.25rem;
-  }
-
-  .document-title {
-    font-size: 1.875rem;
+  .hero-picture {
+    max-width: 44rem;
+    aspect-ratio: auto;
   }
 }
 
 @media (min-width: 80em) {
   .hero-object {
     margin-left: 2rem;
-    padding-left: 2.5rem;
-  }
-
-  .document-set {
-    padding-right: 2.25rem;
-  }
-
-  .document-behind {
-    right: 0.625rem;
-  }
-
-  .document-front {
-    padding: 1.75rem 2rem 1.5rem;
-  }
-
-  .document-title {
-    font-size: 2.375rem;
   }
 }
 
@@ -510,7 +319,7 @@
 /* ---------- Four documents ---------- */
 .documents {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0 var(--grid-gap);
   margin-block: var(--space-head) var(--space-5);
 }
@@ -542,6 +351,31 @@
 
 .document .item-title {
   margin-bottom: var(--space-1);
+}
+
+/* Phones: one document below the other, each picture cut to its document. */
+@media (width < 37.5em) {
+  .document-picture {
+    max-width: 24rem;
+  }
+
+  .document-picture img {
+    aspect-ratio: 600 / 635;
+    object-fit: cover;
+    object-position: 50% 44%;
+  }
+
+  /* This one stands lower in its picture. */
+  .document:first-child .document-picture img {
+    aspect-ratio: 600 / 475;
+    object-position: 50% 75%;
+  }
+}
+
+@media (min-width: 37.5em) {
+  .documents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .after-foot {

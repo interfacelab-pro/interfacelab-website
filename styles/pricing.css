@@ -5,11 +5,11 @@
   gap: var(--space-7) var(--grid-gap);
 }
 
-/* Below 64em the picture stands left, name and price beside it. */
+/* Below 64em the picture stands left, name and price beside it, level with its middle. */
 .price-offer {
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
   column-gap: var(--space-5);
 }
 
@@ -30,8 +30,19 @@
   margin-left: -9%;
 }
 
+/* Beside text the empty edge above and below the sheets would push them out of line. */
+@media (max-width: 63.99em) {
+  .price-picture img {
+    margin-block: -15% -11%;
+  }
+}
+
 .price-offer > :is(.price-name, .price-amount) {
   grid-column: 2;
+}
+
+.price-offer > .price-name {
+  align-self: end;
 }
 
 .price-name,
@@ -72,6 +83,10 @@
 
   .price-offer > * {
     grid-column: 2;
+  }
+
+  .price-offer > .price-name {
+    align-self: start;
   }
 }
 
@@ -132,60 +147,68 @@
 
 .scope-note {
   max-width: var(--measure-short);
+  margin-top: var(--space-5);
 }
 
+/* Each list has an even number of items, so both columns end level. */
 @media (min-width: 48em) {
   .scope {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-8);
+    row-gap: var(--space-8);
   }
 
-  .scope-note {
-    grid-column: 2;
+  .scope-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
   }
 }
 
 /* ---------- Comparison ---------- */
 .compare-table {
-  display: block;
+  display: none;
+}
+
+.compare-offers {
+  display: grid;
+  gap: var(--space-7);
   margin-top: var(--space-head);
 }
 
-.compare-head {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.compare-body {
-  display: block;
-}
-
-.compare-row {
-  display: block;
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--color-line);
-}
-
-.compare-label {
-  display: block;
-  margin-bottom: var(--space-2);
+.compare-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-black);
   color: var(--color-black);
-  font-weight: var(--weight-strong);
-  text-align: left;
+  font-size: var(--size-line);
+  line-height: 1.25;
 }
 
-.compare-cell {
+.compare-name .compare-price {
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  font-weight: var(--weight-body);
+  letter-spacing: 0;
+}
+
+.compare-point {
   display: grid;
-  grid-template-columns: min(8rem, 45%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   gap: var(--space-4);
-  padding: 0.1875rem 0;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.compare-offer {
+.compare-point dt {
   color: var(--color-quiet);
+}
+
+.compare-point dd {
+  color: var(--color-black);
 }
 
 .compare-note {
@@ -196,14 +219,13 @@
   .compare-table {
     display: table;
     width: 100%;
+    margin-top: var(--space-head);
     border-collapse: collapse;
     table-layout: fixed;
   }
 
-  .compare-head {
-    position: static;
-    display: table-header-group;
-    clip-path: none;
+  .compare-offers {
+    display: none;
   }
 
   .compare-column {
@@ -232,18 +254,14 @@
     width: 28%;
   }
 
-  .compare-body {
-    display: table-row-group;
-  }
-
   .compare-row {
-    display: table-row;
+    border-top: 1px solid var(--color-line);
   }
 
   .compare-label,
   .compare-cell {
-    display: table-cell;
     padding: 1rem var(--space-5) 1rem 0;
+    text-align: left;
     vertical-align: top;
   }
 
@@ -255,10 +273,6 @@
   .compare-cell {
     color: var(--color-black);
     font-variant-numeric: tabular-nums;
-  }
-
-  .compare-offer {
-    display: none;
   }
 }
 
@@ -280,10 +294,14 @@
 .plan-step {
   flex-basis: 0;
   min-width: 0;
-  padding: var(--space-3) var(--space-3) 0 0;
+  padding: var(--space-3) var(--space-2) 0 0;
   border-top: 0.625rem solid var(--color-black);
   font-size: var(--size-small);
   line-height: 1.4;
+}
+
+.plan-step:last-child {
+  padding-right: 0;
 }
 
 .plan-step-20 {
@@ -308,10 +326,6 @@
   letter-spacing: var(--track-heading);
 }
 
-.plan-note {
-  margin-top: var(--space-4);
-}
-
 @media (min-width: 48em) {
   .payment-plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -322,7 +336,7 @@
   .plan {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 3;
+    grid-row: span 2;
     row-gap: 0;
   }
 }

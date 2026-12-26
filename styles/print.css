@@ -31,8 +31,6 @@
     --color-line-plan: #999999;
     --color-surface: #ffffff;
     --color-black: #000000;
-    --shadow-sheet: none;
-    --shadow-sheet-behind: none;
   }
 
   body {
@@ -308,34 +306,20 @@
     table-layout: fixed;
   }
 
-  .compare-head {
-    position: static;
-    display: table-header-group;
-    clip-path: none;
-  }
-
   .compare-column {
     padding: 0 3mm 2mm 0;
     font-size: 11pt;
     text-align: left;
   }
 
-  .compare-body {
-    display: table-row-group;
-  }
-
-  .compare-row {
-    display: table-row;
-  }
-
   .compare-label,
   .compare-cell {
-    display: table-cell;
     padding: 1.5mm 3mm 1.5mm 0;
+    text-align: left;
     vertical-align: top;
   }
 
-  .compare-offer {
+  .compare-offers {
     display: none;
   }
 }

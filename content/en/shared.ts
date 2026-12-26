@@ -100,7 +100,8 @@ export const links = {
   pricing: { label: "Offers & prices", href: "/pricing" },
   services: { label: "Services", href: "/services" },
   procurement: { label: "For procurement", href: "/procurement" },
-  work: { label: "Work", href: "/work" },
+  /** "Work" again, once the page shows a project. */
+  work: { label: "How we work", href: "/work" },
   about: { label: "About", href: "/about" },
   contact: { label: "Contact", href: "/contact" },
   guides: { label: "Guides", href: "/guides" },

@@ -1,6 +1,5 @@
 import type { Meta } from "./types";
-import { procurementShort } from "./procurement";
-import { buttons, links, prices } from "./shared";
+import { buttons, prices } from "./shared";
 
 /** The home title is used as it is: lib/seo.ts adds no brand here. */
 const meta: Meta = {
@@ -18,15 +17,6 @@ export const home = {
     price: `From ${prices.project}, net of VAT`,
     action: buttons.seePrices,
     secondary: buttons.procurement,
-    /** Front sheet of the hero object. Same source as /procurement. */
-    sheet: {
-      title: "For procurement and data protection",
-      rows: [
-        procurementShort.supplier,
-        procurementShort.prices,
-        procurementShort.accessibility,
-      ],
-    },
   },
 
   checks: {
@@ -78,7 +68,7 @@ export const home = {
       { title: "Call", fromYou: "Launch date, and who approves", text: "30 minutes, free." },
       { title: "Offer", fromYou: "One person who decides", text: "a fixed price, the scope and the acceptance criteria, in writing." },
       { title: "Design", fromYou: "One set of comments", text: "every type of page, for phone and desktop. Please collect the comments of all partners first." },
-      { title: "Build", fromYou: "Texts and images", text: "on a private preview site, with a short report each week." },
+      { title: "Build", fromYou: "Texts or notes, and images", text: "on a private preview site, with a short report each week." },
       { title: "Launch", fromYou: "A final check", text: "you check the site against the agreed criteria and accept it. We hand over code, access and instructions." },
     ],
     fold: "What we do in each step",
@@ -102,7 +92,6 @@ export const home = {
   contact: {
     id: "contact",
     title: "When must it be online?",
-    email: links.email,
     action: buttons.contact,
   },
 };

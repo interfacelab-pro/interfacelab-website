@@ -9,9 +9,7 @@
   --color-line-plan: #c4c4c0;
   --color-line-strong: #767676;
   --color-surface: #f4f4f2;
-  --color-ground-light: #f1f1ee;
   --color-ground: #e8e8e5;
-  --color-ground-dark: #dcdcd8;
   --color-blue: #1638fb;
   --color-blue-shade: #1230e4;
   --color-blue-dark: #0726d9;
@@ -19,9 +17,6 @@
   --color-error: #b3261e;
   --color-inverse-text: #dcdcda;
   --color-inverse-quiet: #a8a8a8;
-  --color-paper: #ffffff;
-  --color-paper-shade: #f8f8f6;
-  --color-paper-edge: #cacac6;
 
   /* Artwork: paper turning away from the light, from the standing part to the cut end.
      White and blue on black, "light" on the soft grey ground. */
@@ -100,22 +95,9 @@
 
   /* Detail */
   --radius-control: 6px;
-  --radius-sheet: 3px;
   --target: 2.75rem;
   --focus-color: var(--color-blue);
   --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
-
-  /* One light source, above and slightly to the left. */
-  --shadow-sheet:
-    0 0 0 0.5px rgb(0 0 0 / 0.07),
-    0 1px 1px rgb(0 0 0 / 0.05),
-    2px 6px 10px -2px rgb(0 0 0 / 0.07),
-    8px 24px 32px -8px rgb(0 0 0 / 0.12),
-    20px 56px 72px -20px rgb(0 0 0 / 0.24);
-  --shadow-sheet-behind:
-    0 0 0 0.5px rgb(0 0 0 / 0.06),
-    0 1px 1px rgb(0 0 0 / 0.05),
-    6px 18px 28px -10px rgb(0 0 0 / 0.16);
 }
 
 @media (min-width: 48em) {

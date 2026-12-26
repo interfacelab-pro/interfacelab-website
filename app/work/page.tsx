@@ -18,13 +18,17 @@ export default function WorkPage() {
         <p className="page-lead" id={status.id}>
           {status.text}
         </p>
-        <div className="work-state" id={situation.id}>
-          <p id={notYet.id}>{project ? <ArrowLink link={project.work.link} /> : notYet.text}</p>
-        </div>
+        {project ? (
+          <div className="work-state">
+            <ArrowLink link={project.work.link} />
+          </div>
+        ) : null}
       </header>
 
-      {/* An older anchor. */}
+      {/* Older anchors. */}
       <div id="sample" />
+      <div id={situation.id} />
+      <div id={notYet.id} />
 
       {project ? (
         <section className="project-gallery" aria-label={work.title}>

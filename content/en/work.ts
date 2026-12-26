@@ -3,26 +3,25 @@ import type { Meta } from "./types";
 import { links } from "./shared";
 
 const meta: Meta = {
-  title: project?.work.title ?? "Work",
+  title: project?.work.title ?? "How we work",
   description:
     project?.work.description ??
-    "A website for a research organisation in Germany, the decisions you can check on this website, and the questions we settle before design.",
+    "Decisions you can check on this website, and the five questions we settle before the first design.",
   path: "/work",
 };
 
 export const work = {
   meta,
-  title: project?.work.title ?? "Our work",
+  title: project?.work.title ?? "How we work",
 
   /** The head of the page. Its three ids are older anchors. */
-  status: { id: "status", text: project?.work.lead ?? "A website for a research organisation in Germany." },
+  status: { id: "status", text: project?.work.lead ?? "You can check it on this website." },
   situation: { id: "situation" },
-  /** Without the project. With it, the link to the project stands here. */
-  notYet: { id: "not-yet", text: "We do not name the client. You can check how we work on this website itself." },
+  notYet: { id: "not-yet" },
 
   decisions: {
     id: "decisions",
-    title: project?.work.decisionsTitle ?? "Decisions you can check on this website",
+    title: project?.work.decisionsTitle ?? "Four decisions we made here",
     labels: { question: "Question", choice: "Choice", reason: "Reason" },
     items: [
       {
@@ -63,8 +62,8 @@ export const work = {
   },
 
   closing: {
-    title: "You would be an early client",
-    text: "A technical review is a small first order that shows how we work.",
+    title: "See how we work on your site",
+    text: "Start with a technical review. You keep an ordered list of improvements.",
     action: links.contact,
     secondary: { label: "Technical review", href: "/pricing#technical-review" },
   },
