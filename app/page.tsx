@@ -158,9 +158,6 @@ export default function HomePage() {
         <h2 className="section-title" id="after-title" data-reveal>
           {afterLaunch.title}
         </h2>
-        <div className="documents-wide picture" data-reveal>
-          <DocumentPicture name="all" />
-        </div>
         <ul className="documents">
           {afterLaunch.documents.map((item) => (
             <li className="document" key={item.id} data-reveal>

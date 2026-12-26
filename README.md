@@ -43,7 +43,7 @@ A launch build with `SHOW_PROJECT=yes` stops unless `PROJECT_CONFIRMED=yes` is s
 - `components/`: header, footer, blocks, folds (`Fold.tsx`), logo, icons, project pictures, artwork, motion
 - `components/artwork/`: the sheets on Home, Work and Contact, drawn from the real page lengths
 - `components/Picture.tsx`, `public/pictures/`: rendered sheets for the five services, the three offers, the five steps and About, in several sizes as AVIF and WebP
-- `public/documents/`: rendered pictures of the four documents on Home, each in two sizes as AVIF and WebP. Their titles are part of the picture
+- `public/documents/`: rendered pictures of the four documents on Home, each in three sizes as AVIF and WebP. Their titles are part of the picture
 - `content/sheets.json`: page lengths for the artwork, written by `scripts/sheets.mjs`
 - `styles/`: design tokens and CSS
 - `lib/`: metadata, structured data, typography

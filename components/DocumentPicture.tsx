@@ -1,32 +1,25 @@
 type DocumentPictureProps = {
-  /** `all`: the four documents side by side, for wide screens. The others: one document, for smaller ones. */
-  name: "all" | "offer" | "weekly-report" | "accessibility-report" | "instructions";
+  name: "offer" | "weekly-report" | "accessibility-report" | "instructions";
 };
 
-const WIDE = "(min-width: 64em)";
-const NARROW = "(max-width: 63.99em)";
-/** Stands in for a picture that this screen does not show, so nothing is loaded for it. */
-const NOTHING = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const WIDTHS = [280, 560, 1000];
+const SIZES = "(min-width: 85em) 17rem, (min-width: 48em) 21vw, (min-width: 37.5em) 40vw, 18rem";
 
-const formats = {
-  all: { widths: [1280, 2560], width: 2560, height: 1120, sizes: "(min-width: 85em) 80rem, 94vw", hiddenOn: NARROW },
-  single: { widths: [300, 600, 1200], width: 600, height: 760, sizes: "(min-width: 48em) 22vw, (min-width: 37.5em) 43vw, min(24rem, 90vw)", hiddenOn: WIDE },
-};
-
-/** A rendered picture from public/documents/. Decorative: the caption names each document. */
+/**
+ * A rendered picture from public/documents/. Decorative: the caption names the document.
+ * All four share one canvas: same height, same ground line, same left edge.
+ */
 export function DocumentPicture({ name }: DocumentPictureProps) {
-  const { widths, width, height, sizes, hiddenOn } = formats[name === "all" ? "all" : "single"];
-  const files = (type: string) => widths.map((w) => `/documents/${name}-${w}.${type} ${w}w`).join(", ");
+  const files = (type: "avif" | "webp") => WIDTHS.map((w) => `/documents/${name}-${w}.${type} ${w}w`).join(", ");
   return (
     <picture>
-      <source media={hiddenOn} srcSet={NOTHING} />
-      <source type="image/avif" srcSet={files("avif")} sizes={sizes} />
+      <source type="image/avif" srcSet={files("avif")} sizes={SIZES} />
       <img
-        src={`/documents/${name}-${widths[0]}.webp`}
+        src={`/documents/${name}-560.webp`}
         srcSet={files("webp")}
-        sizes={sizes}
-        width={width}
-        height={height}
+        sizes={SIZES}
+        width={1000}
+        height={958}
         alt=""
         loading="lazy"
         decoding="async"

@@ -334,15 +334,13 @@
   padding-bottom: var(--space-6);
 }
 
+/* The offset sets the paper, not its picture, on the text edge. */
 .document-picture {
+  max-width: 18rem;
   margin-bottom: var(--space-4);
+  margin-left: -2%;
 }
 
-.documents-wide {
-  display: none;
-}
-
-.documents-wide img,
 .document-picture img {
   display: block;
   width: 100%;
@@ -351,25 +349,6 @@
 
 .document .item-title {
   margin-bottom: var(--space-1);
-}
-
-/* Phones: one document below the other, each picture cut to its document. */
-@media (width < 37.5em) {
-  .document-picture {
-    max-width: 24rem;
-  }
-
-  .document-picture img {
-    aspect-ratio: 600 / 635;
-    object-fit: cover;
-    object-position: 50% 44%;
-  }
-
-  /* This one stands lower in its picture. */
-  .document:first-child .document-picture img {
-    aspect-ratio: 600 / 475;
-    object-position: 50% 75%;
-  }
 }
 
 @media (min-width: 37.5em) {
@@ -392,23 +371,9 @@
   }
 }
 
-/* One picture above the four captions. */
 @media (min-width: 64em) {
-  .documents-wide {
-    display: block;
-    margin-top: var(--space-5);
-  }
-
-  .documents {
-    margin-top: var(--space-6);
-  }
-
-  .document {
-    grid-row: span 2;
-  }
-
   .document-picture {
-    display: none;
+    max-width: 17rem;
   }
 }
 
