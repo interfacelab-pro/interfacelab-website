@@ -50,6 +50,15 @@ A launch build with `SHOW_PROJECT=yes` stops unless `PROJECT_CONFIRMED=yes` is s
 
 ## Publishing
 
-The new site runs on Cloudflare Pages as static files (`wrangler.jsonc`), with a test address at interfacelab.pages.dev. `npm run build`, then `npx wrangler pages deploy --branch main`, uploads `out/`. The normal build is marked noindex; use the launch build only for the real domain.
+The site runs on Cloudflare Pages as static files (`wrangler.jsonc`), project `interfacelab`, on interfacelab.pro. The domain's DNS is on Cloudflare too; email stays with Hostinger, so leave the MX, TXT, `_domainkey`, `autoconfig` and `autodiscover` records as they are, set to "DNS only".
 
-The live site is served from the root of `main`. Do not merge this branch into `main` as it is: `main` needs the built files from `out/`, not the source.
+To publish, make the launch build and upload it:
+
+```bash
+SITE_ENV=production LAUNCH_CONFIRMED=yes npm run build
+npx wrangler pages deploy --branch main
+```
+
+`--branch main` means the live site. The normal `npm run build` is marked noindex, so never upload it with `--branch main`. To look at a test version, use another name, such as `--branch preview`; it gets its own address.
+
+The `main` branch in this repository still holds the old site. It is kept as a way back.
