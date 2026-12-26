@@ -12,7 +12,7 @@ All prices are net of VAT. InterfaceLab OÜ currently has no VAT ID.
 - Technical review: €290, deducted if you order a project within 90 days
 - Hourly rate: €85
 - Maintenance, optional: Care €99 per month (€1,188 per year, billed yearly), Care Plus from €500 per month (from €6,000 per year)
-- Hosting: for a Project site or Institute site, Hetzner Online GmbH in Nuremberg, Germany, by default, in the client's own account. For a Platform, the offer names the host
+- Hosting: chosen with the client, in the client's own account, and named in the offer. Cloudflare is one option, for its security and worldwide network. If the website must be hosted in the EU, a European host is used
 - Default editing system: Sanity, a US company. It states that its content database runs in Belgium and lists the USA as a processing location
 - Use of AI: Claude, from the US company Anthropic, for research and drafts. The team directs it and reviews every text, and the client approves it
 - Source code and build: GitHub, a US company, by default

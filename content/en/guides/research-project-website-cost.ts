@@ -71,7 +71,7 @@ export const costGuide: Guide = {
           ],
         },
         { type: "p", text: "Care covers updates, checks and three hours of small changes a year. Care Plus starts at €500 a month and includes four hours of work every month, so it suits a site that keeps changing. The figures for single orders assume 16 hours a year at €85. That number is an example. With single orders nobody watches the site in between, so your own team has to notice problems." },
-        { type: "p", text: "Hosting with our default provider and a domain cost about €105 a year. The editing system is free or, with four editors on the paid plan, $720 a year." },
+        { type: "p", text: "Standard hosting in Germany and a domain cost about €105 a year. The editing system is free or, with four editors on the paid plan, $720 a year." },
         { type: "p", text: "Ask every supplier for the yearly cost. A quote that contains only the build is incomplete." },
       ],
     },

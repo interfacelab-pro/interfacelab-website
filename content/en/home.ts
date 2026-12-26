@@ -37,7 +37,7 @@ export const home = {
         office: "Data protection",
         question: "Where does the data go?",
         href: "/procurement#data-protection",
-        answer: "By default, Hetzner in Germany and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
+        answer: "The host you choose, named in the offer, and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
       },
       {
         office: "Accessibility",

@@ -157,26 +157,25 @@ const sections: ProcurementSection[] = [
       {
         id: "hosting",
         question: "Where is the website hosted?",
-        short: "Interface Lab sets up hosting with Hetzner in Nuremberg, Germany, by default, in your own account. For a Platform, the offer names the host.",
+        short: "Where it suits your project. We choose the host with you. If the website must stay in the EU, we set it up with a European host.",
         answer: [
-          { type: "p", text: "The default applies to a Project site or Institute site. Hetzner Online GmbH is a German company. The account is yours: we set it up and you accept the contract. Backups stay in the EU. Hetzner's data centre operation is certified to ISO 27001." },
-          { type: "p", text: "Alternatives are mittwald, also in Germany, or your own servers. A Platform can need a different kind of hosting. In every case you know the provider and the location before you sign." },
-          { type: "p", text: "The domain is in your name too. The editing system is a separate service from a US company, described in the next answer." },
+          { type: "p", text: "Without an EU requirement, Cloudflare is a strong option. It protects against overload attacks and encrypts every connection. It delivers pages from data centres in more than 300 cities, so they load fast for partners in other countries. It is certified to ISO 27001. Cloudflare is a US company, and data can be processed outside the EU." },
+          { type: "p", text: "If your rules require hosting in the EU, we use a European provider with its data centre in the EU, or your own servers. The offer names the provider and the location, so you know both before you sign." },
+          { type: "p", text: "The hosting account and the domain are in your name: we set them up and you accept the contract. The editing system is a separate service from a US company, described in the next answer." },
         ],
       },
       {
         id: "subprocessors",
         question: "Who else processes data?",
-        short: "By default, Hetzner in Germany and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
+        short: "The host you choose, named in the offer, and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
         answer: [
-          { type: "p", text: "These are the defaults for a Project site or Institute site. The offer lists the providers for your site." },
+          { type: "p", text: "This is the usual setup for a Project site or Institute site. The offer lists the providers for your site." },
           {
             type: "table",
-            caption: "Default providers",
+            caption: "Usual providers",
             head: ["Service", "Company", "Data location"],
             rows: [
-              ["Website, server logs and backups", "Hetzner Online GmbH, Germany", "Nuremberg, backups in the EU"],
-              ["The same, as an alternative", "Mittwald CM Service GmbH & Co. KG, Germany", "Germany"],
+              ["Website and server logs", "The host you choose", "Stated in the offer, in the EU if you require it"],
               ["Editing system (CMS)", "Sanity US Inc., USA", "Belgium (primary) and USA, with cached copies in other countries"],
               ["Source code and build of the website", "GitHub, Inc., USA", "USA"],
               ["AI help with research and texts (Claude)", "Anthropic, USA", "Stated in the offer"],
@@ -216,7 +215,7 @@ const sections: ProcurementSection[] = [
         short: "Yes. Interface Lab signs one before it accesses personal data for you. You can send us your own template.",
         answer: [
           { type: "p", text: legal.processorContract.text },
-          { type: "p", text: "The accounts with Hetzner and Sanity are in your name, so you accept their standard processor contracts yourself, online. Hetzner does not sign custom versions." },
+          { type: "p", text: "The accounts with the host and Sanity are in your name, so you accept their standard processor contracts yourself, online." },
         ],
       },
       {
@@ -295,9 +294,9 @@ const sections: ProcurementSection[] = [
       {
         id: "backups",
         question: "Who keeps backups?",
-        short: "By default Hetzner, every day. Its backups do not contain the content in Sanity, which needs its own export.",
+        short: "That depends on the host, and the offer states the rules. The content in Sanity needs its own export.",
         answer: [
-          { type: "p", text: "Hetzner keeps each backup for 14 days. With another host, the offer states the rules. The source code is stored separately, with its full history." },
+          { type: "p", text: "The offer states how often the host makes backups and how long it keeps them. The source code is stored separately, with its full history." },
           { type: "p", text: "Our maintenance plans include a monthly export of your content, and the last twelve exports are kept in the EU. Without a plan, your team has to export the content itself." },
         ],
       },

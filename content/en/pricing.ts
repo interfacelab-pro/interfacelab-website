@@ -12,7 +12,6 @@ const compareRows: { label: string; project: string; institute: string; platform
   { label: "Languages", project: "One", institute: "More than one", platform: "More than one" },
   { label: "Visual identity", project: "Uses your logo", institute: "Logo and brand guidelines", platform: "Extended guidelines and templates" },
   { label: "Search engines", project: "Basic", institute: "Extended", platform: "Extended" },
-  { label: "Hosting by default", project: "Hetzner, Germany", institute: "Hetzner, Germany", platform: "Host named in the offer" },
   { label: "Login, database or other systems", project: "Not included", institute: "Not included", platform: "As agreed" },
 ];
 
@@ -44,20 +43,20 @@ const questions: Question[] = [
     id: "yearly-cost",
     question: "What are the yearly costs?",
     answer: [
-      { type: "p", text: "Hosting, the domain, the editing system and maintenance. For a Project site or Institute site on our default setup:" },
+      { type: "p", text: "Hosting, the domain, the editing system and maintenance. For a Project site or Institute site, as an example:" },
       {
         type: "table",
         caption: "Yearly running costs, net, at provider prices of December 2026",
         head: ["Item", "Per year"],
         rows: [
-          ["Hosting with Hetzner, and a domain", "about €105"],
+          ["Standard hosting in Germany, and a domain", "about €105"],
           ["Sanity, free plan", "$0"],
           ["Sanity, paid plan with four editors", "$720"],
           ["Maintenance, Care", prices.careYear],
           ["Maintenance, Care Plus", `from ${prices.carePlusYear}`],
         ],
       },
-      { type: "p", text: "On Sanity's free plan every editor is an administrator, so we suggest the paid plan for larger teams. The offer lists the costs for your site." },
+      { type: "p", text: "On Sanity's free plan every editor is an administrator, so we suggest the paid plan for larger teams. Hosting costs depend on the host. The offer lists the costs for your site." },
       { type: "p", text: ["Our guide calculates three years: ", buttons.costGuide, "."] },
     ],
   },
