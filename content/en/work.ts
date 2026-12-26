@@ -27,7 +27,7 @@ export const work = {
       {
         question: "Do we count visitors?",
         choice: "No analytics",
-        reason: "Without tracking there is no cookie banner. The price is that we do not know how many people read this page.",
+        reason: "Without tracking there is no cookie banner. The price is that we see only rough visitor numbers, not what people do on a page.",
       },
       {
         question: "Where do fonts and images load from?",

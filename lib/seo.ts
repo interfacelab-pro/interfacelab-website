@@ -76,7 +76,7 @@ export const sitePages: readonly SitePage[] = [
   { path: "/guides/website-specification", updated: "2026-12-26" },
   { path: "/guides/website-accessibility-rules", updated: "2026-12-26" },
   { path: "/legal-notice", updated: "2026-12-25" },
-  { path: "/privacy", updated: "2026-12-25" },
+  { path: "/privacy", updated: "2026-12-26" },
   { path: "/accessibility", updated: "2026-12-26" },
 ];
 

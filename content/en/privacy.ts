@@ -37,7 +37,7 @@ const sections: Section[] = [
       { type: "p", text: "Your browser sends technical data to the server: your IP address, the date and time, the page requested, and the type of browser and operating system. The host needs this data to deliver the page and to detect attacks." },
       { type: "p", text: "The legal basis is our legitimate interest in a working and secure website, Article 6(1)(f) GDPR." },
       { type: "p", text: ["This website is hosted by Cloudflare, Inc., 101 Townsend St., San Francisco, USA. Cloudflare delivers each page from one of its data centres, usually one near you. Your data can therefore be processed outside the European Economic Area, including in the USA. A processor contract is part of Cloudflare's terms. For transfers to the USA it relies on the EU-U.S. Data Privacy Framework, and on the EU standard contractual clauses if that framework does not apply. ", { label: "Cloudflare's processor contract", href: "https://www.cloudflare.com/cloudflare-customer-dpa/" }, "."] },
-      { type: "p", text: "We keep no server logs of our own." },
+      { type: "p", text: "We keep no server logs of our own. Cloudflare shows us totals, such as the number of requests and the countries they come from." },
     ],
   },
   {
@@ -79,6 +79,6 @@ export const privacy = {
   meta,
   title: "Privacy",
   lead: "What happens to your data when you read this website or write to us.",
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   sections,
 };
