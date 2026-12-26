@@ -39,7 +39,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-object">
-            <HeroPicture />
+            <HeroPicture alt={hero.pictureAlt} />
           </div>
         </div>
       </section>

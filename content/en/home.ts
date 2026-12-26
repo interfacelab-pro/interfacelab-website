@@ -17,6 +17,8 @@ export const home = {
     price: `From ${prices.project}, net of VAT`,
     action: buttons.seePrices,
     secondary: buttons.procurement,
+    /** The titles printed on the sheets in public/pictures/hero-*. */
+    pictureAlt: "Six documents from Interface Lab: offer, processor contract, development, weekly report, accessibility report and instructions.",
   },
 
   checks: {

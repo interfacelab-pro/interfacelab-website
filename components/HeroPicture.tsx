@@ -3,10 +3,11 @@ const SIZES = "(min-width: 64em) 40vw, (min-width: 32em) 32rem, 100vw";
 const files = (type: "avif" | "webp") => WIDTHS.map((width) => `/pictures/hero-${width}.${type} ${width}w`).join(", ");
 
 /**
- * The hero object: sheets of paper that sweep like the L of the logo. Decorative.
+ * The hero object: the documents a client gets, as sheets that sweep like the L of the logo.
+ * Their titles can be read in the picture, so it has a text alternative.
  * Its ground is exactly --color-ground, so the picture has no visible edge.
  */
-export function HeroPicture() {
+export function HeroPicture({ alt }: { alt: string }) {
   return (
     <picture>
       <source type="image/avif" srcSet={files("avif")} sizes={SIZES} />
@@ -17,7 +18,7 @@ export function HeroPicture() {
         sizes={SIZES}
         width={1400}
         height={1750}
-        alt=""
+        alt={alt}
         fetchPriority="high"
       />
     </picture>
