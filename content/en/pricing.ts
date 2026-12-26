@@ -78,7 +78,7 @@ export const pricing = {
         price: prices.project,
         text: "For a funded project with news, events and results.",
         limit: "One language. Your existing logo.",
-        action: { label: "Ask about the Project site", href: "/contact?offer=project-site" },
+        action: { label: "Ask about the Project site", href: "/contact?offer=project-site#form" },
       },
       {
         id: "institute-site",
@@ -86,7 +86,7 @@ export const pricing = {
         price: prices.institute,
         text: "For an institute, programme or foundation that needs an identity and more languages.",
         limit: "Translation is not included.",
-        action: { label: "Ask about the Institute site", href: "/contact?offer=institute-site" },
+        action: { label: "Ask about the Institute site", href: "/contact?offer=institute-site#form" },
       },
       {
         id: "platform",
@@ -94,7 +94,7 @@ export const pricing = {
         price: prices.platform,
         text: "Visitors log in, search data or submit something.",
         limit: "We quote after a scoping call.",
-        action: { label: "Ask about the Platform", href: "/contact?offer=platform" },
+        action: { label: "Ask about the Platform", href: "/contact?offer=platform#form" },
       },
     ] as const,
   },
@@ -200,7 +200,7 @@ export const pricing = {
     price: prices.review,
     text: "We check your website's speed, usability, accessibility and technology. You keep a written, ordered list of changes.",
     limits: ["Deducted if you order a project within 90 days.", "It does not replace an independent audit."],
-    action: { label: "Ask for a review", href: "/contact?offer=technical-review" },
+    action: { label: "Ask for a review", href: "/contact?offer=technical-review#form" },
   },
 
   questions: { id: "questions", title: "Remaining questions", items: questions },

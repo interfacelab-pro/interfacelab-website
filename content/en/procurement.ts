@@ -234,7 +234,7 @@ const sections: ProcurementSection[] = [
           { type: "p", text: "We test every type of page with the keyboard, with a screen reader, at 400% zoom, for contrast and with an automated checker." },
           { type: "p", text: "The report gives the date, the pages, the method and the open points. You can use it for your accessibility statement." },
           { type: "p", text: "If you need an independent audit, it is a separate item in the offer." },
-          { type: "p", text: ["For our own website, see the ", { label: "accessibility statement", href: "/accessibility" }, "."] },
+          { type: "p", text: ["We have not yet tested our own website with a real screen reader. Its ", { label: "accessibility statement", href: "/accessibility" }, " lists all open points."] },
         ],
       },
       {
@@ -353,7 +353,7 @@ export const procurement = {
   title: "For procurement and data protection",
   lead: "If a colleague wants to order a website from us, here are answers for purchasing, data protection, IT and accessibility.",
   companyLine: `${company.legalName}, register no. ${company.registerNumber}`,
-  updated: "2026-12-25",
+  updated: "2026-12-26",
   actions: {
     email: {
       label: buttons.emailPage,

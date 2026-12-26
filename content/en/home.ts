@@ -47,7 +47,7 @@ export const home = {
         office: "Data protection",
         question: "Where does the data go?",
         href: "/procurement#data-protection",
-        answer: "By default, Hetzner in Germany and Sanity, a US company. A Platform's host is in the offer.",
+        answer: "By default, Hetzner in Germany and two US companies: Sanity for editing and GitHub for the code.",
       },
       {
         office: "Accessibility",
@@ -90,10 +90,10 @@ export const home = {
     title: "Four documents you keep",
     /** `id` names the picture. The title is printed in it too: public/documents/. */
     documents: [
-      { id: "offer", title: "Offer", text: "Fixed price and scope" },
-      { id: "weekly-report", title: "Weekly report", text: "What was done, what comes next" },
-      { id: "accessibility-report", title: "Accessibility report", text: "With the open points" },
-      { id: "instructions", title: "Instructions", text: "To run the site without us" },
+      { id: "offer", title: "Offer", text: "Before you order: fixed price and scope" },
+      { id: "weekly-report", title: "Weekly report", text: "Every week: what was done, what comes next" },
+      { id: "accessibility-report", title: "Accessibility report", text: "At launch, with the open points" },
+      { id: "instructions", title: "Instructions", text: "At launch, to run the site without us" },
     ] as const,
     text: "The code and accounts are yours too.",
     link: { label: "What happens if we stop?", href: "/procurement#continuity" },

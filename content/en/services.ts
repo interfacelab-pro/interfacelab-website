@@ -68,7 +68,7 @@ const items: Service[] = [
       "We list the existing pages and agree with you what to keep. Old addresses lead to the new ones, so links in publications still work. Migration is a separate line in your offer, priced by the amount of content. ",
       { label: "What is not included", href: "/pricing#exclusions" },
     ],
-    need: "access to the old site, and a decision on what may be deleted.",
+    need: "access to the old site or its hosting, and a decision on what may be deleted. Without access, we look for another way first.",
   },
 ];
 
