@@ -7,6 +7,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-lead">
+          <Logo className="site-footer-logo" decorative />
           <SmartLink href={footer.email.href} className="site-footer-email">
             {footer.email.label}
           </SmartLink>
@@ -34,8 +35,6 @@ export function SiteFooter() {
           <p>{footer.address}</p>
           <p>{footer.trackingLine}</p>
         </div>
-
-        <Logo className="site-footer-logo" decorative />
       </div>
     </footer>
   );

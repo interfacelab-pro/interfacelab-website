@@ -42,6 +42,14 @@
   stroke-opacity: 1;
 }
 
+/* The next sheets, still to come: the outline of the same sweep. */
+.sheets-outline {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
 .sheets-caption {
   max-width: calc(26rem + var(--gutter) * 2);
   padding: var(--space-5) var(--gutter) 0;
@@ -118,7 +126,7 @@
 
   .sheets-blank .sheets-picture {
     width: 150%;
-    margin-left: -42%;
+    margin-left: -40%;
   }
 }
 

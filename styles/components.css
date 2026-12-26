@@ -168,7 +168,16 @@
   gap: var(--space-6) var(--grid-gap);
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: var(--space-section) var(--gutter);
+  padding: 0 var(--gutter) var(--space-section);
+}
+
+/* It hangs from the white page above. */
+.closing-art {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  overflow: hidden;
+  forced-color-adjust: none;
 }
 
 .closing-title {
@@ -199,26 +208,29 @@
 
 @media (min-width: 64em) {
   .closing-inner {
+    position: relative;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    padding-bottom: var(--space-9);
+    align-content: center;
+    min-height: min(42vw, 34rem);
+    padding-block: var(--space-8);
   }
 
-  .closing-title {
-    grid-column: 1 / span 9;
+  .closing-art {
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+    width: calc(50% - var(--gutter) - var(--grid-gap) / 2);
+    max-width: none;
   }
 
-  .closing-title-large {
-    grid-column: 1 / -1;
-    margin-bottom: var(--space-5);
-  }
-
-  .closing-text {
+  .closing-title,
+  .closing-title-large,
+  .closing-actions {
     grid-column: 1 / span 6;
   }
 
-  .closing-actions {
-    grid-column: 1 / -1;
+  .closing-text {
+    grid-column: 1 / span 5;
   }
 }
 

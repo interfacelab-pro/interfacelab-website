@@ -4,7 +4,7 @@ import pages from "@/content/sheets.json";
 
 /**
  * "Sheets", the artwork of this website. Direction: docs/specs/artwork.md.
- * Each piece appears once, on one page, and is hidden in print.
+ * Each piece appears once, on one page, except the blank sheet that closes the pages. Hidden in print.
  * Colours: --sheet-* in styles/tokens.css. Layout: styles/artwork.css.
  */
 
@@ -161,25 +161,50 @@ export function TableSheets({ caption }: { caption: string }) {
   );
 }
 
-/* ---------- Contact: the blank sheet ---------- */
+/* ---------- The end of the page: one blank sheet, and the outline of the next ones ---------- */
 
-const blankSheet: Sheet = { x: 430, y: 290, width: 540, height: 420, sweep: 250, length: 450, thickness: 3 };
+const LINES = [1, 2, 3, 4];
+const LINE_GAP = 32;
 
+function SheetWithLines({ id, sheet }: { id: string; sheet: Sheet }) {
+  const { x, y, width, sweep, length } = sheet;
+  const reach = (sweep + length) / 2;
+  const { edge, face } = drawSheet(sheet);
+  return (
+    <>
+      <defs>
+        <Light id={id} tone="blue" sheet={sheet} />
+        {/* Large enough to show that the light comes from the left, too. */}
+        <linearGradient
+          id={`${id}-fall`}
+          gradientUnits="userSpaceOnUse"
+          x1={x + width / 4}
+          y1={y + reach / 3}
+          x2={x + width + reach * 0.77}
+          y2={y + reach * 0.89}
+        >
+          <stop offset="0.1" stopOpacity="0" />
+          <stop offset="0.5" stopOpacity="0.07" />
+          <stop offset="1" stopOpacity="0.27" />
+        </linearGradient>
+      </defs>
+      <Paper light={id} tone="blue" sheets={[sheet]} />
+      <path d={face} fill={`url(#${id}-fall)`} />
+      {LINES.map((line) => (
+        <path className="sheets-outline" d={edge} transform={`translate(${width + LINE_GAP * line})`} key={line} />
+      ))}
+    </>
+  );
+}
+
+const blankSheet: Sheet = { x: 400, y: 290, width: 540, height: 420, sweep: 250, length: 450, thickness: 3 };
+
+/** Contact page. */
 export function BlankSheet({ caption }: { caption: readonly string[] }) {
   return (
     <figure className="sheets sheets-blank">
       <svg className="sheets-picture" viewBox="0 0 1440 700" aria-hidden="true">
-        <defs>
-          <Light id="blank-blue" tone="blue" sheet={blankSheet} />
-          {/* Large enough to show that the light comes from the left, too. */}
-          <linearGradient id="blank-fall" gradientUnits="userSpaceOnUse" x1="560" y1="420" x2="1240" y2="600">
-            <stop offset="0.1" stopOpacity="0" />
-            <stop offset="0.5" stopOpacity="0.07" />
-            <stop offset="1" stopOpacity="0.27" />
-          </linearGradient>
-        </defs>
-        <Paper light="blank-blue" tone="blue" sheets={[blankSheet]} />
-        <path d={drawSheet(blankSheet).face} fill="url(#blank-fall)" />
+        <SheetWithLines id="blank-blue" sheet={blankSheet} />
       </svg>
       <figcaption className="sheets-caption">
         {caption.map((line) => (
@@ -189,5 +214,16 @@ export function BlankSheet({ caption }: { caption: readonly string[] }) {
         ))}
       </figcaption>
     </figure>
+  );
+}
+
+const closingSheet: Sheet = { x: 3, y: 270, width: 320, height: 420, sweep: 210, length: 330, thickness: 3 };
+
+/** Beside the question that closes every other page. */
+export function ClosingSheet() {
+  return (
+    <svg className="closing-art" viewBox="0 0 723 545" aria-hidden="true">
+      <SheetWithLines id="closing-blue" sheet={closingSheet} />
+    </svg>
   );
 }

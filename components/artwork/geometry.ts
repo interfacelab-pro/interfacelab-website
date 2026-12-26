@@ -26,7 +26,7 @@ const HANDLE = 0.4;
 
 export const round = (value: number) => Number(value.toFixed(1));
 
-/** Outlines of a sheet, as SVG path data. */
+/** Outlines of a sheet, as SVG path data. `edge` is its left side alone. */
 export function drawSheet({ x, y, width, height, sweep, length, thickness }: Sheet) {
   const at = (out: number, up: number, across = 0) =>
     `${round(x + out * OUT + across)} ${round(y - up + out * OUT)}`;
@@ -39,6 +39,7 @@ export function drawSheet({ x, y, width, height, sweep, length, thickness }: She
   const underHandle = handle - (1 - HANDLE) * thickness;
 
   return {
+    edge: left,
     face: `${left}h${width}L${at(sweep, 0, width)}C${at(handle, 0, width)} ${at(0, handle, width)} ${at(0, sweep, width)}L${at(0, height, width)}Z`,
     side: `${left}L${at(end, under)}L${at(sweep, under)}C${at(underHandle, under)} ${at(under, underHandle)} ${at(under, sweep)}L${at(under, height)}Z`,
     cut: `M${at(end, 0)}h${width}v${thickness}h${-width}Z`,
