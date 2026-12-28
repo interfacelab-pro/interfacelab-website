@@ -81,9 +81,9 @@
     padding-block: clamp(1.5rem, 7svh, 4rem) clamp(1.5rem, 7svh, 4rem);
   }
 
-  /* May use the space beside the sheets, so the headline keeps two strong lines. */
+  /* Ends before the sheets: a word that does not fit moves to the next line. */
   .hero-title {
-    margin-right: -3.25rem;
+    margin-right: 0;
   }
 
   .hero-lead {
@@ -101,6 +101,11 @@
 }
 
 @media (min-width: 80em) {
+  /* May use the space before the sheets, but always leaves 1.5rem. */
+  .hero-title {
+    margin-right: calc((var(--grid-gap) + 0.5rem) * -1);
+  }
+
   .hero-object {
     margin-left: 2rem;
   }

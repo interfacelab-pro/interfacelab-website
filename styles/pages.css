@@ -398,12 +398,10 @@
   flex-shrink: 0;
 }
 
-/* On phones the title stands directly below, so it is not repeated. */
+/* On phones and tablets the title stands directly below, so it is not repeated. */
 .breadcrumb-current {
   display: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .breadcrumb-item:not(.breadcrumb-current)::after {
@@ -411,13 +409,13 @@
   margin-left: var(--space-2);
 }
 
-@media (width < 40em) {
+@media (width < 64em) {
   .breadcrumb-item:nth-last-child(2)::after {
     content: none;
   }
 }
 
-@media (min-width: 40em) {
+@media (min-width: 64em) {
   .breadcrumb-current {
     display: block;
   }
