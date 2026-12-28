@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "Kunt u ook een app bouwen?",
+        short: "Ja, voor Android en iOS, als uw websiteproject er een nodig heeft. We maken er een aparte offerte voor.",
+        answer: [
+          { type: "p", text: "Veel projecten hebben alleen een goede website nodig. Een app kan zinvol zijn om offline te werken, sensoren te gebruiken of deelnemers terugkerende taken te geven." },
+          { type: "p", text: "De accounts bij Apple en Google horen van uw organisatie te zijn, niet van ons. Apple rekent 99 dollar per jaar en Google eenmalig 25 dollar. Sommige overheden, onderwijsinstellingen en non-profitorganisaties kunnen bij Apple vrijstelling van de kosten krijgen. Elke store beslist zelf of een app wordt toegelaten." },
+          { type: "p", text: "Overheidsinstanties moeten in de regel ook hun apps toegankelijk maken en daarvoor een aparte toegankelijkheidsverklaring publiceren. In onze offerte voor de app staat hoe we die testen." },
+          { type: "p", text: "Een app kan persoonsgegevens verzamelen, en pushberichten lopen meestal via Apple of Google. Betrek uw functionaris voor gegevensbescherming er daarom vroeg bij." },
+          { type: "p", text: "Beide stores verhogen regelmatig hun technische eisen. Reken op updates na de lancering en bepaal wat er na afloop van het project met de app gebeurt. Onze onderhoudscontracten gelden voor websites. Het onderhoud van een app spreken we apart af." },
+        ],
+      },
+      {
         id: "vat",
         question: "Is de btw inbegrepen?",
         short: `Nee. Alle prijzen zijn exclusief btw. ${company.legalName} heeft op dit moment geen btw-nummer.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "Wat als Interface Lab ermee stopt?",
         short: "Uw website draait niet op onze servers. Hosting en domein staan op uw naam, en een andere ontwikkelaar kan verder.",
         answer: [
-          { type: "p", text: "Bij de overdracht ontvangt u de code en de instructies, en de content kan uit het CMS worden geëxporteerd. We bouwen met Next.js, een veelgebruikt opensourceframework dat op gewone servers draait." },
+          { type: "p", text: "Bij de overdracht ontvangt u de code en de instructies, en de content kan uit het CMS worden geëxporteerd. We kiezen de techniek per project, bijvoorbeeld Next.js of Astro. De offerte noemt die techniek, zodat een andere ontwikkelaar weet wat er te verwachten valt." },
           { type: "p", text: "Hetzelfde geldt als u bij ons weg wilt. U trekt onze toegang in en hebt geen toestemming van ons nodig." },
           { type: "p", text: "Wij zijn een jong bedrijf, dus deze vraag is terecht. Rond de overdracht af bij de lancering, ook als u onderhoud bij ons afneemt." },
         ],

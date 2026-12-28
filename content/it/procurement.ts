@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "Sviluppate anche app?",
+        short: "Sì, per Android e iOS, se il vostro progetto web ne ha bisogno. Facciamo un preventivo a parte.",
+        answer: [
+          { type: "p", text: "A molti progetti basta un buon sito. Un’app può avere senso per lavorare offline, per usare sensori o per attività regolari dei partecipanti." },
+          { type: "p", text: "Gli account Apple e Google dovrebbero appartenere alla vostra organizzazione, non a noi. Apple chiede 99 dollari all’anno, Google 25 dollari una sola volta. Apple può esentare dal pagamento alcuni enti pubblici, istituti di istruzione e organizzazioni non profit. Ogni store decide da sé se accettare un’app." },
+          { type: "p", text: "Di norma gli enti pubblici devono rendere accessibili anche le proprie app e pubblicare una dichiarazione di accessibilità separata. La nostra offerta per l’app indica come la testiamo." },
+          { type: "p", text: "Un’app può raccogliere dati personali, e le notifiche push passano di solito da Apple o Google. Coinvolgete presto il vostro responsabile della protezione dei dati." },
+          { type: "p", text: "Entrambi gli store alzano regolarmente i requisiti tecnici. Prevedete aggiornamenti dopo il lancio e decidete che cosa succederà all’app alla fine del progetto. I nostri piani di manutenzione riguardano i siti. La manutenzione di un’app si concorda a parte." },
+        ],
+      },
+      {
         id: "vat",
         question: "L’IVA è inclusa?",
         short: `No. Tutti i prezzi sono netti. ${company.legalName} al momento non ha una partita IVA.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "E se Interface Lab cessa l’attività?",
         short: "Il vostro sito non si trova sui nostri server. Hosting e dominio sono a vostro nome, e il lavoro può proseguirlo qualcun altro.",
         answer: [
-          { type: "p", text: "Alla consegna finale ricevete il codice e le istruzioni, e i contenuti si possono esportare dal CMS. Usiamo Next.js, un framework open source molto diffuso che funziona su normali server." },
+          { type: "p", text: "Alla consegna finale ricevete il codice e le istruzioni, e i contenuti si possono esportare dal CMS. Scegliamo la tecnologia per ogni progetto, per esempio Next.js o Astro. L’offerta la indica, così chi prosegue il lavoro sa che cosa trova." },
           { type: "p", text: "Lo stesso vale se volete lasciarci. Revocate i nostri accessi e non vi serve alcun permesso da parte nostra." },
           { type: "p", text: "Siamo una società giovane, quindi la domanda è legittima. Completate la consegna finale alla messa online, anche se ci affidate la manutenzione." },
         ],

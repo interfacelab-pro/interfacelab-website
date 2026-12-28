@@ -190,6 +190,7 @@ export const form = {
         { value: "project-site", label: "Projektwebsite" },
         { value: "institute-site", label: "Institutswebsite" },
         { value: "platform", label: "Plattform" },
+        { value: "app", label: "App für Android und iOS" },
         { value: "technical-review", label: "Technische Prüfung" },
       ],
     },

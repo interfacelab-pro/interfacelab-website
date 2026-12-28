@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Website voor onderzoek: ontwerp, bouw en onderhoud",
-  description: "Wat we doen voor onderzoeksprojecten en instituten: websites ontwerpen, bouwen, testen op toegankelijkheid, onderhouden en verhuizen.",
+  description: "Wat we doen voor onderzoeksprojecten en instituten: webdesign, ontwikkeling, toegankelijkheid, onderhoud, migratie en apps voor Android en iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Bouw",
-    text: "Uw team moet een nieuwsbericht kunnen plaatsen zonder een ontwikkelaar te bellen. We bouwen met Next.js en een contentmanagementsysteem (CMS) dat bij uw team past.",
+    text: "Uw team moet een nieuwsbericht kunnen plaatsen zonder een ontwikkelaar te bellen. We kiezen de techniek en het contentmanagementsysteem (CMS) die bij uw project passen.",
     receive: "de website, de code, instructies en een training.",
-    details: "Het CMS kan Sanity zijn, een ander product of een systeem dat we voor u bouwen. Het heeft velden voor nieuws, personen, evenementen en publicaties. De opmaak blijft intact, ook als veel mensen aan de website werken.",
+    details: "Voor de techniek zijn Next.js en Astro twee van de mogelijkheden. Het CMS kan Sanity zijn, een ander product of een systeem dat we voor u bouwen. Het heeft velden voor nieuws, personen, evenementen en publicaties. De opmaak blijft intact, ook als veel mensen aan de website werken.",
     need: "teksten of notities, beeld en één toekomstige redacteur die het systeem vroeg uitprobeert.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "Wat elk pakket bevat", href: "/pricing#included" },
     ],
     need: "toegang tot de oude website of de hosting ervan, en een besluit over wat weg mag. Is er geen toegang, dan zoeken we eerst een andere weg.",
+  },
+  {
+    id: "apps",
+    title: "Apps",
+    text: "Sommige projecten hebben naast de website een app nodig, bijvoorbeeld om zonder verbinding gegevens te verzamelen. We bouwen die voor Android en iOS.",
+    limit: "Een aanvulling op uw website, met een aparte offerte.",
+    receive: "de app, de code en instructies.",
+    link: { label: "Vragen naar een app", href: "/contact?offer=app#form" },
+    details: [
+      "Vaak is een goede website genoeg, en dan zeggen we dat ook. Een app helpt bij offline werken, bij het gebruik van sensoren of bij terugkerende taken voor deelnemers. App en website kunnen hetzelfde CMS gebruiken. ",
+      { label: "Wat u moet weten voordat u een app bestelt", href: "/procurement#apps" },
+    ],
+    need: "een beschrijving van wat mensen met de app moeten kunnen doen, en accounts bij Apple en Google op naam van uw organisatie.",
   },
 ];
 

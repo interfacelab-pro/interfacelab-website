@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "¿También desarrollan aplicaciones móviles?",
+        short: "Sí, para Android e iOS, si su proyecto web lo necesita. Damos un precio aparte.",
+        answer: [
+          { type: "p", text: "Muchos proyectos solo necesitan una buena web. Una aplicación puede tener sentido para trabajar sin conexión, usar sensores o pedir tareas periódicas a los participantes." },
+          { type: "p", text: "Las cuentas en Apple y Google deberían pertenecer a su organización, no a nosotros. Apple cobra 99 dólares al año y Google 25 dólares una sola vez. Apple puede eximir del pago a algunas entidades públicas, educativas y sin ánimo de lucro. Cada tienda decide por sí misma si acepta una aplicación." },
+          { type: "p", text: "Por regla general, los organismos públicos también deben hacer accesibles sus aplicaciones y publicar una declaración de accesibilidad propia para ellas. Nuestra oferta para la aplicación indica cómo la probamos." },
+          { type: "p", text: "Una aplicación puede recoger datos personales, y las notificaciones push suelen pasar por Apple o Google. Conviene consultar pronto a su delegado de protección de datos." },
+          { type: "p", text: "Ambas tiendas elevan con regularidad sus requisitos técnicos. Prevean actualizaciones después del lanzamiento y decidan qué pasará con la aplicación cuando termine el proyecto. Nuestros planes de mantenimiento son para webs. El mantenimiento de una aplicación se acuerda aparte." },
+        ],
+      },
+      {
         id: "vat",
         question: "¿El IVA está incluido?",
         short: `No. Todos los precios son sin IVA. ${company.legalName} no tiene actualmente NIF-IVA.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "¿Y si Interface Lab cesa su actividad?",
         short: "Su web no funciona en nuestros servidores. El alojamiento y el dominio están a su nombre, y otra empresa puede continuar el desarrollo.",
         answer: [
-          { type: "p", text: "Con la entrega reciben el código y las instrucciones, y el contenido se puede exportar del gestor de contenidos. Trabajamos con Next.js, un entorno de código abierto muy extendido que funciona en servidores corrientes." },
+          { type: "p", text: "Con la entrega reciben el código y las instrucciones, y el contenido se puede exportar del gestor de contenidos. Elegimos la tecnología para cada proyecto, por ejemplo Next.js o Astro. La oferta la indica, para que otra empresa sepa con qué va a trabajar." },
           { type: "p", text: "Lo mismo vale si quieren dejar de trabajar con nosotros. Retiran nuestros accesos y no necesitan ningún permiso nuestro." },
           { type: "p", text: "Somos una empresa joven, así que la pregunta es legítima. Completen la entrega en el lanzamiento, aunque contraten el mantenimiento con nosotros." },
         ],

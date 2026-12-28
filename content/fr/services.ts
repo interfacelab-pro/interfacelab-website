@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Création et maintenance de sites web pour la recherche",
-  description: "Nos services pour projets et instituts de recherche : conception, développement, tests d’accessibilité, maintenance et migration d’un site existant.",
+  description: "Nos services pour la recherche : conception de sites, développement, accessibilité, maintenance, migration et applications Android et iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Développement",
-    text: "Votre équipe doit pouvoir publier une actualité sans appeler un développeur. Nous utilisons Next.js et un outil de gestion de contenu (CMS) adapté à votre équipe.",
+    text: "Votre équipe doit pouvoir publier une actualité sans appeler un développeur. Nous choisissons la technologie et l’outil de gestion de contenu (CMS) selon votre projet.",
     receive: "le site, son code, un mode d’emploi et une formation.",
-    details: "Le CMS peut être Sanity, un autre produit ou un outil créé pour vous. Il comporte des champs pour les actualités, les personnes, les événements et les publications. La mise en page reste intacte même si beaucoup de personnes y travaillent.",
+    details: "Côté technologie, Next.js et Astro sont deux options parmi d’autres. Le CMS peut être Sanity, un autre produit ou un outil créé pour vous. Il comporte des champs pour les actualités, les personnes, les événements et les publications. La mise en page reste intacte même si beaucoup de personnes modifient le contenu.",
     need: "des textes ou des notes, des images et une personne de la future équipe éditoriale, qui essaie le CMS assez tôt.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "Ce que comprend chaque offre", href: "/pricing#included" },
     ],
     need: "un accès à l’ancien site ou à son hébergement, et une décision sur ce qui peut être supprimé. Sans accès, nous cherchons d’abord une autre solution.",
+  },
+  {
+    id: "apps",
+    title: "Applications",
+    text: "Certains projets ont besoin d’une application en plus du site, par exemple pour recueillir des données sans connexion. Nous la développons pour Android et iOS.",
+    limit: "En complément de votre site, avec un devis séparé.",
+    receive: "l’application, son code et un mode d’emploi.",
+    link: { label: "Nous parler d’une application", href: "/contact?offer=app#form" },
+    details: [
+      "Souvent, un bon site suffit, et nous vous le disons. Une application est utile pour travailler hors connexion, utiliser des capteurs ou confier des tâches régulières aux participants. L’application et le site peuvent partager le même CMS. ",
+      { label: "Ce qu’il faut savoir avant de commander une application", href: "/procurement#apps" },
+    ],
+    need: "une description de ce que l’application doit permettre de faire, et des comptes Apple et Google au nom de votre organisation.",
   },
 ];
 

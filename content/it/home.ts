@@ -59,7 +59,7 @@ export const home = {
       { name: "Sito di istituto", price: prices.institute, text: "In più, un’identità visiva e altre lingue.", href: "/pricing#institute-site" },
       { name: "Piattaforma", price: prices.platform, text: "In più, un accesso riservato o una banca dati.", href: "/pricing#platform" },
     ],
-    note: "Tutti i prezzi si intendono IVA esclusa.",
+    note: "Tutti i prezzi si intendono IVA esclusa. Possiamo aggiungere un’app per Android e iOS, con preventivo a parte.",
     link: buttons.costGuide,
   },
 

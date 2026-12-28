@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Webdesign, Entwicklung und Wartung für die Forschung",
-  description: "Was wir für Forschungsprojekte und Institute tun: Webdesign, Entwicklung, Prüfung der Barrierefreiheit, Wartung und Umzug einer Website.",
+  description: "Was wir für Forschungsprojekte und Institute tun: Webdesign, Entwicklung, Barrierefreiheit, Wartung, Umzug und Apps für Android und iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Umsetzung",
-    text: "Ihr Team soll eine Meldung veröffentlichen können, ohne jemanden aus der Entwicklung anzurufen. Wir bauen mit Next.js und einem Redaktionssystem, das zu Ihrem Team passt.",
+    text: "Ihr Team soll eine Meldung veröffentlichen können, ohne jemanden aus der Entwicklung anzurufen. Technik und Redaktionssystem wählen wir passend zu Ihrem Projekt.",
     receive: "die Website, ihren Code, Anleitung und Schulung.",
-    details: "Das Redaktionssystem kann Sanity sein, ein anderes Produkt oder eines, das wir für Sie bauen. Es hat Felder für Meldungen, Personen, Veranstaltungen und Publikationen. Das Layout bleibt erhalten, auch wenn viele Personen Inhalte pflegen.",
+    details: "Bei der Technik sind Next.js und Astro zwei von mehreren Möglichkeiten. Das Redaktionssystem kann Sanity sein, ein anderes Produkt oder eines, das wir für Sie bauen. Es hat Felder für Meldungen, Personen, Veranstaltungen und Publikationen. Das Layout bleibt erhalten, auch wenn viele Personen Inhalte pflegen.",
     need: "Texte oder Stichpunkte, Bilder und eine Person aus der künftigen Redaktion, die das System früh ausprobiert.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "Was jedes Angebot enthält", href: "/pricing#included" },
     ],
     need: "Zugang zur alten Website oder zu ihrem Hosting und eine Entscheidung, was gelöscht werden darf. Ohne Zugang suchen wir zuerst einen anderen Weg.",
+  },
+  {
+    id: "apps",
+    title: "Apps",
+    text: "Manche Projekte brauchen neben der Website eine App, etwa um Daten ohne Internetverbindung zu erfassen. Wir entwickeln sie für Android und iOS.",
+    limit: "Eine Ergänzung zu Ihrer Website, gesondert angeboten.",
+    receive: "die App, ihren Code und eine Anleitung.",
+    link: { label: "Nach einer App fragen", href: "/contact?offer=app#form" },
+    details: [
+      "Oft genügt eine gute Website, und das sagen wir Ihnen dann auch. Eine App hilft bei der Arbeit ohne Netz, beim Einsatz von Sensoren oder bei regelmäßigen Aufgaben für Teilnehmende. App und Website können dasselbe Redaktionssystem nutzen. ",
+      { label: "Was Sie vor dem Auftrag für eine App wissen sollten", href: "/procurement#apps" },
+    ],
+    need: "eine Beschreibung, was man mit der App tun soll, und Konten bei Apple und Google auf den Namen Ihrer Einrichtung.",
   },
 ];
 

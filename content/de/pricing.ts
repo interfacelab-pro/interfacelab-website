@@ -127,6 +127,7 @@ export const pricing = {
       "Deutsche Gebärdensprache und Leichte Sprache",
       "Gebühren für Hosting, Domain und Lizenzen",
       "Rechtstexte und Rechtsberatung",
+      "Apps für Android und iOS",
     ],
     note: "Brauchen Sie etwas davon? Wir bieten es gesondert an oder sagen Ihnen, welche Fachleute Sie fragen können.",
   },

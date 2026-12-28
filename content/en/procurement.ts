@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "Can you also build an app?",
+        short: "Yes, for Android and iOS, if your website project needs one. We quote it separately.",
+        answer: [
+          { type: "p", text: "Many projects need only a good website. An app can make sense for work without a connection, for sensors or for regular tasks for participants." },
+          { type: "p", text: "The accounts at Apple and Google should belong to your organisation, not to us. Apple charges $99 a year and Google $25 once. Apple can waive its fee for some public, educational and nonprofit organisations. Each store decides itself whether it accepts an app." },
+          { type: "p", text: "Public bodies must generally make their apps accessible too, and publish a separate accessibility statement. Our offer for the app says how we test it." },
+          { type: "p", text: "An app can collect personal data, and push messages usually pass through Apple or Google. Involve your data protection officer early." },
+          { type: "p", text: "Both stores raise their technical requirements regularly. Plan for updates after launch, and decide what happens to the app when the project ends. Our maintenance plans cover websites. We agree the care of an app separately." },
+        ],
+      },
+      {
         id: "vat",
         question: "Is VAT included?",
         short: `No. All prices are net. ${company.legalName} currently has no VAT ID.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "What if Interface Lab stops working?",
         short: "Your website does not run on our servers. Hosting and domain are in your name, and another developer can continue.",
         answer: [
-          { type: "p", text: "You receive the code and the instructions at handover, and the content can be exported from the editing system. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
+          { type: "p", text: "You receive the code and the instructions at handover, and the content can be exported from the editing system. We choose the technology for each project, for example Next.js or Astro. The offer names it, so another developer knows what to expect." },
           { type: "p", text: "The same applies if you want to leave us. You remove our access and need no permission from us." },
           { type: "p", text: "We are a young company, so this question is fair. Complete the handover at launch, even if you book maintenance with us." },
         ],

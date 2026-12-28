@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "Pouvez-vous aussi développer une application ?",
+        short: "Oui, pour Android et iOS, si votre projet de site en a besoin. Nous la chiffrons à part.",
+        answer: [
+          { type: "p", text: "Beaucoup de projets n’ont besoin que d’un bon site. Une application peut se justifier pour travailler hors connexion, utiliser des capteurs ou confier des tâches régulières aux participants." },
+          { type: "p", text: "Les comptes Apple et Google devraient appartenir à votre organisation, pas à nous. Apple facture 99 dollars par an et Google 25 dollars une seule fois. Apple peut accorder la gratuité à certains organismes publics, éducatifs ou à but non lucratif. Chaque boutique d’applications décide elle-même si elle accepte une application." },
+          { type: "p", text: "En règle générale, les organismes publics doivent aussi rendre leurs applications accessibles et publier une déclaration d’accessibilité distincte. Notre offre pour l’application précise comment nous la testons." },
+          { type: "p", text: "Une application peut collecter des données personnelles, et les notifications push passent en général par Apple ou Google. Associez tôt votre délégué à la protection des données." },
+          { type: "p", text: "Les deux boutiques relèvent régulièrement leurs exigences techniques. Prévoyez des mises à jour après le lancement et décidez de ce que deviendra l’application à la fin du projet. Nos formules de maintenance concernent les sites web. Le suivi d’une application fait l’objet d’un accord séparé." },
+        ],
+      },
+      {
         id: "vat",
         question: "La TVA est-elle comprise ?",
         short: `Non. Tous les prix sont hors taxes. ${company.legalName} n’a actuellement pas de numéro de TVA.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "Et si Interface Lab cesse son activité ?",
         short: "Votre site ne fonctionne pas sur nos serveurs. L’hébergement et le nom de domaine sont à votre nom, et un autre développeur peut prendre la suite.",
         answer: [
-          { type: "p", text: "Vous recevez le code et le mode d’emploi à la remise du site, et le contenu peut être exporté du CMS. Nous utilisons Next.js, un framework open source très répandu qui fonctionne sur des serveurs ordinaires." },
+          { type: "p", text: "Vous recevez le code et le mode d’emploi à la remise du site, et le contenu peut être exporté du CMS. Nous choisissons la technologie pour chaque projet, par exemple Next.js ou Astro. L’offre la précise, pour qu’un autre développeur sache à quoi s’attendre." },
           { type: "p", text: "Il en va de même si vous souhaitez nous quitter. Vous supprimez nos accès et n’avez besoin d’aucune autorisation de notre part." },
           { type: "p", text: "Nous sommes une jeune société : la question est donc légitime. Faites procéder à la remise complète dès la mise en ligne, même si vous nous confiez la maintenance." },
         ],

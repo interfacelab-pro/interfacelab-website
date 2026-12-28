@@ -127,6 +127,7 @@ export const pricing = {
       "Lengua de signos alemana y lectura fácil",
       "Costes de alojamiento, dominio y licencias",
       "Textos y asesoramiento jurídicos",
+      "Aplicaciones para Android e iOS",
     ],
     note: "¿Necesita algo de esto? Le damos un precio aparte o le decimos a qué tipo de especialista acudir.",
   },

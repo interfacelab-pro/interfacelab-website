@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Design, sviluppo e manutenzione di siti per la ricerca",
-  description: "Che cosa facciamo per progetti e istituti di ricerca: design, sviluppo, test di accessibilità, manutenzione e trasferimento di un sito esistente.",
+  description: "Che cosa facciamo per progetti e istituti di ricerca: design, sviluppo, accessibilità, manutenzione e migrazione di siti, e app per Android e iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Realizzazione",
-    text: "Il vostro team deve poter pubblicare una notizia senza chiamare chi ha sviluppato il sito. Usiamo Next.js e un CMS adatto a chi ci lavora.",
+    text: "Il vostro team deve poter pubblicare una notizia senza chiamare chi ha sviluppato il sito. Scegliamo la tecnologia e il CMS in base al vostro progetto.",
     receive: "il sito, il codice, le istruzioni e la formazione.",
-    details: "Il CMS, cioè il sistema per gestire i contenuti, può essere Sanity, un altro prodotto o uno creato per voi. Ha campi per notizie, persone, eventi e pubblicazioni. L’impaginazione resta intatta anche quando ci lavorano molte persone.",
+    details: "Per la tecnologia, Next.js e Astro sono due delle opzioni possibili. Il CMS, cioè il sistema per gestire i contenuti, può essere Sanity, un altro prodotto o uno creato per voi. Ha campi per notizie, persone, eventi e pubblicazioni. L’impaginazione resta intatta anche quando ci lavorano molte persone.",
     need: "testi o appunti, immagini e una persona della futura redazione che provi presto il sistema.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "Che cosa include ogni offerta", href: "/pricing#included" },
     ],
     need: "l’accesso al vecchio sito o al suo hosting, e una decisione su che cosa si può eliminare. Senza accesso, cerchiamo prima un’altra strada.",
+  },
+  {
+    id: "apps",
+    title: "App",
+    text: "Alcuni progetti hanno bisogno di un’app accanto al sito, per esempio per raccogliere dati senza connessione. La sviluppiamo per Android e iOS.",
+    limit: "Un’aggiunta al vostro sito, con preventivo a parte.",
+    receive: "l’app, il codice e le istruzioni.",
+    link: { label: "Chiedere informazioni su un’app", href: "/contact?offer=app#form" },
+    details: [
+      "Spesso basta un buon sito, e in quel caso ve lo diciamo. Un’app è utile per lavorare offline, per usare sensori o per attività regolari dei partecipanti. App e sito possono usare lo stesso CMS. ",
+      { label: "Che cosa sapere prima di ordinare un’app", href: "/procurement#apps" },
+    ],
+    need: "una descrizione di che cosa si deve poter fare con l’app, e account Apple e Google intestati alla vostra organizzazione.",
   },
 ];
 

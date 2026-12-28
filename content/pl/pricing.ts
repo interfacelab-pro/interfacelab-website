@@ -127,6 +127,7 @@ export const pricing = {
       "Niemiecki język migowy i teksty łatwe do czytania",
       "Opłaty za hosting, domenę i licencje",
       "Teksty prawne i doradztwo prawne",
+      "Aplikacje na Androida i iOS",
     ],
     note: "Coś z tego jest potrzebne? Wycenimy to osobno albo powiemy, do jakich specjalistów się zwrócić.",
   },

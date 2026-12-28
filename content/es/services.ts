@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Diseño, desarrollo y mantenimiento web para investigación",
-  description: "Qué hacemos para proyectos e institutos de investigación: diseño web, desarrollo, pruebas de accesibilidad, mantenimiento y migración de webs.",
+  description: "Qué hacemos para proyectos e institutos de investigación: diseño web, desarrollo, accesibilidad, mantenimiento, migración y apps para Android e iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Desarrollo",
-    text: "Su equipo debería poder publicar una noticia sin llamar a un servicio técnico. Trabajamos con Next.js y un gestor de contenidos adecuado para su equipo.",
+    text: "Su equipo debería poder publicar una noticia sin llamar a un servicio técnico. Elegimos la tecnología y el gestor de contenidos según su proyecto.",
     receive: "la web, su código, las instrucciones y la formación.",
-    details: "El gestor de contenidos puede ser Sanity, otro producto o uno hecho a medida. Tiene campos para noticias, personas, eventos y publicaciones. El diseño se mantiene intacto aunque editen muchas personas.",
+    details: "En cuanto a la tecnología, Next.js y Astro son dos de las opciones. El gestor de contenidos puede ser Sanity, otro producto o uno hecho a medida. Tiene campos para noticias, personas, eventos y publicaciones. El diseño se mantiene intacto aunque editen muchas personas.",
     need: "textos o notas, imágenes y una persona del futuro equipo editor que pruebe pronto el sistema.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "Qué incluye cada opción", href: "/pricing#included" },
     ],
     need: "acceso a la web antigua o a su alojamiento, y una decisión sobre lo que se puede borrar. Sin acceso, primero buscamos otra vía.",
+  },
+  {
+    id: "apps",
+    title: "Aplicaciones",
+    text: "Algunos proyectos necesitan una aplicación además de la web, por ejemplo para recoger datos sin conexión. La desarrollamos para Android e iOS.",
+    limit: "Un complemento de su web, con presupuesto aparte.",
+    receive: "la aplicación, su código y las instrucciones.",
+    link: { label: "Preguntar por una aplicación", href: "/contact?offer=app#form" },
+    details: [
+      "A menudo basta con una buena web, y así se lo decimos. Una aplicación es útil para trabajar sin conexión, usar sensores o pedir tareas periódicas a los participantes. La aplicación y la web pueden compartir el mismo gestor de contenidos. ",
+      { label: "Qué conviene saber antes de encargar una aplicación", href: "/procurement#apps" },
+    ],
+    need: "una descripción de lo que se debe poder hacer con la aplicación, y cuentas en Apple y Google a nombre de su organización.",
   },
 ];
 

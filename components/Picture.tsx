@@ -1,6 +1,6 @@
 type PictureProps = {
   name:
-    | `service-${"design" | "build" | "accessibility" | "maintenance" | "migration"}`
+    | `service-${"design" | "build" | "accessibility" | "maintenance" | "migration" | "apps"}`
     | `offer-${"project-site" | "institute-site" | "platform"}`
     | "steps"
     | "people";
@@ -16,7 +16,7 @@ const OFFER_WIDTHS = [320, 640, 960];
 
 /** Height at a width of 2560, and the size of the phone picture. */
 const bands = {
-  service: { height: 600, phone: { design: [560, 560], build: [560, 480], accessibility: [740, 540], maintenance: [840, 630], migration: [840, 600] } },
+  service: { height: 600, phone: { design: [560, 560], build: [560, 480], accessibility: [740, 540], maintenance: [840, 630], migration: [840, 600], apps: [560, 520] } },
   steps: { height: 330, phone: [740, 330] },
   people: { height: 375, phone: [760, 490] },
 };

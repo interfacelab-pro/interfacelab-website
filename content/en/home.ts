@@ -59,7 +59,7 @@ export const home = {
       { name: "Institute site", price: prices.institute, text: "Adds an identity and more languages.", href: "/pricing#institute-site" },
       { name: "Platform", price: prices.platform, text: "Adds a login or a database.", href: "/pricing#platform" },
     ],
-    note: "All prices are net of VAT.",
+    note: "All prices are net of VAT. We can add an app for Android and iOS and quote it separately.",
     link: buttons.costGuide,
   },
 

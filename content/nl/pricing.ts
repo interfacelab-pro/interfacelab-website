@@ -127,6 +127,7 @@ export const pricing = {
       "Duitse gebarentaal en vereenvoudigd Duits (Leichte Sprache)",
       "Kosten voor hosting, domein en licenties",
       "Juridische teksten en juridisch advies",
+      "Apps voor Android en iOS",
     ],
     note: "Hebt u iets hiervan nodig? Dan maken we een aparte offerte, of we vertellen u bij welk soort specialist u moet zijn.",
   },

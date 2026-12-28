@@ -127,6 +127,7 @@ export const pricing = {
       "German Sign Language and Easy Language",
       "Hosting, domain and licence fees",
       "Legal texts and advice",
+      "Android and iOS apps",
     ],
     note: "Need one? We quote it separately, or tell you which kind of specialist to ask.",
   },

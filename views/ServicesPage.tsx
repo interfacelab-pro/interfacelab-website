@@ -6,12 +6,13 @@ import { getContent } from "@/content";
 import type { Language } from "@/lib/languages";
 import { RichText } from "@/components/RichText";
 
-/** Dark and light in turn, so five pictures do not become one black page. */
+/** Dark and light in turn, so the pictures do not become one black page. */
 const grounds: Record<string, string> = {
   design: " ground-black",
   build: " ground-soft",
   accessibility: " ground-black",
   migration: " ground-black",
+  apps: " ground-soft",
 };
 
 export function ServicesPage({ language }: { language: Language }) {

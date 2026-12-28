@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "Czy tworzą Państwo także aplikacje mobilne?",
+        short: "Tak, na Androida i iOS, jeśli wymaga ich Państwa projekt internetowy. Wyceniamy je osobno.",
+        answer: [
+          { type: "p", text: "Wielu projektom wystarcza dobra strona. Aplikacja może mieć sens przy pracy offline, korzystaniu z czujników lub regularnych zadaniach dla uczestników." },
+          { type: "p", text: "Konta w Apple i Google powinny należeć do Państwa organizacji, a nie do nas. Apple pobiera 99 dolarów rocznie, a Google 25 dolarów jednorazowo. Apple może zwolnić z opłaty niektóre instytucje publiczne i edukacyjne oraz organizacje non-profit. Każdy sklep sam decyduje, czy przyjmie aplikację." },
+          { type: "p", text: "Podmioty publiczne muszą z reguły zapewnić dostępność także swoich aplikacji i opublikować osobną deklarację dostępności. Nasza oferta na aplikację określa, jak ją testujemy." },
+          { type: "p", text: "Aplikacja może zbierać dane osobowe, a powiadomienia push przechodzą zwykle przez Apple lub Google. Dlatego warto wcześnie zaangażować inspektora ochrony danych." },
+          { type: "p", text: "Oba sklepy regularnie podnoszą wymagania techniczne. Warto zaplanować aktualizacje po uruchomieniu i ustalić, co stanie się z aplikacją po zakończeniu projektu. Nasze plany utrzymania dotyczą stron internetowych. Opiekę nad aplikacją uzgadniamy osobno." },
+        ],
+      },
+      {
         id: "vat",
         question: "Czy cena zawiera VAT?",
         short: `Nie. Wszystkie ceny są cenami netto. ${company.legalName} nie ma obecnie numeru VAT.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "Co, jeśli Interface Lab zakończy działalność?",
         short: "Państwa strona nie działa na naszych serwerach. Hosting i domena są zarejestrowane na Państwa, a prace może przejąć inny wykonawca.",
         answer: [
-          { type: "p", text: "Kod i instrukcję otrzymują Państwo przy przekazaniu, a treści można wyeksportować z systemu CMS. Pracujemy z Next.js, szeroko stosowaną platformą programistyczną open source, która działa na zwykłych serwerach." },
+          { type: "p", text: "Kod i instrukcję otrzymują Państwo przy przekazaniu, a treści można wyeksportować z systemu CMS. Technologię dobieramy do każdego projektu, na przykład Next.js lub Astro. Oferta ją wskazuje, więc inny wykonawca wie, z czym będzie pracować." },
           { type: "p", text: "To samo dotyczy sytuacji, gdy chcą Państwo zakończyć współpracę z nami. Usuwają Państwo nasze dostępy i nie potrzebują naszej zgody." },
           { type: "p", text: "Jesteśmy młodą spółką, więc to pytanie jest zasadne. Przekazanie warto przeprowadzić w całości przy uruchomieniu, nawet jeśli zamawiają Państwo u nas utrzymanie." },
         ],

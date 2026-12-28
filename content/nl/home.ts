@@ -59,7 +59,7 @@ export const home = {
       { name: "Instituutswebsite", price: prices.institute, text: "Ook met huisstijl en meer talen.", href: "/pricing#institute-site" },
       { name: "Platform", price: prices.platform, text: "Ook met een login of database.", href: "/pricing#platform" },
     ],
-    note: "Alle prijzen zijn exclusief btw.",
+    note: "Alle prijzen zijn exclusief btw. We kunnen een app voor Android en iOS toevoegen, met een aparte offerte.",
     link: buttons.costGuide,
   },
 

@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Website design, build and maintenance for research",
-  description: "What we do for research projects and institutes: website design, development, accessibility testing, maintenance and moving an existing site.",
+  description: "What we do for research projects and institutes: website design, development, accessibility, maintenance, migration, and apps for Android and iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Build",
-    text: "Your team should publish a news item without calling a developer. We build with Next.js and an editing system that fits your team.",
+    text: "Your team should publish a news item without calling a developer. We choose the technology and the editing system to fit your project.",
     receive: "the website, its code, instructions and training.",
-    details: "The editing system can be Sanity, another product or one built for you. It has fields for news, people, events and publications. The layout stays intact when many people edit.",
+    details: "For the technology, Next.js and Astro are two options among several. The editing system can be Sanity, another product or one built for you. It has fields for news, people, events and publications. The layout stays intact when many people edit.",
     need: "texts or notes, images, and one future editor who tries the system early.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "What every offer includes", href: "/pricing#included" },
     ],
     need: "access to the old site or its hosting, and a decision on what may be deleted. Without access, we look for another way first.",
+  },
+  {
+    id: "apps",
+    title: "Apps",
+    text: "Some projects need an app as well as a website, for example to collect data offline. We build it for Android and iOS.",
+    limit: "An extra to your website, quoted separately.",
+    receive: "the app, its code and instructions.",
+    link: { label: "Ask about an app", href: "/contact?offer=app#form" },
+    details: [
+      "Often a good website is enough, and we say so. An app helps with work offline, with sensors or with regular tasks for participants. App and website can share one editing system. ",
+      { label: "What to know before you order an app", href: "/procurement#apps" },
+    ],
+    need: "a description of what people should do with the app, and accounts at Apple and Google in your organisation's name.",
   },
 ];
 

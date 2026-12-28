@@ -21,7 +21,7 @@ All prices are net of VAT. InterfaceLab OÜ currently has no VAT ID.
 ## Offers
 
 - [Offers and prices](https://interfacelab.pro/pricing/): packages, inclusions, exclusions and payment
-- [Services](https://interfacelab.pro/services/): design, build, accessibility, maintenance and migration
+- [Services](https://interfacelab.pro/services/): design, build, accessibility, maintenance, migration, and apps for Android and iOS as an extra to a website
 - [For procurement and data protection](https://interfacelab.pro/procurement/): answers for purchasing and data protection officers
 
 ## Guides

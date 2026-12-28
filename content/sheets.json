@@ -1,17 +1,17 @@
 [
-  {"path":"/","words":377,"sections":[54,132,178,310,370]},
-  {"path":"/pricing","words":1069,"sections":[12,35,62,83,192,230,310,342,700,741,1059]},
-  {"path":"/procurement","words":3064,"sections":[71,344,907,1887,2207,2667,2953]},
-  {"path":"/services","words":428,"sections":[14,91,176,252,313,420]},
+  {"path":"/","words":390,"sections":[54,132,191,323,383]},
+  {"path":"/pricing","words":1073,"sections":[12,35,62,83,192,234,314,346,704,745,1063]},
+  {"path":"/procurement","words":3271,"sections":[71,344,1089,2069,2389,2849,3160]},
+  {"path":"/services","words":552,"sections":[14,91,187,263,324,431,544]},
   {"path":"/work","words":292,"sections":[10,171,263]},
   {"path":"/about","words":201,"sections":[23,70,106,145,195]},
-  {"path":"/contact","words":145,"sections":[8,34,100]},
+  {"path":"/contact","words":150,"sections":[8,34,105]},
   {"path":"/guides","words":142,"sections":[24,56,85,110]},
   {"path":"/guides/horizon-europe-project-website","words":695,"sections":[90,168,320,433,512,598,655]},
   {"path":"/guides/research-project-website-cost","words":1199,"sections":[116,255,386,607,738,842,977,1074,1159]},
   {"path":"/guides/website-specification","words":1112,"sections":[123,175,230,291,334,439,556,617,676,774,841,904,1009,1064]},
   {"path":"/guides/website-accessibility-rules","words":1102,"sections":[117,301,447,649,779,863,932,1012,1058]},
   {"path":"/legal-notice","words":120,"sections":[14,54,63,95]},
-  {"path":"/privacy","words":564,"sections":[48,99,116,281,315,451,473]},
+  {"path":"/privacy","words":588,"sections":[48,99,116,305,339,475,497]},
   {"path":"/accessibility","words":404,"sections":[18,47,107,327,392]}
 ]

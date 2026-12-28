@@ -109,6 +109,18 @@ const sections: ProcurementSection[] = [
         ],
       },
       {
+        id: "apps",
+        question: "Entwickeln Sie auch eine App?",
+        short: "Ja, für Android und iOS, wenn Ihr Websiteprojekt eine braucht. Wir bieten sie gesondert an.",
+        answer: [
+          { type: "p", text: "Viele Projekte brauchen nur eine gute Website. Eine App kann sinnvoll sein für die Arbeit ohne Netz, für Sensoren oder für regelmäßige Aufgaben der Teilnehmenden." },
+          { type: "p", text: "Die Konten bei Apple und Google sollten Ihrer Einrichtung gehören, nicht uns. Apple verlangt 99 US-Dollar im Jahr, Google einmalig 25 US-Dollar. Einigen öffentlichen und gemeinnützigen Einrichtungen sowie Bildungseinrichtungen kann Apple die Gebühr erlassen. Jeder Store entscheidet selbst, ob er eine App annimmt." },
+          { type: "p", text: "Öffentliche Stellen müssen in der Regel auch ihre Apps barrierefrei gestalten und dafür eine eigene Erklärung veröffentlichen. Unser Angebot für die App nennt, wie wir sie prüfen." },
+          { type: "p", text: "Eine App kann personenbezogene Daten erfassen, und Push-Nachrichten laufen in der Regel über Apple oder Google. Beziehen Sie deshalb Ihre Datenschutzbeauftragten früh ein." },
+          { type: "p", text: "Beide Stores erhöhen regelmäßig ihre technischen Anforderungen. Planen Sie Updates nach dem Start ein und legen Sie fest, was nach dem Projektende mit der App geschieht. Unsere Wartungspakete gelten für Websites. Die Betreuung einer App vereinbaren wir gesondert." },
+        ],
+      },
+      {
         id: "vat",
         question: "Ist die Umsatzsteuer enthalten?",
         short: `Nein. Alle Preise sind netto. Die ${company.legalName} hat derzeit keine Umsatzsteuer-ID.`,
@@ -348,7 +360,7 @@ const sections: ProcurementSection[] = [
         question: "Was, wenn es Interface Lab nicht mehr gibt?",
         short: "Ihre Website läuft nicht auf unseren Servern. Hosting und Domain laufen auf Ihren Namen, und andere können die Entwicklung fortführen.",
         answer: [
-          { type: "p", text: "Bei der Übergabe erhalten Sie den Code und die Anleitung, und die Inhalte lassen sich aus dem Redaktionssystem exportieren. Wir bauen mit Next.js, einem weit verbreiteten Open-Source-Framework, das auf gewöhnlichen Servern läuft." },
+          { type: "p", text: "Bei der Übergabe erhalten Sie den Code und die Anleitung, und die Inhalte lassen sich aus dem Redaktionssystem exportieren. Die Technik wählen wir für jedes Projekt, zum Beispiel Next.js oder Astro. Das Angebot nennt sie, damit andere wissen, womit sie weiterarbeiten." },
           { type: "p", text: "Dasselbe gilt, wenn Sie uns verlassen möchten. Sie entziehen uns den Zugang und brauchen keine Erlaubnis von uns." },
           { type: "p", text: "Wir sind ein junges Unternehmen, die Frage ist also berechtigt. Schließen Sie die Übergabe zum Start ab, auch wenn Sie die Wartung bei uns buchen." },
         ],

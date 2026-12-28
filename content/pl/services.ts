@@ -3,13 +3,13 @@ import { buttons } from "./shared";
 
 const meta: Meta = {
   title: "Projektowanie i utrzymanie stron dla nauki",
-  description: "Co robimy dla projektów badawczych i instytutów: projekt graficzny, programowanie, testy dostępności, utrzymanie i przeniesienie istniejącej strony.",
+  description: "Co robimy dla projektów badawczych i instytutów: projekt i budowa stron, dostępność, utrzymanie, przeniesienie strony oraz aplikacje na Androida i iOS.",
   path: "/services",
 };
 
 type Service = {
   /** Also names the picture: components/Picture.tsx. */
-  id: "design" | "build" | "accessibility" | "maintenance" | "migration";
+  id: "design" | "build" | "accessibility" | "maintenance" | "migration" | "apps";
   title: string;
   text: string;
   /** A condition that must stay visible. */
@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Wykonanie",
-    text: "Państwa zespół powinien móc opublikować aktualność bez pomocy programistów. Pracujemy z Next.js i systemem CMS dopasowanym do zespołu.",
+    text: "Państwa zespół powinien móc opublikować aktualność bez pomocy programistów. Technologię i system CMS dobieramy do projektu.",
     receive: "stronę, jej kod, instrukcję i szkolenie.",
-    details: "Systemem CMS może być Sanity, inny produkt lub rozwiązanie zbudowane dla Państwa. Ma pola na aktualności, osoby, wydarzenia i publikacje. Układ pozostaje spójny także wtedy, gdy redaguje wiele osób.",
+    details: "Jeśli chodzi o technologię, Next.js i Astro to dwie z kilku możliwości. Systemem CMS może być Sanity, inny produkt lub rozwiązanie zbudowane dla Państwa. System ma pola na aktualności, osoby, wydarzenia i publikacje. Układ pozostaje spójny także wtedy, gdy redaguje wiele osób.",
     need: "teksty lub notatki, zdjęcia i jedna z przyszłych osób redagujących, która wcześnie wypróbuje system.",
   },
   {
@@ -69,6 +69,19 @@ const items: Service[] = [
       { label: "Co obejmuje każdy wariant", href: "/pricing#included" },
     ],
     need: "dostęp do starej strony lub jej hostingu oraz decyzja, co można usunąć. Bez dostępu szukamy najpierw innego sposobu.",
+  },
+  {
+    id: "apps",
+    title: "Aplikacje",
+    text: "Niektóre projekty potrzebują oprócz strony także aplikacji, na przykład do zbierania danych bez połączenia z siecią. Tworzymy ją na Androida i iOS.",
+    limit: "Uzupełnienie strony, wyceniane osobno.",
+    receive: "aplikację, jej kod i instrukcję.",
+    link: { label: "Zapytanie o aplikację", href: "/contact?offer=app#form" },
+    details: [
+      "Często wystarcza dobra strona i wtedy mówimy to otwarcie. Aplikacja pomaga w pracy offline, przy korzystaniu z czujników lub przy regularnych zadaniach dla uczestników. Aplikacja i strona mogą korzystać z jednego systemu CMS. ",
+      { label: "Co warto wiedzieć przed zamówieniem aplikacji", href: "/procurement#apps" },
+    ],
+    need: "opis tego, co ma umożliwiać aplikacja, oraz konta w Apple i Google założone na Państwa organizację.",
   },
 ];
 

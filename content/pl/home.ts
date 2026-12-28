@@ -59,7 +59,7 @@ export const home = {
       { name: "Strona instytutu", price: prices.institute, text: "Dodatkowo identyfikacja wizualna i więcej języków.", href: "/pricing#institute-site" },
       { name: "Platforma", price: prices.platform, text: "Dodatkowo logowanie lub baza danych.", href: "/pricing#platform" },
     ],
-    note: "Wszystkie ceny są cenami netto.",
+    note: "Wszystkie ceny są cenami netto. Możemy dodać aplikację na Androida i iOS, wycenianą osobno.",
     link: buttons.costGuide,
   },
 

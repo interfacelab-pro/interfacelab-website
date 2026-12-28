@@ -127,6 +127,7 @@ export const pricing = {
       "Langue des signes allemande et langage facile à lire et à comprendre",
       "Hébergement, nom de domaine et licences",
       "Textes et conseils juridiques",
+      "Applications Android et iOS",
     ],
     note: "Vous en avez besoin ? Nous le chiffrons à part, ou nous vous disons quel type de spécialiste consulter.",
   },

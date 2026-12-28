@@ -59,7 +59,7 @@ export const home = {
       { name: "Web de instituto", price: prices.institute, text: "Añade una identidad visual y más idiomas.", href: "/pricing#institute-site" },
       { name: "Plataforma", price: prices.platform, text: "Añade acceso de usuarios o una base de datos.", href: "/pricing#platform" },
     ],
-    note: "Todos los precios son sin IVA.",
+    note: "Todos los precios son sin IVA. Podemos añadir una aplicación para Android e iOS, con presupuesto aparte.",
     link: buttons.costGuide,
   },
 
