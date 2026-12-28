@@ -3,7 +3,7 @@
 import { CopyFallback } from "@/components/CopyFallback";
 import { Icon } from "@/components/icons";
 import { PlainText } from "@/components/RichText";
-import { buttons } from "@/content/en/shared";
+import { useWords } from "@/components/Words";
 import { useCopy } from "@/lib/use-copy";
 
 type AnswerLinkProps = {
@@ -15,6 +15,7 @@ type AnswerLinkProps = {
 
 /** Changes the address natively and also copies the full canonical link. */
 export function AnswerLink({ id, question, pageAddress }: AnswerLinkProps) {
+  const buttons = useWords();
   const address = `${pageAddress}#${id}`;
   const { state, copy } = useCopy(address);
   return (

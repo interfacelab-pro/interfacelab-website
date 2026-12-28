@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { infoOf, liveLanguages, localizePath, splitPath, type Language } from "@/lib/languages";
 
 /**
  * SEO helpers. Import from server components only (pages, layouts, metadata
@@ -32,7 +33,6 @@ export const site = {
     addressCountry: "EE",
   },
   language: "en",
-  ogLocale: "en_GB",
 } as const;
 
 export type SocialImage = {
@@ -51,6 +51,10 @@ export const defaultSocialImage: SocialImage | null = {
   alt: "Interface Lab. Websites for research projects and institutes.",
 };
 
+/** The translated pictures show the title and the price in their own language: content/pictures.json. */
+export const socialImageOf = (language: Language, title: string): SocialImage | undefined =>
+  language === "en" ? undefined : { path: `/og-image-${language}.png`, width: 1200, height: 630, alt: `Interface Lab. ${title}` };
+
 /** Path in public/ of a square logo, at least 112 x 112. Null until it exists. */
 export const logoPath: string | null = "/brand/logo-512.png";
 
@@ -60,9 +64,11 @@ export type SitePage = {
   path: string;
   /** Date of the last real content change, YYYY-MM-DD. Never the build date. */
   updated?: string;
+  /** Set when the page exists in this language only. */
+  only?: Language;
 };
 
-/** Every indexable page. The sitemap is generated from this list. */
+/** Every page, with its English path. Routes and sitemap are generated from this list. */
 export const sitePages: readonly SitePage[] = [
   { path: "/", updated: "2026-12-28" },
   { path: "/pricing", updated: "2026-12-28" },
@@ -76,10 +82,28 @@ export const sitePages: readonly SitePage[] = [
   { path: "/guides/research-project-website-cost", updated: "2026-12-28" },
   { path: "/guides/website-specification", updated: "2026-12-26" },
   { path: "/guides/website-accessibility-rules", updated: "2026-12-26" },
+  { path: "/guides/bmftr-logo-projektwebsite", updated: "2026-12-28", only: "de" },
   { path: "/legal-notice", updated: "2026-12-25" },
   { path: "/privacy", updated: "2026-12-26" },
   { path: "/accessibility", updated: "2026-12-26" },
 ];
+
+/** Every page in every language that is online, with its other languages. */
+export function publicPages() {
+  return liveLanguages.flatMap((language) =>
+    sitePages
+      .filter(({ only }) => !only || only === language)
+      .map((page) => ({ url: pageUrl(localizePath(page.path, language)), updated: page.updated, languages: alternatesOf(page.path) })),
+  );
+}
+
+/** Addresses of one page by language, for search engines. Nothing while a page has one language. */
+function alternatesOf(path: string): Record<string, string> | undefined {
+  const page = sitePages.find((item) => item.path === path);
+  if (!page || page.only || liveLanguages.length < 2) return undefined;
+  const entries = liveLanguages.map((code) => [code, pageUrl(localizePath(path, code))]);
+  return Object.fromEntries([...entries, ["x-default", pageUrl(path)]]);
+}
 
 /** Absolute URL of a page, with the trailing slash the static export serves. */
 export function pageUrl(path: string): string {
@@ -115,6 +139,7 @@ export type PageMetadataInput = {
   image?: SocialImage;
   /** Set on guides only. Dates are YYYY-MM-DD. */
   article?: { published: string; modified?: string };
+  language?: Language;
 };
 
 export function pageMetadata({
@@ -124,6 +149,7 @@ export function pageMetadata({
   noindex = false,
   image,
   article,
+  language = "en",
 }: PageMetadataInput): Metadata {
   const url = pageUrl(path);
   const indexable = isProductionBuild && !noindex;
@@ -144,16 +170,16 @@ export function pageMetadata({
     description,
     url,
     siteName: site.name,
-    locale: site.ogLocale,
+    locale: infoOf(language).og,
     ...(images ? { images } : {}),
   };
 
   return {
-    title: { absolute: path === "/" ? title : `${title} | ${site.name}` },
+    title: { absolute: splitPath(path).path === "/" ? title : `${title} | ${site.name}` },
     description,
     // A noindex page must not also claim a canonical: the signals conflict.
     ...(indexable
-      ? { alternates: { canonical: url } }
+      ? { alternates: { canonical: url, languages: alternatesOf(splitPath(path).path) } }
       : { robots: isProductionBuild ? { index: false, follow: true } : reviewRobots }),
     openGraph: article
       ? {
@@ -293,6 +319,7 @@ export type ArticleInput = {
   modified?: string;
   /** A real, confirmed person named on the page. Otherwise the organisation. */
   authorName?: string;
+  language?: Language;
 };
 
 /** Guides only. */
@@ -303,6 +330,7 @@ export function articleJsonLd({
   published,
   modified,
   authorName,
+  language = "en",
 }: ArticleInput): JsonLd {
   const organization: JsonObject = {
     "@type": "Organization",
@@ -318,7 +346,7 @@ export function articleJsonLd({
     mainEntityOfPage: pageUrl(path),
     datePublished: published,
     dateModified: modified ?? published,
-    inLanguage: site.language,
+    inLanguage: language,
     author: authorName ? { "@type": "Person", name: authorName } : organization,
     publisher: organization,
   };

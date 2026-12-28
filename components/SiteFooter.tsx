@@ -1,8 +1,10 @@
 import { Logo } from "@/components/brand/Logo";
 import { SmartLink } from "@/components/SmartLink";
-import { footer } from "@/content/en/shared";
+import { getContent } from "@/content";
+import type { Language } from "@/lib/languages";
 
-export function SiteFooter() {
+export function SiteFooter({ language }: { language: Language }) {
+  const { footer } = getContent(language).shared;
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">

@@ -225,6 +225,72 @@
   color: var(--color-white);
 }
 
+/* Language button */
+.languages {
+  position: relative;
+  margin-right: var(--space-3);
+}
+
+.languages-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-control);
+  color: var(--color-black);
+  font-size: var(--size-small);
+  font-weight: var(--weight-strong);
+}
+
+.languages-toggle:hover,
+.languages[open] .languages-toggle {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.5em;
+}
+
+.languages-code {
+  text-transform: uppercase;
+}
+
+.languages-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  min-width: 11rem;
+  max-height: calc(100dvh - var(--header-height));
+  padding: var(--space-2);
+  overflow-y: auto;
+  border-radius: var(--radius-control);
+  background: var(--color-white);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 24px 48px -16px rgb(0 0 0 / 0.25);
+}
+
+.languages-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: var(--space-3);
+  color: var(--color-black);
+  font-size: var(--size-small);
+  font-weight: var(--weight-strong);
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.5em;
+}
+
+.languages-link:hover {
+  text-decoration-color: var(--color-line-strong);
+}
+
+.languages-link[aria-current="true"] {
+  text-decoration-color: currentcolor;
+}
+
 /* Menu below 1024px */
 .menu-toggle {
   display: flex;
@@ -449,5 +515,27 @@
 
   .site-footer-link {
     min-height: 2.25rem;
+  }
+}
+
+/* With the language button and longer words, the full menu needs more room than 64em. */
+@media (min-width: 64em) and (max-width: 79.99em) {
+  .site-header:has(.languages) .site-nav {
+    display: none;
+  }
+
+  .site-header:has(.languages) .site-header-action {
+    margin-right: var(--space-4);
+  }
+
+  .site-header:has(.languages) .menu {
+    display: block;
+  }
+}
+
+/* The smallest phones, and 400% zoom: two letters are enough. */
+@media (max-width: 22.5em) {
+  .languages-toggle svg {
+    display: none;
   }
 }

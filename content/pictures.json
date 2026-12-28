@@ -1,0 +1,58 @@
+{
+  "en": {
+    "sheets": { "offer": "Offer", "contract": "Processor contract", "design": "Development", "weekly": "Weekly report", "access": "Accessibility report", "instr": "Instructions" },
+    "rows": [["Price", "Fixed, net of VAT"], ["Scope", "In writing"], ["Timeline", "To your launch"], ["Acceptance", "Agreed criteria"]],
+    "weekly": { "week": "Week", "title": ["Weekly", "report"], "done": "What was done", "next": "What comes next" },
+    "report": { "title": ["Accessibility", "report"], "text": "With the open points" },
+    "instructions": { "title": ["Instructions"], "text": "To run the site without us" },
+    "share": { "title": ["Websites", "for publicly", "funded", "research"], "price": "From €4,500, net of VAT" }
+  },
+  "de": {
+    "sheets": { "offer": "Angebot", "contract": "AV-Vertrag", "design": "Umsetzung", "weekly": "Wochenbericht", "access": "Barrierefreiheit", "instr": "Anleitung" },
+    "rows": [["Preis", "Fest, netto"], ["Umfang", "Schriftlich"], ["Zeitplan", "Bis zu Ihrem Start"], ["Abnahme", "Vereinbarte Kriterien"]],
+    "weekly": { "week": "Woche", "title": ["Wochen-", "bericht"], "done": "Was erledigt ist", "next": "Was als Nächstes kommt" },
+    "report": { "title": ["Bericht zur", "Barrierefreiheit"], "text": "Mit den offenen Punkten" },
+    "instructions": { "title": ["Anleitung"], "text": "Für den Betrieb ohne uns" },
+    "share": { "title": ["Websites", "für öffentlich", "geförderte", "Forschung"], "price": "Ab 4.500 € netto" }
+  },
+  "fr": {
+    "sheets": { "offer": "Offre", "contract": "Contrat RGPD", "design": "Développement", "weekly": "Rapport hebdomadaire", "access": "Rapport d’accessibilité", "instr": "Mode d’emploi" },
+    "rows": [["Prix", "Ferme, HT"], ["Périmètre", "Par écrit"], ["Calendrier", "Selon votre date"], ["Acceptation", "Critères convenus"]],
+    "weekly": { "week": "Semaine", "title": ["Rapport", "hebdomadaire"], "done": "Ce qui est fait", "next": "Ce qui suit" },
+    "report": { "title": ["Rapport", "d’accessibilité"], "text": "Avec les points ouverts" },
+    "instructions": { "title": ["Mode d’emploi"], "text": "Pour gérer le site sans nous" },
+    "share": { "title": ["Des sites web", "pour la recherche", "sur fonds publics"], "price": "À partir de 4 500 € HT" }
+  },
+  "es": {
+    "sheets": { "offer": "Oferta", "contract": "Contrato de encargo", "design": "Desarrollo", "weekly": "Informe semanal", "access": "Informe de accesibilidad", "instr": "Instrucciones" },
+    "rows": [["Precio", "Fijo, sin IVA"], ["Alcance", "Por escrito"], ["Plazos", "Hasta su lanzamiento"], ["Aceptación", "Criterios acordados"]],
+    "weekly": { "week": "Semana", "title": ["Informe", "semanal"], "done": "Qué se ha hecho", "next": "Qué viene ahora" },
+    "report": { "title": ["Informe de", "accesibilidad"], "text": "Con los puntos pendientes" },
+    "instructions": { "title": ["Instrucciones"], "text": "Para gestionar la web sin nosotros" },
+    "share": { "title": ["Webs para la", "investigación con", "fondos públicos"], "price": "Desde 4500 €, sin IVA" }
+  },
+  "it": {
+    "sheets": { "offer": "Offerta", "contract": "Trattamento dei dati", "design": "Realizzazione", "weekly": "Rapporto settimanale", "access": "Rapporto di accessibilità", "instr": "Istruzioni" },
+    "rows": [["Prezzo", "Fisso, IVA esclusa"], ["Prestazioni", "Per iscritto"], ["Tempi", "Fino alla messa online"], ["Accettazione", "Criteri concordati"]],
+    "weekly": { "week": "Settimana", "title": ["Rapporto", "settimanale"], "done": "Che cosa è stato fatto", "next": "Che cosa segue" },
+    "report": { "title": ["Rapporto di", "accessibilità"], "text": "Con i punti aperti" },
+    "instructions": { "title": ["Istruzioni"], "text": "Per gestire il sito senza di noi" },
+    "share": { "title": ["Siti web", "per la ricerca", "con fondi pubblici"], "price": "Da 4.500 €, IVA esclusa" }
+  },
+  "nl": {
+    "sheets": { "offer": "Offerte", "contract": "Verwerkersovereenkomst", "design": "Bouw", "weekly": "Weekverslag", "access": "Toegankelijkheidsrapport", "instr": "Instructies" },
+    "rows": [["Prijs", "Vast, exclusief btw"], ["Omvang", "Schriftelijk"], ["Planning", "Tot uw lancering"], ["Acceptatie", "Afgesproken criteria"]],
+    "weekly": { "week": "Week", "title": ["Week-", "verslag"], "done": "Wat er is gedaan", "next": "Wat er volgt" },
+    "report": { "title": ["Toegankelijk-", "heidsrapport"], "text": "Met de open punten" },
+    "instructions": { "title": ["Instructies"], "text": "Om de website zonder ons te beheren" },
+    "share": { "title": ["Websites", "voor publiek", "gefinancierd", "onderzoek"], "price": "Vanaf € 4.500, exclusief btw" }
+  },
+  "pl": {
+    "sheets": { "offer": "Oferta", "contract": "Powierzenie danych", "design": "Wykonanie", "weekly": "Raport tygodniowy", "access": "Raport dostępności", "instr": "Instrukcja" },
+    "rows": [["Cena", "Stała, netto"], ["Zakres", "Na piśmie"], ["Terminy", "Do uruchomienia"], ["Odbiór", "Ustalone kryteria"]],
+    "weekly": { "week": "Tydzień", "title": ["Raport", "tygodniowy"], "done": "Co zrobiono", "next": "Co będzie dalej" },
+    "report": { "title": ["Raport", "dostępności"], "text": "Z otwartymi kwestiami" },
+    "instructions": { "title": ["Instrukcja"], "text": "Aby prowadzić stronę bez nas" },
+    "share": { "title": ["Strony internetowe", "dla badań", "finansowanych", "publicznie"], "price": "Od 4500 € netto" }
+  }
+}

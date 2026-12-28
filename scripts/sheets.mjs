@@ -51,7 +51,7 @@ function measure(path) {
 /** The sitemap lists every page, in the order of sitePages in lib/seo.ts. */
 const paths = [...read("out/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   ([, url]) => new URL(url).pathname.replace(/(.)\/$/, "$1"),
-);
+).filter((path) => !/^\/[a-z]{2}(\/|$)/.test(path)); // The drawing shows the English pages.
 const measured = paths.map(measure);
 const longest = measured.reduce((a, b) => (b.words > a.words ? b : a));
 const problems = [];

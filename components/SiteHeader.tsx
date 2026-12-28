@@ -2,15 +2,19 @@ import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/icons";
 import { MenuBehaviour } from "@/components/MenuBehaviour";
 import { NavLink } from "@/components/NavLink";
-import { nav } from "@/content/en/shared";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { getContent } from "@/content";
+import { liveLanguages, type Language } from "@/lib/languages";
+import { toHref } from "@/lib/href";
 
 const MENU_ID = "site-menu";
 
-export function SiteHeader() {
+export function SiteHeader({ language }: { language: Language }) {
+  const { links, nav, ui } = getContent(language).shared;
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <a href="/" className="site-logo-link" aria-label={nav.homeLabel}>
+        <a href={toHref(links.home.href)} className="site-logo-link" aria-label={nav.homeLabel}>
           <Logo className="site-logo" decorative />
         </a>
 
@@ -23,6 +27,8 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
+
+        <LanguageSwitch label={ui.language} live={liveLanguages} />
 
         <NavLink link={nav.action} className="site-header-action" />
 

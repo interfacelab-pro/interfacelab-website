@@ -1,4 +1,4 @@
-import type { Meta, Question } from "./types";
+import type { Link, Meta, Question } from "./types";
 import { buttons, links, maintenancePlans, officeHours, prices } from "./shared";
 
 const meta: Meta = {
@@ -64,6 +64,8 @@ const questions: Question[] = [
 
 export const pricing = {
   meta,
+  /** Name in the structured data. */
+  serviceName: "Website design and development for research projects and institutes",
   title: "Offers and prices",
   lead: prices.vatNote,
 
@@ -94,7 +96,7 @@ export const pricing = {
         limit: "We quote after a scoping call.",
         action: { label: "Ask about the Platform", href: "/contact?offer=platform#form" },
       },
-    ] as const,
+    ] as { id: "project-site" | "institute-site" | "platform"; name: string; price: string; text: string; limit: string; action: Link }[],
   },
 
   included: {
@@ -174,6 +176,9 @@ export const pricing = {
     name: "Maintenance",
     plans: maintenancePlans,
     nights: "No service at night or on weekends.",
+    /** {plan} becomes the name of the plan. */
+    planFold: "What {plan} includes",
+    unusedHours: "Unused hours",
     fold: "Hours, extra work and no plan",
     details: [
       `${officeHours} The times in both plans are reply and start times, not repair times.`,

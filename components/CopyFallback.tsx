@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { buttons } from "@/content/en/shared";
+import { useWords } from "@/components/Words";
 
 /** Shown when the browser blocks the clipboard: a field with its text selected. */
 export function CopyFallback({ value }: { value: string }) {
+  const buttons = useWords();
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
 

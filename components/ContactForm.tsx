@@ -3,12 +3,16 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { Icon } from "@/components/icons";
-import { buttons, company, form } from "@/content/en/shared";
+import { useWords } from "@/components/Words";
+import type { form as englishForm } from "@/content/en/shared";
+import type { Language } from "@/lib/languages";
+import { colon } from "@/lib/typography";
 
 /** Longer mailto addresses are cut off by some mail programs. */
 const MAX_ADDRESS_LENGTH = 1900;
 
-type ErrorField = keyof typeof form.errors;
+type FormWords = typeof englishForm;
+type ErrorField = keyof FormWords["errors"];
 type Result = { text: string; tooLong: boolean; attempt: number };
 
 function FieldHint({ id, text }: { id: string; text: string }) {
@@ -28,7 +32,8 @@ function FieldError({ id, text }: { id: string; text: string }) {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ form, email, language }: { form: FormWords; email: string; language: Language }) {
+  const buttons = useWords();
   const formRef = useRef<HTMLFormElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const [errors, setErrors] = useState<ErrorField[]>([]);
@@ -78,7 +83,7 @@ export function ContactForm() {
     const topicValue = read("topic");
     const topic = topicValue ? fields.topic.options.find((option) => option.value === topicValue)?.label : "";
     const subjectDetail = [topic, read("organisation")].filter(Boolean).join(", ");
-    const subject = subjectDetail ? `${form.mail.subject}: ${subjectDetail}` : form.mail.subject;
+    const subject = subjectDetail ? `${form.mail.subject}${colon(language)} ${subjectDetail}` : form.mail.subject;
     const lines = [
       [form.mail.name, read("name")],
       [form.mail.organisation, read("organisation")],
@@ -86,10 +91,10 @@ export function ContactForm() {
       [form.mail.deadline, read("deadline")],
     ]
       .filter(([, value]) => value)
-      .map(([label, value]) => `${label}: ${value}`);
+      .map(([label, value]) => `${label}${colon(language)} ${value}`);
     const body = [...lines, "", message].join("\r\n");
 
-    const base = `mailto:${company.email}?subject=${encodeURIComponent(subject)}`;
+    const base = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
     const full = `${base}&body=${encodeURIComponent(body)}`;
     const tooLong = full.length > MAX_ADDRESS_LENGTH;
     window.location.href = tooLong ? base : full;
@@ -108,7 +113,7 @@ export function ContactForm() {
       <form
         className="form"
         ref={formRef}
-        action={`mailto:${company.email}`}
+        action={`mailto:${email}`}
         method="post"
         encType="text/plain"
         onSubmit={onSubmit}
@@ -210,8 +215,8 @@ export function ContactForm() {
           <p>{form.result.text}</p>
           {result.tooLong ? <p>{form.result.tooLong}</p> : null}
           <p>{form.result.fallback}</p>
-          <p className="form-result-address">{company.email}</p>
-          <CopyButton value={company.email} label={buttons.copyAddress} doneLabel={buttons.addressCopied} />
+          <p className="form-result-address">{email}</p>
+          <CopyButton value={email} label={buttons.copyAddress} doneLabel={buttons.addressCopied} />
           <label className="field-label" htmlFor="result-message">
             {form.result.messageLabel}
           </label>

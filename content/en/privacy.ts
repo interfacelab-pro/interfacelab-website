@@ -79,6 +79,8 @@ export const privacy = {
   meta,
   title: "Privacy",
   lead: "What happens to your data when you read this website or write to us.",
-  updated: "2026-12-26",
+  updated: "2026-12-28",
+  /** Shown under "visit" while more than one language is live: scripts/visitor-language.mjs. */
+  languageChoice: "When you open the home page, the server reads your browser language and your country to choose the language. It does not store them.",
   sections,
 };

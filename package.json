@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/project.mjs && node scripts/sheets.mjs --launch",
+    "postbuild": "node scripts/languages.mjs && node scripts/project.mjs && node scripts/sheets.mjs --launch",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "sheets": "node scripts/sheets.mjs",

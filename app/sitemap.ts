@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { pageUrl, sitePages } from "@/lib/seo";
+import { publicPages } from "@/lib/seo";
 
 // Required for metadata files under `output: "export"`.
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return sitePages.map(({ path, updated }) => ({
-    url: pageUrl(path),
+  return publicPages().map(({ url, updated, languages }) => ({
+    url,
     ...(updated ? { lastModified: updated } : {}),
+    ...(languages ? { alternates: { languages } } : {}),
   }));
 }

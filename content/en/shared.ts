@@ -90,7 +90,7 @@ export const maintenancePlans = [
   },
 ];
 
-export const officeHours =
+export const officeHours: string =
   "We work Monday to Friday, 9:00 to 17:00 Central European Time, except Estonian public holidays and closing days we announce in advance.";
 
 export const maintenanceHours = `${officeHours} The times above are reply and start times, not repair times. There is no service at night or on weekends.`;
@@ -165,6 +165,11 @@ export const ui = {
   pendingLabel: "To be confirmed",
   from: "From",
   fromYou: "From you:",
+  /** Label of the language button. */
+  language: "Language",
+  /** Translations only: on Contact, and on the legal and procurement pages. */
+  replyLanguage: "",
+  translationNote: "",
 };
 
 /** Contact form. It composes an email in the visitor's own mail program. */

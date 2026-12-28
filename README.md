@@ -44,9 +44,22 @@ A launch build with `SHOW_PROJECT=yes` stops unless `PROJECT_CONFIRMED=yes` is s
 - `components/artwork/`: the sheets on Home, Work and Contact, drawn from the real page lengths
 - `components/Picture.tsx`, `public/pictures/`: rendered sheets for the five services, the three offers, the five steps and About, in several sizes as AVIF and WebP
 - `public/documents/`: rendered pictures of the four documents on Home, each in three sizes as AVIF and WebP. Their titles are part of the picture
+- `content/<language>/`: the same text in German, French, Spanish, Italian, Dutch and Polish. `content/pictures.json` holds the words printed in the pictures; each language has its own `public/documents/<language>/`, `public/pictures/hero-<language>-*` and `public/og-image-<language>.png`
 - `content/sheets.json`: page lengths for the artwork, written by `scripts/sheets.mjs`
 - `styles/`: design tokens and CSS
 - `lib/`: metadata, structured data, typography
+
+## Languages
+
+English has no prefix, the others do: `/de/pricing/`. Every translation is reviewed before it goes live, so a launch build contains only English and the languages you name. All six are live:
+
+```bash
+LANGUAGES_LIVE=de,fr,es,it,nl,pl SITE_ENV=production LAUNCH_CONFIRMED=yes npm run build
+```
+
+Without `LANGUAGES_LIVE` the launch build is English only and has no language button. Every other build shows all languages. `node scripts/translations.mjs de fr` compares translations with English, `node scripts/reader-files.mjs <folder> de fr` writes the files for native readers.
+
+Once a second language is live, `/` opens in the visitor's language: first by browser language, then by country (`scripts/visitor-language.mjs`). It sets no cookie, never redirects search engines, and leaves people in English who chose it with the button. All other addresses stay as they are.
 
 ## Publishing
 
@@ -55,7 +68,7 @@ The site runs on Cloudflare Pages as static files (`wrangler.jsonc`), project `i
 To publish, make the launch build and upload it:
 
 ```bash
-SITE_ENV=production LAUNCH_CONFIRMED=yes npm run build
+LANGUAGES_LIVE=de,fr,es,it,nl,pl SITE_ENV=production LAUNCH_CONFIRMED=yes npm run build
 npx wrangler pages deploy --branch main
 ```
 

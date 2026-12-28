@@ -86,7 +86,7 @@ export const home = {
       { id: "weekly-report", title: "Weekly report", text: "Every week: what was done, what comes next" },
       { id: "accessibility-report", title: "Accessibility report", text: "At launch, with the open points" },
       { id: "instructions", title: "Instructions", text: "At launch, to run the site without us" },
-    ] as const,
+    ] as { id: "offer" | "weekly-report" | "accessibility-report" | "instructions"; title: string; text: string }[],
     text: "The code is yours after the final payment. Hosting and domain are in your name.",
     link: { label: "What if Interface Lab stops working?", href: "/procurement#continuity" },
   },

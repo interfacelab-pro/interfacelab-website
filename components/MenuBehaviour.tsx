@@ -2,12 +2,12 @@
 
 import { useEffect } from "react";
 
-/** Escape, outside click, focus leaving and the 64em breakpoint close the menu. */
+/** Escape, outside click, focus leaving and the two widths where the full menu appears close the menu. */
 export function MenuBehaviour({ menuId }: { menuId: string }) {
   useEffect(() => {
     const menu = document.getElementById(menuId);
     if (!(menu instanceof HTMLDetailsElement)) return;
-    const wide = window.matchMedia("(min-width: 64em)");
+    const widths = ["(min-width: 64em)", "(min-width: 80em)"].map((query) => window.matchMedia(query));
 
     const close = () => {
       menu.open = false;
@@ -28,13 +28,13 @@ export function MenuBehaviour({ menuId }: { menuId: string }) {
     document.addEventListener("pointerdown", onLeave);
     document.addEventListener("focusin", onLeave);
     menu.addEventListener("click", onLinkClick);
-    wide.addEventListener("change", close);
+    widths.forEach((width) => width.addEventListener("change", close));
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onLeave);
       document.removeEventListener("focusin", onLeave);
       menu.removeEventListener("click", onLinkClick);
-      wide.removeEventListener("change", close);
+      widths.forEach((width) => width.removeEventListener("change", close));
     };
   }, [menuId]);
 

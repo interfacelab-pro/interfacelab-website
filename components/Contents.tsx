@@ -1,13 +1,11 @@
-import { ui } from "@/content/en/shared";
-
-type ContentsProps = { items: readonly { id: string; title: string }[]; numbered?: boolean };
+type ContentsProps = { items: readonly { id: string; title: string }[]; numbered?: boolean; title: string };
 
 /** In-page navigation. Sticky beside the text on wide screens, a plain list on small ones. */
-export function Contents({ items, numbered = false }: ContentsProps) {
+export function Contents({ items, numbered = false, title }: ContentsProps) {
   return (
     <nav className="contents" aria-labelledby="contents-title">
       <p className="contents-title" id="contents-title">
-        {ui.contents}
+        {title}
       </p>
       <ol className="contents-list">
         {items.map((item, index) => (

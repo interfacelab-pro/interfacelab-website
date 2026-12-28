@@ -92,6 +92,11 @@
   white-space: nowrap;
 }
 
+/* Dutch: the last word can be wider than a phone when the text is enlarged. */
+:lang(nl) .arrow-link-end {
+  white-space: normal;
+}
+
 .arrow-link-icon {
   display: inline-block;
   margin-left: 0.625rem;
@@ -419,6 +424,18 @@
 .prose-table-cell:last-child,
 .prose-table-column:last-child {
   padding-right: 0;
+}
+
+/* Other languages have longer words, so their tables break words at syllables. */
+html:not([lang="en"]) .prose-table {
+  hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
+}
+
+@media (min-width: 40em) and (max-width: 79.99em) {
+  html:not([lang="en"]) :is(.prose-table-column, .prose-table-cell, .prose-table-name):not(:last-child) {
+    padding-right: 0.875rem;
+  }
 }
 
 .prose-table-inline {

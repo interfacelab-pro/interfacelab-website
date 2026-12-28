@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { buttons } from "@/content/en/shared";
+import { useWords } from "@/components/Words";
 
 const FOLDS = "main details";
 
 /** Opens or closes every fold on the page. CSS hides it when scripts are off. */
 export function OpenAll() {
+  const buttons = useWords();
   const [allOpen, setAllOpen] = useState(false);
 
   useEffect(() => {

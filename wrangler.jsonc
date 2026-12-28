@@ -1,5 +1,5 @@
 {
-  // Cloudflare Pages, static files only: no server code, no visitor logs.
+  // Cloudflare Pages, static files, no visitor logs. The only server code opens the home page in the visitor's language: scripts/visitor-language.mjs.
   "name": "interfacelab",
   "compatibility_date": "2026-12-01",
   "pages_build_output_dir": "./out"
