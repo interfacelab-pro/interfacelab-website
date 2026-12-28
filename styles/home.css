@@ -10,7 +10,7 @@
   gap: var(--space-8) var(--grid-gap);
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: var(--space-6) var(--gutter) 0;
+  padding: var(--space-6) var(--gutter) var(--space-8);
 }
 
 /* The negative margin aligns the stem of the first letter with the text below. */
@@ -45,21 +45,18 @@
   margin-top: var(--space-5);
 }
 
+/* Only beside the text. In one column it would stand directly above the next artwork. */
 .hero-object {
-  margin-inline: calc(var(--gutter) * -1);
+  display: none;
   background: var(--color-ground);
 }
 
-/* On narrow screens without the empty ground above and below the sheets. */
 .hero-picture {
   display: block;
   width: 100%;
-  max-width: 32rem;
+  max-width: 44rem;
   height: auto;
-  aspect-ratio: 1400 / 1480;
   margin-inline: auto;
-  object-fit: cover;
-  object-position: 50% 60%;
 }
 
 @media (min-width: 48em) {
@@ -71,7 +68,7 @@
 @media (min-width: 64em) {
   .hero-inner {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    padding-top: 0;
+    padding-block: 0;
   }
 
   .hero-copy {
@@ -100,11 +97,6 @@
     grid-column: 8 / -1;
     align-items: center;
     margin: 0 calc(var(--edge) * -1) 0 0;
-  }
-
-  .hero-picture {
-    max-width: 44rem;
-    aspect-ratio: auto;
   }
 }
 

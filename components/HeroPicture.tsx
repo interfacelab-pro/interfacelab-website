@@ -1,5 +1,7 @@
 const WIDTHS = [480, 800, 1120, 1400];
-const SIZES = "(min-width: 64em) 40vw, (min-width: 32em) 32rem, 100vw";
+const SIZES = "40vw";
+/** Phones and tablets do not show the picture. An empty image keeps them from loading it. */
+const EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const files = (type: "avif" | "webp") => WIDTHS.map((width) => `/pictures/hero-${width}.${type} ${width}w`).join(", ");
 
 /**
@@ -10,6 +12,7 @@ const files = (type: "avif" | "webp") => WIDTHS.map((width) => `/pictures/hero-$
 export function HeroPicture({ alt }: { alt: string }) {
   return (
     <picture>
+      <source media="(max-width: 63.99em)" srcSet={EMPTY} />
       <source type="image/avif" srcSet={files("avif")} sizes={SIZES} />
       <img
         className="hero-picture"
