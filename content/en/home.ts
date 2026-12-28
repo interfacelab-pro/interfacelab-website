@@ -39,7 +39,7 @@ export const home = {
         office: "Data protection",
         question: "Where does the data go?",
         href: "/procurement#data-protection",
-        answer: "The host you choose, named in the offer, and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
+        answer: "To the host and editing system we choose with you. The offer states where. For AI help, texts go to Anthropic, a US company.",
       },
       {
         office: "Accessibility",
@@ -87,7 +87,7 @@ export const home = {
       { id: "accessibility-report", title: "Accessibility report", text: "At launch, with the open points" },
       { id: "instructions", title: "Instructions", text: "At launch, to run the site without us" },
     ] as const,
-    text: "The code is yours after the final payment. Hosting, domain and the Sanity account are in your name.",
+    text: "The code is yours after the final payment. Hosting and domain are in your name.",
     link: { label: "What if Interface Lab stops working?", href: "/procurement#continuity" },
   },
 

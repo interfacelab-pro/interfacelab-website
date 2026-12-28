@@ -12,7 +12,7 @@ export const costGuide: Guide = {
   title: "How much does a research project website cost?",
   shortAnswer: `Published figures range from €700 for a ready-made site to more than €50,000 for a site with a database. Project sites from Interface Lab start at ${prices.project} net. Budget for the years after launch as well: hosting and our smaller maintenance plan add about €1,300 a year.`,
   published: "2026-12-25",
-  updated: "2026-12-26",
+  updated: "2026-12-28",
   sections: [
     {
       id: "figures",
@@ -59,7 +59,7 @@ export const costGuide: Guide = {
         { type: "p", text: "The build is paid once. Updates and small changes come every year. Here is one site with three ways of looking after it, using our own prices." },
         {
           type: "table",
-          caption: "Project site over three years, net, without hosting, domain and CMS fees",
+          caption: "Project site over three years, net, without hosting, domain and editing system fees",
           head: ["Item", "Care", "Single orders", "Care Plus"],
           /* Recalculate if a price in shared.ts changes: 12 x €99 = €1,188; 16 x €85 = €1,360; 12 x €500 = €6,000. */
           rows: [
@@ -71,7 +71,7 @@ export const costGuide: Guide = {
           ],
         },
         { type: "p", text: "Care covers updates, checks and three hours of small changes a year. Care Plus starts at €500 a month and includes four hours of work every month, so it suits a site that keeps changing. The figures for single orders assume 16 hours a year at €85. That number is an example. With single orders nobody watches the site in between, so your own team has to notice problems." },
-        { type: "p", text: "Standard hosting in Germany and a domain cost about €105 a year. The editing system is free or, with four editors on the paid plan, $720 a year." },
+        { type: "p", text: "Standard hosting in Germany and a domain cost about €105 a year. The editing system has its own price. Sanity, for example, is free or, with four editors on the paid plan, $720 a year." },
         { type: "p", text: "Ask every supplier for the yearly cost. A quote that contains only the build is incomplete." },
       ],
     },

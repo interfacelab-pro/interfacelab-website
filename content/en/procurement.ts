@@ -157,17 +157,18 @@ const sections: ProcurementSection[] = [
       {
         id: "hosting",
         question: "Where is the website hosted?",
-        short: "Where it suits your project. We choose the host with you. If the website must stay in the EU, we set it up with a European host.",
+        short: "On the servers of a host we choose with you. If the website must stay in the EU, we use a European host.",
         answer: [
           { type: "p", text: "Without an EU requirement, Cloudflare is a strong option. It protects against overload attacks and encrypts every connection. It delivers pages from data centres in more than 300 cities, so they load fast for partners in other countries. It is certified to ISO 27001. Cloudflare is a US company, and data can be processed outside the EU." },
           { type: "p", text: "If your rules require hosting in the EU, we use a European provider with its data centre in the EU, or your own servers. The offer names the provider and the location, so you know both before you sign." },
-          { type: "p", text: "The hosting account and the domain are in your name: we set them up and you accept the contract. The editing system is a separate service from a US company, described in the next answer." },
+          { type: "p", text: "This covers the host. The editing system, the code backup and the AI tool can process data outside the EU. If your rules exclude that, tell us before the offer, so we can check other options." },
+          { type: "p", text: "The hosting account and the domain are in your name: we set them up and you accept the contract. The website runs there. GitHub only keeps a backup of the code." },
         ],
       },
       {
         id: "subprocessors",
         question: "Who else processes data?",
-        short: "The host you choose, named in the offer, and three US companies: Sanity for editing, GitHub for the code and Anthropic for AI help with texts.",
+        short: "The host and the editing system we choose with you, GitHub as a backup of the code, and Anthropic for AI help with texts. The offer names them all.",
         answer: [
           { type: "p", text: "This is the usual setup for a Project site or Institute site. The offer lists the providers for your site." },
           {
@@ -175,16 +176,18 @@ const sections: ProcurementSection[] = [
             caption: "Usual providers",
             head: ["Service", "Company", "Data location"],
             rows: [
-              ["Website and server logs", "The host you choose", "Stated in the offer, in the EU if you require it"],
-              ["Editing system (CMS)", "Sanity US Inc., USA", "Belgium (primary) and USA, with cached copies in other countries"],
-              ["Source code and build of the website", "GitHub, Inc., USA", "USA"],
-              ["AI help with research and texts (Claude)", "Anthropic, USA", "Stated in the offer"],
+              ["Website and server logs", "Chosen with you", "Stated in the offer, in the EU if you require it"],
+              ["Editing system (CMS)", "Chosen with you, for example Sanity US Inc., USA", "With Sanity: Belgium (primary) and USA, with cached copies in other countries"],
+              ["Backup and version history of the code", "GitHub, Inc., USA", "USA and other countries"],
+              ["AI help with research and texts (Claude)", "Anthropic, USA or Ireland, depending on the contract", "Stated in the offer"],
+              ["Monthly content export, with a maintenance plan", "Stated in the offer", "EU"],
             ],
           },
-          { type: "p", text: "For online subscriptions, the contract is with Sanity US Inc., San Francisco. Sanity states that its content database currently runs in Belgium, on Google Cloud. It also lists the United States as a processing location, and some providers it uses are in the US. Its processor contract includes the EU standard contractual clauses." },
-          { type: "p", text: "Sanity holds the website content, including any names or photos you publish, and the accounts of your editors. Visitors to your website do not connect to Sanity: the content is fetched when the site is built, and pages, images and files come from your own host." },
-          { type: "p", text: ["You own the Sanity account and accept its contract. If your data protection officer does not accept Sanity, we propose another CMS in the offer. This can change the price. ", { label: "Sanity's list of subprocessors", href: "https://www.sanity.io/legal/third-party-sub-processors" }] },
-          { type: "p", text: "GitHub receives the website code and the published content, and no data about your visitors. The offer states whose GitHub account is used and which contract applies." },
+          { type: "p", text: "GitHub keeps a backup of the code with every earlier version, and our team works on it there. It receives no data about your visitors. It stores the names and email addresses of the people who work on the code, and any texts that are part of it. The offer states whose GitHub account is used and which contract applies." },
+          { type: "p", text: "Sanity is one option for the editing system. We can also use another one, or build one for your project. The choice can change the price, and the offer names it." },
+          { type: "p", text: "If you choose Sanity, its standard terms name Sanity US Inc., San Francisco, as the contract partner. Sanity states that its content database currently runs in Belgium, on Google Cloud. It also lists the United States as a processing location, and some providers it uses are in the US. Its processor contract includes the EU standard contractual clauses." },
+          { type: "p", text: "Sanity holds the website content, including any names or photos you publish, and the accounts of your editors. On a standard site, visitors do not connect to Sanity: content, images and files are copied to your host when the site is built. If your site needs a direct connection, the offer says so." },
+          { type: "p", text: ["You own the Sanity account and accept its contract. ", { label: "Sanity's list of subprocessors", href: "https://www.sanity.io/legal/third-party-sub-processors" }] },
           { type: "p", text: "A standard site involves this personal data:" },
           {
             type: "table",
@@ -192,9 +195,9 @@ const sections: ProcurementSection[] = [
             head: ["Data", "Purpose", "Recipient"],
             rows: [
               ["IP address and time of access", "Delivery and security", "Host"],
-              ["Contact form entries", "Answering the enquiry", "Host, then your mailbox"],
-              ["Names, photos and contacts you publish", "Your website content", "Sanity, GitHub and host"],
-              ["Names, emails and IP addresses of editors", "Login to the editing system", "Sanity"],
+              ["Contact form entries", "Answering the enquiry", "Host, a mail service if one is needed, then your mailbox"],
+              ["Names, photos and contacts you publish", "Your website content", "Editing system, host, and Anthropic if AI is used on texts that contain them"],
+              ["Names, emails and IP addresses of editors", "Login to the editing system", "Editing system"],
             ],
           },
           { type: "p", text: "A Platform can process more. We list those data fields with you before the design starts." },
@@ -215,7 +218,7 @@ const sections: ProcurementSection[] = [
         short: "Yes. Interface Lab signs one before it accesses personal data for you. You can send us your own template.",
         answer: [
           { type: "p", text: legal.processorContract.text },
-          { type: "p", text: "The accounts with the host and Sanity are in your name, so you accept their standard processor contracts yourself, online." },
+          { type: "p", text: "Accounts with outside providers, such as the host, are in your name. You accept their standard processor contracts yourself, online." },
         ],
       },
       {
@@ -294,10 +297,10 @@ const sections: ProcurementSection[] = [
       {
         id: "backups",
         question: "Who keeps backups?",
-        short: "That depends on the host, and the offer states the rules. The content in Sanity needs its own export.",
+        short: "The host backs up the website, as stated in the offer. GitHub keeps the code. The content in the editing system needs its own export.",
         answer: [
-          { type: "p", text: "The offer states how often the host makes backups and how long it keeps them. The source code is stored separately, with its full history." },
-          { type: "p", text: "Our maintenance plans include a monthly export of your content, and the last twelve exports are kept in the EU. Without a plan, your team has to export the content itself." },
+          { type: "p", text: "The offer states how often the host makes backups and how long it keeps them. GitHub keeps every earlier version of the code, but not the content of the editing system." },
+          { type: "p", text: "Our maintenance plans include a monthly export of your content, and the last twelve exports are kept in the EU. Without a plan, your team has to export the content itself, unless the offer states another backup." },
         ],
       },
       {
@@ -328,15 +331,15 @@ const sections: ProcurementSection[] = [
         question: "What do we receive?",
         short: "Code, design files, accounts, instructions, the accessibility report and a training session. Another supplier can continue with them.",
         answer: [
-          { type: "p", text: "The source code comes with its change history. The accounts for hosting, domain and editing system are in your name. The instructions are written, and cover editing and updating the site. The training is for your editors." },
+          { type: "p", text: "The source code comes with its change history. The accounts for hosting, domain and any rented editing system are in your name. If we build the editing system, you receive its code. The instructions are written, and cover editing and updating the site. The training is for your editors." },
         ],
       },
       {
         id: "continuity",
         question: "What if Interface Lab stops working?",
-        short: "Your website stays online. Hosting, domain and the Sanity account are in your name, and another developer can continue.",
+        short: "Your website does not run on our servers. Hosting and domain are in your name, and another developer can continue.",
         answer: [
-          { type: "p", text: "The developer works from the code and the instructions, and the content in Sanity can be exported. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
+          { type: "p", text: "You receive the code and the instructions at handover, and the content can be exported from the editing system. We build with Next.js, a widely used open-source framework that runs on ordinary servers." },
           { type: "p", text: "The same applies if you want to leave us. You remove our access and need no permission from us." },
           { type: "p", text: "We are a young company, so this question is fair. Complete the handover at launch, even if you book maintenance with us." },
         ],
@@ -369,7 +372,7 @@ export const procurement = {
   title: "For procurement and data protection",
   lead: "If a colleague wants to order a website from us, here are answers for purchasing, data protection, IT and accessibility.",
   companyLine: `${company.legalName}, register no. ${company.registerNumber}`,
-  updated: "2026-12-26",
+  updated: "2026-12-28",
   actions: {
     email: {
       label: buttons.emailPage,

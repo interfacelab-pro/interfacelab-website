@@ -33,9 +33,9 @@ const items: Service[] = [
   {
     id: "build",
     title: "Build",
-    text: "Your team should publish a news item without calling a developer. We build with Next.js and the editing system Sanity.",
+    text: "Your team should publish a news item without calling a developer. We build with Next.js and an editing system that fits your team.",
     receive: "the website, its code, instructions and training.",
-    details: "Sanity gets fields for news, people, events and publications. The layout stays intact when many people edit.",
+    details: "The editing system can be Sanity, another product or one built for you. It has fields for news, people, events and publications. The layout stays intact when many people edit.",
     need: "texts or notes, images, and one future editor who tries the system early.",
   },
   {

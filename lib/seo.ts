@@ -64,15 +64,15 @@ export type SitePage = {
 
 /** Every indexable page. The sitemap is generated from this list. */
 export const sitePages: readonly SitePage[] = [
-  { path: "/", updated: "2026-12-26" },
-  { path: "/pricing", updated: "2026-12-26" },
-  { path: "/procurement", updated: "2026-12-26" },
-  { path: "/services", updated: "2026-12-26" },
+  { path: "/", updated: "2026-12-28" },
+  { path: "/pricing", updated: "2026-12-28" },
+  { path: "/procurement", updated: "2026-12-28" },
+  { path: "/services", updated: "2026-12-28" },
   { path: "/work", updated: "2026-12-26" },
   { path: "/about", updated: "2026-12-26" },
   { path: "/contact" },
   { path: "/guides" },
-  { path: "/guides/research-project-website-cost", updated: "2026-12-26" },
+  { path: "/guides/research-project-website-cost", updated: "2026-12-28" },
   { path: "/guides/website-specification", updated: "2026-12-26" },
   { path: "/guides/website-accessibility-rules", updated: "2026-12-26" },
   { path: "/legal-notice", updated: "2026-12-25" },

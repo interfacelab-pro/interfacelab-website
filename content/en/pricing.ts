@@ -43,20 +43,20 @@ const questions: Question[] = [
     id: "yearly-cost",
     question: "What are the yearly costs?",
     answer: [
-      { type: "p", text: "Hosting, the domain, the editing system and maintenance. For a Project site or Institute site, as an example:" },
+      { type: "p", text: "Hosting, domain, editing system and maintenance. An example for a Project site or Institute site with Sanity:" },
       {
         type: "table",
         caption: "Yearly running costs, net, at provider prices of December 2026",
         head: ["Item", "Per year"],
         rows: [
           ["Standard hosting in Germany, and a domain", "about €105"],
-          ["Sanity, free plan", "$0"],
-          ["Sanity, paid plan with four editors", "$720"],
+          ["Editing system: Sanity, free plan", "$0"],
+          ["Editing system: Sanity, paid plan, four editors", "$720"],
           ["Maintenance, Care", prices.careYear],
           ["Maintenance, Care Plus", `from ${prices.carePlusYear}`],
         ],
       },
-      { type: "p", text: "On Sanity's free plan every editor is an administrator, so we suggest the paid plan for larger teams. Hosting costs depend on the host. The offer lists the costs for your site." },
+      { type: "p", text: "On Sanity's free plan every editor is an administrator, so we suggest the paid plan for larger teams. Other systems and hosts have other prices. The offer lists the costs for your site." },
       { type: "p", text: ["Our guide calculates three years: ", buttons.costGuide, "."] },
     ],
   },
@@ -102,7 +102,7 @@ export const pricing = {
     title: "In every offer",
     items: [
       "Design for phone and desktop",
-      "An editing system, by default Sanity",
+      "An editing system, set up for your team",
       "Writing, translation and proofreading",
       "Moving your old website's content",
       "Built to WCAG 2.2 AA",
@@ -178,7 +178,7 @@ export const pricing = {
     details: [
       `${officeHours} The times in both plans are reply and start times, not repair times.`,
       "Changes outside the agreed scope or the included hours are agreed in writing first. You receive a record of the hours.",
-      "You pay hosting, domain and editing system fees directly to the provider.",
+      "You pay hosting, domain and any editing system fees directly to the provider.",
       "For a funded project, Care can run until the project ends, for up to 36 months. Check whether your funder accepts payment in advance.",
       "Without a plan, your IT department can install the updates with our instructions. Or you order them one by one, at the hourly rate.",
     ],
