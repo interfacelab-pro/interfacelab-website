@@ -12,8 +12,8 @@ export const home = {
   meta,
 
   hero: {
-    title: "Research websites, paperwork included",
-    lead: "Interface Lab builds websites for publicly funded research projects and institutes, and answers what purchasing and data protection will ask.",
+    title: "Websites for publicly funded research",
+    lead: "Interface Lab designs and builds sites for projects and institutes, and answers what purchasing and data protection will ask.",
     price: `From ${prices.project}, net of VAT`,
     action: buttons.seePrices,
     secondary: buttons.procurement,
