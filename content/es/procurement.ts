@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Sí. El coste depende de la fase y de su plan de pago.",
         answer: [
           { type: "p", text: `Las entidades públicas y los proyectos subvencionados pagan los entregables aceptados y las horas ya trabajadas en el siguiente, a ${prices.hourly} por hora.` },
-          { type: "p", text: `Las demás entidades privadas que cancelan antes de aprobar el diseño pierden el anticipo del 30\u00a0%. No facturamos nada más. Después de la aprobación, facturamos todas las horas trabajadas desde el encargo a ${prices.hourly} por hora y descontamos todo lo pagado, incluido el anticipo.` },
+          { type: "p", text: `Las demás entidades privadas que cancelan antes de aprobar el diseño pierden el anticipo del 30\u00a0%. No facturamos nada más. Después de la aprobación, facturamos todas las horas trabajadas desde el encargo a ${prices.hourly} por hora y descontamos todo lo pagado, incluido el anticipo. En total, nunca pagan más que el precio acordado.` },
           { type: "p", text: `Ejemplo: una Web de proyecto cuesta ${prices.project} sin IVA, y ustedes han pagado un anticipo de 1350\u00a0€. Cancelan después de aprobar el diseño y antes del segundo pago. Hemos trabajado 40 horas, es decir, 3400\u00a0€. Descontamos los 1350\u00a0€ y ustedes pagan 2050\u00a0€.` },
         ],
       },

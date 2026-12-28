@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Oui. Le coût dépend de l’étape atteinte et de votre échéancier de paiement.",
         answer: [
           { type: "p", text: `Les organismes publics et les projets subventionnés paient les livrables acceptés, ainsi que les heures déjà consacrées au suivant, à ${prices.hourly} par heure.` },
-          { type: "p", text: `Si une autre organisation privée résilie avant d’avoir validé la conception, nous conservons les 30 % versés à la commande. Nous ne facturons rien de plus. Après la validation, nous facturons toutes les heures effectuées depuis la commande, à ${prices.hourly} par heure, et déduisons tout ce que vous avez payé, acompte compris.` },
+          { type: "p", text: `Si une autre organisation privée résilie avant d’avoir validé la conception, nous conservons les 30 % versés à la commande. Nous ne facturons rien de plus. Après la validation, nous facturons toutes les heures effectuées depuis la commande, à ${prices.hourly} par heure, et déduisons tout ce que vous avez payé, acompte compris. Au total, vous ne payez jamais plus que le prix convenu.` },
           { type: "p", text: `Exemple : un Site de projet coûte ${prices.project} HT et vous avez versé un acompte de 1 350 €. Vous résiliez après avoir validé la conception, avant le deuxième paiement. Nous avons travaillé 40 heures, soit 3 400 €. Nous déduisons les 1 350 €, et vous payez 2 050 €.` },
         ],
       },

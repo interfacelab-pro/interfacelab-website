@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Ja. Die Kosten hängen vom Projektstand und von Ihrem Zahlungsplan ab.",
         answer: [
           { type: "p", text: `Öffentliche Einrichtungen und geförderte Projekte zahlen die abgenommenen Teilleistungen und die bereits geleisteten Stunden für die nächste, zu ${prices.hourly} pro Stunde.` },
-          { type: "p", text: `Andere private Organisationen, die vor der Freigabe des Entwurfs kündigen, verlieren die Anzahlung von 30\u00a0%. Mehr stellen wir nicht in Rechnung. Nach der Freigabe berechnen wir alle seit dem Auftrag geleisteten Stunden zu ${prices.hourly} pro Stunde und ziehen alles ab, was Sie gezahlt haben, auch die Anzahlung.` },
+          { type: "p", text: `Andere private Organisationen, die vor der Freigabe des Entwurfs kündigen, verlieren die Anzahlung von 30\u00a0%. Mehr stellen wir nicht in Rechnung. Nach der Freigabe berechnen wir alle seit dem Auftrag geleisteten Stunden zu ${prices.hourly} pro Stunde und ziehen alles ab, was Sie gezahlt haben, auch die Anzahlung. Insgesamt zahlen Sie nie mehr als den vereinbarten Preis.` },
           { type: "p", text: `Beispiel: Eine Projektwebsite kostet ${prices.project} netto, und Sie haben 1.350\u00a0€ angezahlt. Sie kündigen nach der Freigabe des Entwurfs, vor der zweiten Zahlung. Wir haben 40 Stunden gearbeitet, das sind 3.400\u00a0€. Wir ziehen die 1.350\u00a0€ ab, und Sie zahlen 2.050\u00a0€.` },
         ],
       },

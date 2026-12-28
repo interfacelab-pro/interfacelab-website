@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Ja. De kosten hangen af van de fase en van uw betalingsschema.",
         answer: [
           { type: "p", text: `Publieke instellingen en gesubsidieerde projecten betalen de geaccepteerde onderdelen, plus de uren die al aan het volgende onderdeel zijn gewerkt, tegen ${prices.hourly} per uur.` },
-          { type: "p", text: `Andere private organisaties die annuleren voordat ze het ontwerp goedkeuren, verliezen de aanbetaling van 30%. Meer brengen we niet in rekening. Na de goedkeuring factureren we alle uren die sinds de opdracht zijn gewerkt, tegen ${prices.hourly} per uur, en trekken we alles af wat u hebt betaald, ook de aanbetaling.` },
+          { type: "p", text: `Andere private organisaties die annuleren voordat ze het ontwerp goedkeuren, verliezen de aanbetaling van 30%. Meer brengen we niet in rekening. Na de goedkeuring factureren we alle uren die sinds de opdracht zijn gewerkt, tegen ${prices.hourly} per uur, en trekken we alles af wat u hebt betaald, ook de aanbetaling. In totaal betaalt u nooit meer dan de afgesproken prijs.` },
           { type: "p", text: `Voorbeeld: een Projectwebsite kost ${prices.project} exclusief btw en u hebt €\u00a01.350 aanbetaald. U annuleert na goedkeuring van het ontwerp, vóór de tweede betaling. We hebben 40 uur gewerkt, dat is €\u00a03.400. We trekken de €\u00a01.350 af en u betaalt €\u00a02.050.` },
         ],
       },

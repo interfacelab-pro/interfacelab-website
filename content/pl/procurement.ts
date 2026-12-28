@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Tak. Koszt zależy od etapu i od Państwa planu płatności.",
         answer: [
           { type: "p", text: `Podmioty publiczne i projekty finansowane z dotacji płacą za odebrane etapy oraz za godziny już przepracowane przy kolejnym, po ${prices.hourly} za godzinę.` },
-          { type: "p", text: `Jeśli inna organizacja prywatna zrezygnuje przed akceptacją projektu graficznego, zatrzymujemy 30% wpłacone przy zamówieniu. Niczego więcej nie fakturujemy. Po akceptacji fakturujemy wszystkie godziny przepracowane od zamówienia, po ${prices.hourly} za godzinę, i odliczamy wszystko, co Państwo zapłacili, łącznie z zaliczką.` },
+          { type: "p", text: `Jeśli inna organizacja prywatna zrezygnuje przed akceptacją projektu graficznego, zatrzymujemy 30% wpłacone przy zamówieniu. Niczego więcej nie fakturujemy. Po akceptacji fakturujemy wszystkie godziny przepracowane od zamówienia, po ${prices.hourly} za godzinę, i odliczamy wszystko, co Państwo zapłacili, łącznie z zaliczką. Łącznie nigdy nie płacą Państwo więcej niż uzgodniona cena.` },
           { type: "p", text: `Przykład: Strona projektu kosztuje ${prices.project} netto, a Państwo wpłacili 1350 € zaliczki. Rezygnują Państwo po akceptacji projektu graficznego, przed drugą płatnością. Przepracowaliśmy 40 godzin, czyli 3400 €. Odliczamy 1350 €, a Państwo płacą 2050 €.` },
         ],
       },

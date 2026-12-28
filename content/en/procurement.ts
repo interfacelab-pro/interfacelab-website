@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Yes. The cost depends on the stage, and on your payment plan.",
         answer: [
           { type: "p", text: `Public bodies and grant-funded projects pay for accepted deliverables, and for the hours already worked on the next one at ${prices.hourly} per hour.` },
-          { type: "p", text: `Other private organisations that cancel before they approve the design lose the 30% deposit. We invoice nothing more. After approval, we invoice all hours worked since the order at ${prices.hourly} per hour and deduct everything you have paid, including the deposit.` },
+          { type: "p", text: `Other private organisations that cancel before they approve the design lose the 30% deposit. We invoice nothing more. After approval, we invoice all hours worked since the order at ${prices.hourly} per hour and deduct everything you have paid, including the deposit. In total, you never pay more than the agreed price.` },
           { type: "p", text: `Example: a Project site costs ${prices.project} net, and you paid a deposit of €1,350. You cancel after approving the design, before the second payment. We have worked 40 hours, which is €3,400. We deduct the €1,350, and you pay €2,050.` },
         ],
       },

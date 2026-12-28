@@ -153,7 +153,7 @@ const sections: ProcurementSection[] = [
         short: "Sì. Il costo dipende dalla fase e dal vostro piano di pagamento.",
         answer: [
           { type: "p", text: `Enti pubblici e progetti sovvenzionati pagano le parti già accettate e le ore già lavorate su quella successiva, a ${prices.hourly} all’ora.` },
-          { type: "p", text: `Se un’altra organizzazione privata recede prima di approvare il design, tratteniamo il 30% versato all’ordine. Non fatturiamo altro. Dopo l’approvazione fatturiamo tutte le ore lavorate dall’ordine in poi, a ${prices.hourly} all’ora, e detraiamo tutto ciò che avete pagato, acconto compreso.` },
+          { type: "p", text: `Se un’altra organizzazione privata recede prima di approvare il design, tratteniamo il 30% versato all’ordine. Non fatturiamo altro. Dopo l’approvazione fatturiamo tutte le ore lavorate dall’ordine in poi, a ${prices.hourly} all’ora, e detraiamo tutto ciò che avete pagato, acconto compreso. In totale non pagate mai più del prezzo concordato.` },
           { type: "p", text: `Esempio: un Sito di progetto costa ${prices.project} netti e avete versato un acconto di 1.350\u00a0€. Recedete dopo aver approvato il design, prima del secondo pagamento. Abbiamo lavorato 40 ore, cioè 3.400\u00a0€. Detraiamo i 1.350\u00a0€ e pagate 2.050\u00a0€.` },
         ],
       },
