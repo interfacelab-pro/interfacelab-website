@@ -63,9 +63,18 @@ const sections: ProcurementSection[] = [
         question: "What references do you have?",
         short:
           project?.texts.referencesShort ??
-          "None we can name yet. We have built one website for a research organisation in Germany.",
+          "We cannot disclose client names. Our past work is in publicly funded research: website design and development, an editing system and presentation material.",
         answer: [
-          { type: "p", text: project?.texts.referencesDetail ?? "We do not name the client." },
+          { type: "p", text: project?.texts.referencesDetail ?? "The work included:" },
+          {
+            type: "list",
+            items: [
+              "Website design and development",
+              "Code on GitHub with its version history, deployment through Vercel",
+              "Sanity as the editing system, set up for the people who edit",
+              "Presentation booklet, with a template",
+            ],
+          },
           { type: "p", text: `The company was registered on ${company.registeredOn}. We cannot show turnover for earlier years, and we advertise no certificates. If your procedure requires either, we do not qualify.` },
         ],
       },

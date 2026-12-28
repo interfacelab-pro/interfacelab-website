@@ -69,7 +69,7 @@ export const sitePages: readonly SitePage[] = [
   { path: "/procurement", updated: "2026-12-28" },
   { path: "/services", updated: "2026-12-28" },
   { path: "/work", updated: "2026-12-26" },
-  { path: "/about", updated: "2026-12-26" },
+  { path: "/about", updated: "2026-12-28" },
   { path: "/contact" },
   { path: "/guides" },
   { path: "/guides/research-project-website-cost", updated: "2026-12-28" },

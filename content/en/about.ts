@@ -38,7 +38,7 @@ export const about = {
     items: [
       { title: "Your university's free project page is enough", text: "Use it." },
       { title: `Your budget is far below ${prices.project}`, text: "Take a template." },
-      { title: "You must see completed references", text: project?.texts.aboutReferences ?? "We can name none yet." },
+      { title: "You need named references", text: project?.texts.aboutReferences ?? "We cannot disclose client names." },
       { title: "TYPO3 is mandatory", text: "Take a specialist." },
     ],
   },
