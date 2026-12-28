@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "Di chi sono il codice e il design?",
         short: "Vostri: con il pagamento finale vi cediamo i diritti di utilizzazione economica su ciò che creiamo per voi. Alcune parti, come il software open source, mantengono le proprie condizioni.",
         answer: [
-          { type: "p", text: `Fino al pagamento finale il lavoro appartiene a ${company.legalName}.` },
+          { type: "p", text: `Fino al pagamento finale il lavoro appartiene a ${company.legalName}. Potete usare il sito fin dalla messa online.` },
           { type: "p", text: "Anche caratteri o immagini acquistati mantengono le proprie condizioni, e così il CMS se è un servizio in abbonamento. L’offerta elenca queste parti." },
         ],
       },

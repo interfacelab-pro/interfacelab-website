@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "Van wie zijn de code en het ontwerp?",
         short: "Van u: met de laatste betaling dragen we de auteursrechten over op wat we voor u maken. Voor sommige delen, zoals opensourcesoftware, blijven eigen voorwaarden gelden.",
         answer: [
-          { type: "p", text: `Tot de laatste betaling blijft het werk eigendom van ${company.legalName}.` },
+          { type: "p", text: `Tot de laatste betaling blijft het werk eigendom van ${company.legalName}. U mag de website vanaf de lancering gebruiken.` },
           { type: "p", text: "Ook voor gekochte lettertypen of beelden blijven eigen voorwaarden gelden, net als voor het CMS als dat een gehuurde dienst is. De offerte somt deze delen op." },
         ],
       },

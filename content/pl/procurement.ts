@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "Do kogo należą kod i projekt graficzny?",
         short: "Do Państwa: z ostatnią płatnością przenosimy autorskie prawa majątkowe do tego, co dla Państwa tworzymy. Niektóre części, takie jak oprogramowanie open source, zachowują własne warunki.",
         answer: [
-          { type: "p", text: `Do ostatniej płatności wyniki prac należą do ${company.legalName}.` },
+          { type: "p", text: `Do ostatniej płatności wyniki prac należą do ${company.legalName}. Mogą Państwo korzystać ze strony od jej uruchomienia.` },
           { type: "p", text: "Własne warunki zachowują też zakupione czcionki i obrazy, a także system CMS, jeśli jest usługą w abonamencie. Oferta wymienia te części." },
         ],
       },

@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "¿De quién son el código y el diseño?",
         short: "De ustedes: con el pago final les cedemos los derechos de explotación de lo que creamos para ustedes. Algunas partes, como el software de código abierto, mantienen sus propias condiciones.",
         answer: [
-          { type: "p", text: `Hasta el pago final, el trabajo pertenece a ${company.legalName}.` },
+          { type: "p", text: `Hasta el pago final, el trabajo pertenece a ${company.legalName}. Pueden utilizar la web desde su lanzamiento.` },
           { type: "p", text: "Las tipografías o imágenes compradas también mantienen sus propias condiciones, igual que el gestor de contenidos si es un servicio por suscripción. La oferta enumera estas partes." },
         ],
       },

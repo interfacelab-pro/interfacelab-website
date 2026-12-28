@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "Who owns the code and the design?",
         short: "You do: with the final payment, we transfer the rights to what we make for you, as far as the law allows. Some parts, such as open-source software, keep their own terms.",
         answer: [
-          { type: "p", text: `Until the final payment, the work belongs to ${company.legalName}.` },
+          { type: "p", text: `Until the final payment, the work belongs to ${company.legalName}. You may use the website from launch.` },
           { type: "p", text: "Purchased fonts or images also keep their own terms, and so does the editing system if it is a rented service. The offer lists these parts." },
         ],
       },

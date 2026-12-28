@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "À qui appartiennent le code et le graphisme ?",
         short: "À vous : au dernier paiement, nous vous cédons les droits patrimoniaux sur ce que nous créons pour vous. Certains éléments, comme les logiciels open source, restent soumis à leurs propres conditions.",
         answer: [
-          { type: "p", text: `Jusqu’au dernier paiement, le travail appartient à ${company.legalName}.` },
+          { type: "p", text: `Jusqu’au dernier paiement, le travail appartient à ${company.legalName}. Vous pouvez utiliser le site dès sa mise en ligne.` },
           { type: "p", text: "Les polices ou les images achetées restent aussi soumises à leurs propres conditions, de même que le CMS s’il s’agit d’un service en location. L’offre énumère ces éléments." },
         ],
       },

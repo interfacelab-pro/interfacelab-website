@@ -343,7 +343,7 @@ const sections: ProcurementSection[] = [
         question: "Welche Rechte erhalten wir an Code und Gestaltung?",
         short: "Ab der letzten Zahlung haben Sie die ausschließlichen, zeitlich und räumlich unbeschränkten Nutzungsrechte an allem, was wir für Sie erstellen. Für einige Teile, etwa Open-Source-Software, gelten weiterhin eigene Bedingungen.",
         answer: [
-          { type: "p", text: `Bis zur letzten Zahlung bleiben die Rechte bei der ${company.legalName}.` },
+          { type: "p", text: `Bis zur letzten Zahlung bleiben die Rechte bei der ${company.legalName}. Die Website dürfen Sie ab dem Start nutzen.` },
           { type: "p", text: "Auch für gekaufte Schriften oder Bilder gelten eigene Bedingungen, ebenso für das Redaktionssystem, wenn es ein gemieteter Dienst ist. Das Angebot führt diese Teile auf." },
         ],
       },
