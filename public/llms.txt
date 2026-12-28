@@ -26,6 +26,7 @@ All prices are net of VAT. InterfaceLab OÜ currently has no VAT ID.
 
 ## Guides
 
+- [What a Horizon Europe project website needs: rules and checklist](https://interfacelab.pro/guides/horizon-europe-project-website/)
 - [What a research project website costs](https://interfacelab.pro/guides/research-project-website-cost/)
 - [What to put in a website specification](https://interfacelab.pro/guides/website-specification/)
 - [Which accessibility rules apply to a research website](https://interfacelab.pro/guides/website-accessibility-rules/)

@@ -100,6 +100,7 @@ export const costGuide: Guide = {
       body: [
         { type: "p", text: legal.horizonWebsite.text },
         { type: "p", text: "Ask two more questions. Does your university or institute offer project pages? Do the partners need a neutral address that belongs to none of them? If a page on an existing site is enough, it saves money every year." },
+        { type: "p", text: ["What such a site must show: ", { label: "Horizon Europe rules and checklist", href: "/guides/horizon-europe-project-website" }, "."] },
       ],
     },
     {
@@ -128,6 +129,7 @@ export const costGuide: Guide = {
     ...legal.horizonWebsite.sources,
     ...legal.federalDirectAward.sources,
     ...legal.stateBodies.sources,
+    ...legal.grantRecipients.sources,
   ],
   sourcesChecked: "2026-12-25",
   related: {

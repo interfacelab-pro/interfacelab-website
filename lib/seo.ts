@@ -71,7 +71,8 @@ export const sitePages: readonly SitePage[] = [
   { path: "/work", updated: "2026-12-26" },
   { path: "/about", updated: "2026-12-28" },
   { path: "/contact" },
-  { path: "/guides" },
+  { path: "/guides", updated: "2026-12-28" },
+  { path: "/guides/horizon-europe-project-website", updated: "2026-12-28" },
   { path: "/guides/research-project-website-cost", updated: "2026-12-28" },
   { path: "/guides/website-specification", updated: "2026-12-26" },
   { path: "/guides/website-accessibility-rules", updated: "2026-12-26" },
@@ -200,6 +201,7 @@ export function organizationJsonLd(): JsonLd {
     description: "Interface Lab designs and builds fixed-price websites for publicly funded research projects and research institutes.",
     url: pageUrl("/"),
     email: site.email,
+    sameAs: ["https://www.linkedin.com/company/interface-lab-pro/"],
     foundingDate: site.registeredOn,
     address: { "@type": "PostalAddress", ...site.address },
     identifier: {

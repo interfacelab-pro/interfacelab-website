@@ -17,9 +17,12 @@ export const legal = {
     checked,
   },
   grantRecipients: {
-    text: "If you receive grant funding, the limit depends on your grant letter.",
-    sources: [],
-    checked,
+    text: "If you receive a German federal grant that applies the UVgO procurement rules, you can order services of up to €15,000 net directly, until the end of 2027. Economy and thrift still count, and your grant letter decides.",
+    sources: [
+      { label: "EXIST: procurement rules for grant recipients, August 2026 (PDF, in German)", href: "https://exist.de/wp-content/uploads/2026/08/20260828_Hanreichung-Vergabe.pdf" },
+      { label: "BIBB: value limits for grant recipients, July 2026 (PDF, in German)", href: "https://www.bibb.de/system/external_service_provider/2026-07-22%20Information%20%c3%bcber%20Wertgrenzen%20.pdf" },
+    ],
+    checked: "2026-12-28",
   },
   stateBodies: {
     text: "For state and municipal bodies, the law of your state decides. The rules and limits differ between the states.",
@@ -29,7 +32,7 @@ export const legal = {
     checked,
   },
   startingPricesAndLimits: {
-    text: "Our three starting prices are below the federal limit of €50,000. Your purchasing office decides which rule applies to you and whether it wants several quotes.",
+    text: "Our three starting prices are below both amounts, €50,000 and €15,000. Your purchasing office decides which rule applies to you and whether it wants several quotes.",
     sources: [],
     checked,
   },
