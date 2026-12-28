@@ -199,6 +199,10 @@
   line-height: 1.5;
 }
 
+.closing-line {
+  display: block;
+}
+
 .closing-actions {
   display: flex;
   flex-wrap: wrap;

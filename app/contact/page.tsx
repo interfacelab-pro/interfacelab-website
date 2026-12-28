@@ -1,5 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
-import { BlankSheet } from "@/components/artwork/Sheets";
+import { ClosingSheets } from "@/components/artwork/Sheets";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyButton } from "@/components/CopyButton";
 import { contact } from "@/content/en/contact";
@@ -60,7 +60,18 @@ export default function ContactPage() {
         </ol>
       </section>
 
-      <BlankSheet caption={contact.artwork} />
+      <div className="closing">
+        <figure className="closing-inner">
+          <ClosingSheets />
+          <figcaption className="closing-text">
+            {contact.artwork.map((line) => (
+              <span className="closing-line" key={line}>
+                {line}{" "}
+              </span>
+            ))}
+          </figcaption>
+        </figure>
+      </div>
     </>
   );
 }

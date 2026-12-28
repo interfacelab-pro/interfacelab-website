@@ -33,7 +33,7 @@ export const contact = {
     ],
   },
   /** Beside the artwork, one line each. */
-  artwork: ["This sheet is still empty.", "It is for your project."],
+  artwork: ["The blue sheet is still empty.", "It is for your project."],
   /** Below the form. */
   company: {
     id: "company",

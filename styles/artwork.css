@@ -42,14 +42,6 @@
   stroke-opacity: 1;
 }
 
-/* The next sheets, still to come: the outline of the same sweep. */
-.sheets-outline {
-  fill: none;
-  stroke: var(--color-white);
-  stroke-width: 1.5px;
-  vector-effect: non-scaling-stroke;
-}
-
 .sheets-caption {
   max-width: calc(26rem + var(--gutter) * 2);
   padding: var(--space-5) var(--gutter) 0;
@@ -63,10 +55,6 @@
     background: Canvas;
     color: CanvasText;
   }
-}
-
-.sheets-caption-line {
-  display: block;
 }
 
 .sheets-site {
@@ -123,11 +111,6 @@
   .sheets-phone {
     display: inline;
   }
-
-  .sheets-blank .sheets-picture {
-    width: 150%;
-    margin-left: -40%;
-  }
 }
 
 @media (min-width: 64em) {
@@ -160,11 +143,6 @@
     width: 14rem;
     background: none;
     color: var(--color-line);
-  }
-
-  .sheets-blank .sheets-caption {
-    bottom: 3rem;
-    left: var(--edge);
   }
 }
 

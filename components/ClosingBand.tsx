@@ -1,5 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
-import { ClosingSheet } from "@/components/artwork/Sheets";
+import { ClosingSheets } from "@/components/artwork/Sheets";
 import { SmartLink } from "@/components/SmartLink";
 import type { Link } from "@/content/en/types";
 
@@ -17,7 +17,7 @@ export function ClosingBand({ title, text, action, secondary, size = "default" }
   return (
     <section className="closing" id="contact" aria-labelledby="closing-title">
       <div className="closing-inner">
-        <ClosingSheet />
+        <ClosingSheets />
         <h2 className={size === "large" ? "closing-title-large" : "closing-title"} id="closing-title" data-reveal>
           {title}
         </h2>
